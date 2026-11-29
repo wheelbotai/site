@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://wheelbot.io/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <!-- One block per video in WB_VIDEOS (index.html), e.g.:
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Connect your broker</video:title>
+      <video:description>Tradier or tastytrade, paper first</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/VIDEO_ID</video:player_loc>
+      <video:duration>190</video:duration>
+    </video:video>
+    -->
+  </url>
+</urlset>

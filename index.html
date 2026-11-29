@@ -2,13 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Zoom locked off: maximum-scale=1 + user-scalable=no disables pinch-zoom
-     and iOS double-tap-to-zoom; width=device-width keeps it sized to the
-     screen (iPhone included). NOTE: this is the public marketing page — locking
-     zoom is an accessibility trade-off; revert this one tag if it hurts UX/SEO. -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- Pinch-zoom stays ON: this is the public page, and its disclaimers must be
+     readable at any size (WCAG 1.4.4). -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WheelBot — Automated Wheel Strategy Execution</title>
-<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, live IV-Rank data, and systematic strike selection. Two plans, your rules, your account.">
+<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, live IV-Rank data, and systematic strike selection. One plan, every strategy, your rules, your account.">
+<link rel="canonical" href="https://wheelbot.io/">
+<meta name="theme-color" content="#080c10">
+<!-- Link previews (Reddit, X, Slack, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WheelBot">
+<meta property="og:url" content="https://wheelbot.io/">
+<meta property="og:title" content="WheelBot — The Wheel Strategy, Systematized">
+<meta property="og:description" content="Self-directed options automation on your own brokerage account. You set the rules; WheelBot runs them.">
+<meta property="og:image" content="https://wheelbot.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WheelBot — The Wheel Strategy. Systematized. Automated.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wheelbotai">
+<meta name="twitter:title" content="WheelBot — The Wheel Strategy, Systematized">
+<meta name="twitter:description" content="Self-directed options automation on your own brokerage account. You set the rules; WheelBot runs them.">
+<meta name="twitter:image" content="https://wheelbot.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -23,7 +38,7 @@
     --amber: #f5a623;
     --red: #ff4757;
     --text: #c9d1d9;
-    --muted: #586069;
+    --muted: #7a848e; /* 5.1:1 on --black (was #586069 = 3.1:1, failed WCAG AA) */
     --white: #f0f6fc;
   }
 
@@ -73,6 +88,7 @@
     font-size: 1.6rem;
     letter-spacing: 0.12em;
     color: var(--white);
+    text-decoration: none;
   }
 
   .nav-logo span { color: var(--green); }
@@ -101,7 +117,6 @@
     padding: 8px 18px;
     border-radius: 4px;
     font-weight: 600 !important;
-    color: var(--black) !important;
   }
 
   /* ── HERO ── */
@@ -147,7 +162,8 @@
 
   h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(3.5rem, 9vw, 8rem);
+    /* 8vw / 7.25rem max keeps "SYSTEMATIZED." clear of the sample terminal (≥1100px). */
+    font-size: clamp(3.5rem, 8vw, 7.25rem);
     line-height: 0.92;
     letter-spacing: 0.04em;
     color: var(--white);
@@ -198,7 +214,7 @@
 
   .stat-label {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
+    font-size:0.7rem;
     color: var(--muted);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -474,7 +490,6 @@
     padding: 32px 28px;
     position: relative;
     transition: all 0.3s;
-    cursor: pointer;
   }
 
   .price-card.featured {
@@ -482,14 +497,15 @@
     background: linear-gradient(135deg, #0d1117, #0d2018);
   }
 
-  .price-card.featured::after {
-    content: 'MOST CHOSEN';
+  /* Founder card only — the standard card can become .featured once seats are gone. */
+  #founderCard.featured::after {
+    content: 'FOUNDER PRICE';
     position: absolute;
     top: -1px; right: 20px;
     background: var(--green);
     color: var(--black);
     font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
+    font-size:0.7rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     padding: 4px 10px;
@@ -501,7 +517,7 @@
 
   .price-tier {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
+    font-size:0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--muted);
@@ -644,7 +660,7 @@
 
   .modal-tag {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
+    font-size:0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--green);
@@ -858,7 +874,7 @@
 
   .footer-note {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
+    font-size:0.7rem;
     color: var(--muted);
     letter-spacing: 0.06em;
   }
@@ -872,7 +888,7 @@
 
   .footer-social a {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
+    font-size:0.7rem;
     color: var(--muted);
     text-decoration: none;
     letter-spacing: 0.06em;
@@ -907,6 +923,66 @@
     from { opacity: 0; }
     to { opacity: 1; }
   }
+
+  /* ── VIDEOS (hidden until WB_VIDEOS has an entry) ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .video-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    background: linear-gradient(135deg, #0d2018, #10161f);
+  }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0; padding: 0; cursor: pointer;
+    background: transparent;
+    display: grid; place-items: center;
+  }
+  .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video-play .play-dot {
+    position: relative;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    display: grid; place-items: center;
+    transition: transform 0.2s;
+  }
+  .video-play .play-dot::after {
+    content: '';
+    border-left: 16px solid var(--black);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 5px;
+  }
+  .video-play:hover .play-dot { transform: scale(1.08); }
+  .video-tag, .video-dur {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(8,12,16,0.85);
+  }
+  .video-tag { top: 10px; left: 10px; color: var(--amber); border: 1px solid rgba(245,166,35,0.4); }
+  .video-dur { bottom: 10px; right: 10px; color: var(--white); }
+  .video-meta { padding: 14px 16px; }
+  .video-title { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+  .video-desc { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 
   /* ── RESPONSIVE ── */
   /* ── ACCESSIBILITY ── */
@@ -998,12 +1074,13 @@
 <!-- NAV -->
 <a href="#hero" class="skip-link">Skip to main content</a>
 <nav role="navigation" aria-label="Main navigation">
-  <div class="nav-logo" aria-hidden="true">Wheel<span>Bot</span></div>
+  <a href="/" class="nav-logo" aria-label="WheelBot home">Wheel<span>Bot</span></a>
   <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks" role="list">
     <li><a href="#how-it-works">How It Works</a></li>
+    <li id="navVideos" hidden><a href="#videos">Videos</a></li>
     <li><a href="#pricing">Plans</a></li>
     <li><a href="#founder">About</a></li>
     <li><a href="mailto:wheelbotai@gmail.com">Contact</a></li>
@@ -1022,32 +1099,25 @@
       <strong>on your own brokerage account, with your money, under your direction</strong>.
     </p>
 
-    <!-- Illustrative Stats — hypothetical placeholders only, no real performance data -->
+    <!-- Product facts only — never performance figures (see "No Real Performance Data" below). -->
     <div class="stats-row">
       <div class="stat">
-        <div class="stat-val" id="hsPremium">+$X,XXX</div>
-        <div class="stat-label">Premium Collected</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--amber);margin-top:3px;letter-spacing:.06em">hypothetical · for illustration only</div>
+        <div class="stat-val">21–45</div>
+        <div class="stat-label">Day Expiry Window</div>
       </div>
       <div class="stat">
-        <div class="stat-val" id="hsTrades">—</div>
-        <div class="stat-label">Trades Executed</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--amber);margin-top:3px;letter-spacing:.06em">hypothetical · for illustration only</div>
+        <div class="stat-val">5</div>
+        <div class="stat-label">Strategy Modules</div>
       </div>
       <div class="stat">
-        <div class="stat-val amber" id="hsIvr">—</div>
-        <div class="stat-label">IV Rank Avg Entry</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--amber);margin-top:3px;letter-spacing:.06em">hypothetical · for illustration only</div>
+        <div class="stat-val amber">2</div>
+        <div class="stat-label">Brokers · Tradier &amp; tastytrade</div>
       </div>
       <div class="stat">
-        <div class="stat-val" id="hsFill">—</div>
-        <div class="stat-label">Limit Fill Rate</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--amber);margin-top:3px;letter-spacing:.06em">hypothetical · for illustration only</div>
+        <div class="stat-val"><span class="trial-days">60</span></div>
+        <div class="stat-label">Day Trial</div>
       </div>
     </div>
-    <p style="font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--amber);letter-spacing:.04em;margin-bottom:16px;max-width:700px;border:1px solid rgba(251,191,36,0.25);border-radius:4px;padding:10px 14px;background:rgba(251,191,36,0.05);">
-      ⚠ Figures above are illustrative placeholders — not actual trading results. No real performance data is displayed on this page. Past performance of any trading strategy does not guarantee or predict future results. See full disclaimers below.
-    </p>
 
     <div class="cta-group">
       <a href="#invite" class="btn-primary" role="button">
@@ -1064,21 +1134,21 @@
         <div class="dot dot-r"></div>
         <div class="dot dot-y"></div>
         <div class="dot dot-g"></div>
-        <div class="term-title">wheelbot_session.log — today 09:31 EST</div>
+        <div class="term-title">wheelbot_session.log — sample · 09:46 ET</div>
       </div>
       <div class="term-body">
-        <div class="t-line t-muted">▸ market open detected. scanning 24 tickers...</div>
-        <div class="t-line t-white">▸ NVDA  IVR:68  delta:0.24  ✓ threshold met</div>
-        <div class="t-line t-white">▸ META  IVR:51  delta:0.22  ✓ threshold met</div>
-        <div class="t-line t-muted">▸ TSLA  IVR:29  — below IVR floor, skip</div>
+        <div class="t-line t-muted">▸ open +15 min. entry window on. scanning 24 tickers...</div>
+        <div class="t-line t-white">▸ AMD   IVR:58  delta:0.24  ✓ threshold met</div>
+        <div class="t-line t-white">▸ MSFT  IVR:41  delta:0.22  ✓ threshold met</div>
+        <div class="t-line t-muted">▸ TSLA  IVR:22  — below IVR floor, skip</div>
         <div class="t-line t-amber">▸ VIX:18.4 → regime: NORMAL. params nominal.</div>
-        <div class="t-line t-green">▸ SELL 2x NVDA 26-Apr $820P @ $4.20 lmt → FILLED</div>
-        <div class="t-line t-green">▸ SELL 1x META 26-Apr $490P @ $3.85 lmt → FILLED</div>
-        <div class="t-line t-muted">▸ premium collected today: $1,630</div>
-        <div class="t-line t-muted">▸ next scan: 11:00 EST</div>
+        <div class="t-line t-green">▸ SELL 1x AMD  35 DTE 0.24Δ put @ lmt → FILLED</div>
+        <div class="t-line t-green">▸ SELL 1x MSFT 35 DTE 0.22Δ put @ lmt → FILLED</div>
+        <div class="t-line t-muted">▸ positions: 2 new · 0 rolls due · 0 alerts</div>
+        <div class="t-line t-muted">▸ next scan: 11:00 ET</div>
         <div class="t-line t-green">▸ portfolio delta: -0.31 ✓ within bounds</div>
       </div>
-      <div style="padding:8px 20px 14px;font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--amber);letter-spacing:.06em;border-top:1px solid var(--border);">⚠ Sample output — illustrative only.</div>
+      <div style="padding:8px 20px 14px;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);letter-spacing:.06em;border-top:1px solid var(--border);">⚠ Sample output — illustrative only.</div>
     </div>
   </div>
 </section>
@@ -1131,7 +1201,7 @@
       <div class="step">
         <div class="step-num">02</div>
         <div class="step-title">Strike Evaluation</div>
-        <div class="step-desc">Live Greeks from our market-data provider are used to evaluate candidate strikes against your configured delta range and DTE window. MACD phase and support/resistance checks run as additional filters you can enable or disable.</div>
+        <div class="step-desc">Live Greeks from your broker's data feed are used to evaluate candidate strikes against your configured delta range and DTE window. MACD phase and support/resistance checks run as additional filters you can enable or disable.</div>
       </div>
       <div class="step">
         <div class="step-num">03</div>
@@ -1161,6 +1231,24 @@
       <span style="color:var(--muted);font-size:0.85rem;margin-left:8px;">VIX-gated, delta-targeted, and driven entirely by thresholds you set.</span>
     </div>
   </div>
+</div>
+
+<!-- VIDEOS — stays hidden until WB_VIDEOS (bottom script) has an entry. -->
+<div id="videosBlock" hidden>
+<div class="divider" style="margin-top:80px;"></div>
+<section id="videos" aria-labelledby="videosTitle">
+  <div class="section-inner">
+    <div class="section-label">Watch It Work</div>
+    <h2 id="videosTitle">See the Rules Run.</h2>
+    <p style="color:var(--muted);max-width:620px;font-size:0.95rem;">
+      Short walkthroughs recorded on a paper (sandbox) account. They show how the software works, not results.
+    </p>
+    <div class="video-grid" id="videoGrid"></div>
+    <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--amber);margin-top:24px;max-width:720px;letter-spacing:.04em;border:1px solid rgba(245,166,35,0.25);border-radius:4px;padding:10px 14px;background:rgba(245,166,35,0.04);">
+      ⚠ Recorded on a paper account. No real account results are shown. Options trading is not suitable for all investors.
+    </p>
+  </div>
+</section>
 </div>
 
 <div class="divider"></div>
@@ -1201,8 +1289,8 @@
         <div class="price-name">WheelBot</div>
         <div class="price-amount">$99<span>/mo</span></div>
         <div class="price-desc" style="min-height:auto;">or $990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--green);margin:10px 0 14px;letter-spacing:.04em;">
-          Locked for life · <span id="founderSeats">first 25 members</span> · standard price $199/mo after
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--green);margin:10px 0 14px;letter-spacing:.04em;">
+          Locked while you stay subscribed · <span id="founderSeats">first 25 members</span> · standard price $199/mo after
         </div>
         <ul class="price-features">
           <li><strong>Everything</strong> — same plan, same features, founder price</li>
@@ -1216,7 +1304,7 @@
           <li>1 connected brokerage account</li>
         </ul>
         <button class="btn-tier primary" onclick="window.location.href='#invite'">Request an Invite →</button>
-        <p style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--amber);margin-top:10px;line-height:1.6;border:1px solid rgba(245,166,35,0.2);border-radius:4px;padding:8px 10px;background:rgba(245,166,35,0.04);">
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);margin-top:10px;line-height:1.6;border:1px solid rgba(245,166,35,0.2);border-radius:4px;padding:8px 10px;background:rgba(245,166,35,0.04);">
           ⚠ WheelBot places real trades in your own brokerage account under your direction. You are responsible for all positions and outcomes. Stop levels and profit targets are order instructions, not guarantees — they do not guarantee an execution price, and gaps can fill beyond them. Not suitable for all investors.
         </p>
       </div>
@@ -1228,7 +1316,7 @@
         <div class="price-name">WheelBot</div>
         <div class="price-amount">$199<span>/mo</span></div>
         <div class="price-desc" style="min-height:auto;">or $1,990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);margin:10px 0 14px;letter-spacing:.04em;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin:10px 0 14px;letter-spacing:.04em;">
           The same plan, once founding seats are gone
         </div>
         <ul class="price-features">
@@ -1250,7 +1338,7 @@
 
     <!-- What "one plan" means -->
     <div style="margin-top:40px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:28px 32px;max-width:980px;">
-      <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">One plan — two prices, nothing gated</div>
+      <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">One plan — two prices, nothing gated</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
         <div>
           <div style="font-weight:600;color:var(--white);font-size:0.9rem;margin-bottom:8px;">Founding members</div>
@@ -1328,13 +1416,13 @@
     </p>
     <!-- Price pills — one plan, two prices -->
     <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px;">
-      <span style="font-family:'DM Mono',monospace;font-size:0.68rem;padding:5px 12px;border-radius:20px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);">Founding member · $99/mo · locked for life</span>
-      <span style="font-family:'DM Mono',monospace;font-size:0.68rem;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Standard · $199/mo</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);">Founding member · $99/mo · locked while subscribed</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Standard · $199/mo</span>
     </div>
     <button class="btn-primary" style="font-size:1.05rem; padding:18px 40px; border:none; cursor:pointer;" data-tally-open="0QvlNB" data-tally-overlay="1" data-tally-emoji-text="⚡" data-tally-emoji-animation="wave">
       ⚡ Request an Invite
     </button>
-    <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);margin-top:16px;letter-spacing:.04em;">
+    <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:16px;letter-spacing:.04em;">
       No spam · No commitment to subscribe · Unsubscribe anytime
     </p>
   </div>
@@ -1347,38 +1435,38 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px;">
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not Financial Advice</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not Financial Advice</div>
         <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Nothing on this website — including trade signals, performance data, dashboards, or any other content — constitutes financial advice, investment advice, or a recommendation to buy or sell any security. This is a personal automation project shared for informational and educational purposes only.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Real Performance Data</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">No actual trading results or performance figures are presented on this website. Any numbers shown (premium collected, trade counts, fill rates, IV Rank) are illustrative placeholders only and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Real Performance Data</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">No actual trading results or performance figures are presented on this website. The sample session log and any videos are illustrative only, recorded on a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not an Advisor or Broker-Dealer</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not an Advisor or Broker-Dealer</div>
         <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">WheelBot is a self-directed trading automation tool. It is not a registered investment advisor, broker-dealer, or financial service. It does not manage third-party funds, execute trades on anyone else's behalf as an advisor, or provide personalized investment recommendations. It executes the rules each user configures, on that user's own account, under that user's own direction.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Risk of Loss</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Risk of Loss</div>
         <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. You are solely responsible for your own trading decisions and any resulting gains or losses.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Guarantee of Results</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Guarantee of Results</div>
         <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Any signals, setups, or trade ideas generated by the software are produced by rules-based logic you configure. They do not account for your personal financial situation, tax circumstances, risk tolerance, or investment objectives. Always consult a licensed financial professional before making trading decisions.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Jurisdiction</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Jurisdiction</div>
         <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">This website is intended for informational purposes only and does not constitute an offer or solicitation in any jurisdiction where such activity would be unlawful. Users outside the United States are responsible for ensuring compliance with their local laws and regulations before acting on any information presented here.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Broker Relationship Disclosure</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">WheelBot may receive compensation from a broker for accounts opened through this platform. This relationship does not influence which securities are evaluated or how the rules engine operates. Tradier is currently the supported brokerage for execution; additional brokerages are rolling out. Always review your broker's own disclosures and fee schedule before opening an account.</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Broker Relationship Disclosure</div>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">WheelBot may receive compensation from a broker for accounts opened through this platform. This relationship does not influence which securities are evaluated or how the rules engine operates. Tradier and tastytrade are currently supported for execution; additional brokerages are rolling out. Always review your broker's own disclosures and fee schedule before opening an account.</p>
       </div>
 
     </div>
@@ -1416,7 +1504,7 @@
     <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer" style="color:var(--muted);">OCC Options Disclosure</a>
   </div>
   <div class="footer-note" style="line-height:1.8;">
-    © 2026 WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results<br>
+    © <span id="copyYear">2026</span> WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results<br>
     WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.
   </div>
 </footer>
@@ -1462,9 +1550,94 @@
       .catch(function () { /* fallback text stays */ });
   })();
 
-  // Tally.so handles the waitlist form via data-tally-open attributes on buttons.
-  // After creating your form at tally.so, replace 0QvlNB with your form code.
-  // Example: data-tally-open="wbkXyz" — the code is in your Tally share URL.
+  // ── VIDEOS — add one line per YouTube video and the section appears ─────────
+  // id: the 11-char YouTube id (youtube.com/watch?v=<id>). duration: ISO-8601
+  // (PT3M10S) for search engines; length: what the card shows. uploaded: date.
+  // RULE: paper account only — no P&L, account value or returns on screen
+  // (the "No Real Performance Data" disclaimer promises this).
+  // Also add each video to sitemap.xml (<video:video> block, template there).
+  var WB_VIDEOS = [
+    // { id: 'XXXXXXXXXXX', title: 'Connect your broker', desc: 'Tradier or tastytrade, paper first',
+    //   length: '3:10', duration: 'PT3M10S', uploaded: '2027-01-15' },
+  ];
+  (function () {
+    var list = WB_VIDEOS.filter(function (v) { return v && /^[A-Za-z0-9_-]{11}$/.test(v.id); });
+    if (!list.length) return;
+    var grid = document.getElementById('videoGrid');
+    list.forEach(function (v) {
+      var card = document.createElement('div');
+      card.className = 'video-card';
+      var frame = document.createElement('div');
+      frame.className = 'video-frame';
+      var btn = document.createElement('button');
+      btn.className = 'video-play';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Play video: ' + v.title);
+      var img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      img.alt = '';
+      img.loading = 'lazy';
+      var dot = document.createElement('span');
+      dot.className = 'play-dot';
+      btn.appendChild(img);
+      btn.appendChild(dot);
+      // The player only loads on tap (privacy-enhanced domain, no cookies until then).
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
+        f.title = v.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        frame.innerHTML = '';
+        frame.appendChild(f);
+      });
+      frame.appendChild(btn);
+      var tag = document.createElement('span');
+      tag.className = 'video-tag';
+      tag.textContent = 'PAPER';
+      frame.appendChild(tag);
+      if (v.length) {
+        var dur = document.createElement('span');
+        dur.className = 'video-dur';
+        dur.textContent = v.length;
+        frame.appendChild(dur);
+      }
+      var meta = document.createElement('div');
+      meta.className = 'video-meta';
+      var t = document.createElement('div');
+      t.className = 'video-title';
+      t.textContent = v.title;
+      meta.appendChild(t);
+      if (v.desc) {
+        var d = document.createElement('div');
+        d.className = 'video-desc';
+        d.textContent = v.desc;
+        meta.appendChild(d);
+      }
+      card.appendChild(frame);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+    // Search-engine video metadata (schema.org VideoObject).
+    var ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify(list.map(function (v) {
+      return {
+        '@context': 'https://schema.org', '@type': 'VideoObject',
+        name: v.title, description: v.desc || v.title,
+        thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
+        uploadDate: v.uploaded, duration: v.duration,
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
+        contentUrl: 'https://www.youtube.com/watch?v=' + v.id
+      };
+    }));
+    document.head.appendChild(ld);
+    document.getElementById('videosBlock').hidden = false;
+    document.getElementById('navVideos').hidden = false;
+  })();
+
+  var copyYear = document.getElementById('copyYear');
+  if (copyYear) copyYear.textContent = String(new Date().getFullYear());
 
   // Mobile nav toggle
   function toggleNav() {
