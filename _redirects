@@ -1,0 +1,4 @@
+# Retired 2026-11-29: the old public performance dashboard (its data API is closed,
+# and the site promises no real performance data).
+/dashboard       /  301
+/dashboard.html  /  301
