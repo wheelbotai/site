@@ -1114,12 +1114,17 @@
   .wb-seat{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--green);background:var(--green-dim);border:1px solid var(--green);border-radius:6px;padding:8px 11px;margin:4px 0 2px;display:none;align-items:center;gap:7px}
   .wb-seat .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:0 0 auto}
   .wb-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .wb-dym{font-size:.74rem;margin-top:6px;color:var(--amber);font-family:'DM Mono',monospace}
+  .wb-dym u{cursor:pointer;color:#ffcf6e;text-decoration:underline}
+  .wb-ts{margin-top:16px}
+  .wb-ts:empty{margin-top:0}
   .wb-ok{text-align:center;padding:6px 4px}
   .wb-mark{width:56px;height:56px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:2px auto 12px;animation:wbpop .4s ease}
   .wb-next{text-align:left;background:var(--black);border:1px solid var(--border);border-radius:8px;padding:13px;margin-top:14px;list-style:none}
   .wb-next li{font-size:.78rem;color:var(--text);padding:5px 0 5px 22px;position:relative}
   .wb-next li:before{content:'→';position:absolute;left:0;color:var(--amber)}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -1577,14 +1582,16 @@
         <div class="wb-seat" id="wbSeat"><span class="dot"></span><span id="wbSeatTxt"></span></div>
         <div class="wb-q">
           <div class="lab">Email address <span class="req">*</span></div>
-          <input type="email" id="wbEmail" autocomplete="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')wbSubmit(this)">
+          <input type="email" id="wbEmail" autocomplete="email" placeholder="you@example.com" oninput="wbDym()" onkeydown="if(event.key==='Enter')wbSubmit(this)">
           <div class="wb-err" id="wbEmailErr">Enter a valid email.</div>
+          <div class="wb-dym" id="wbDym" style="display:none"></div>
         </div>
         <div class="wb-q">
           <div class="lab">First name <span style="color:var(--muted)">(optional)</span></div>
           <input type="text" id="wbName" autocomplete="given-name" placeholder="Alex">
         </div>
         <input type="text" class="wb-hp" id="wbCompany" tabindex="-1" aria-hidden="true" autocomplete="off" placeholder="Company">
+        <div class="wb-ts" id="wbTsWrap"></div>
         <div class="wb-err wb-submit-err" style="margin-top:12px">Something went wrong. Please try again.</div>
         <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbSubmit(this)">Request invite ⚡</button></div>
         <button class="wb-link" type="button" style="display:block;margin:12px auto 0;text-decoration:underline" onclick="wbTo(2)">Add a few optional details →</button>
@@ -1680,15 +1687,11 @@
 
       <div class="wb-step" id="wbS5">
         <div class="wb-ok">
-          <div class="wb-mark">✓</div>
-          <h3 style="font-size:1.6rem">You're on the list</h3>
-          <div style="font-size:.84rem;color:var(--muted)">Thanks <b id="wbEchoName" style="color:var(--text)"></b> — we'll email <b id="wbEcho" style="color:var(--text)"></b> as a seat opens.</div>
-          <ul class="wb-next">
-            <li>We review responses and send invites as the cohort opens.</li>
-            <li>Your invite email carries a secure sign-up link.</li>
-            <li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>
-          </ul>
-          <div class="wb-foot amber">A confirmation email is on its way. Didn't ask for this? Ignore it and you'll never hear from us again.</div>
+          <div class="wb-mark" id="wbOkMark">✓</div>
+          <h3 id="wbOkH" style="font-size:1.6rem"></h3>
+          <div id="wbOkSub" style="font-size:.84rem;color:var(--muted)"></div>
+          <ul class="wb-next" id="wbOkList"></ul>
+          <div class="wb-foot amber" id="wbOkFoot"></div>
           <div class="wb-btns"><button class="wb-primary" type="button" onclick="closeInvite()">Done</button></div>
         </div>
       </div>
@@ -1847,6 +1850,66 @@
     ? 'http://localhost:8081' : 'https://platform.wheelbot.io';
   var wbSubmitting = false;
 
+  // Cloudflare Turnstile — PUBLIC site key. Empty = widget off (server also
+  // skips verification when its secret is unset), so the form still works.
+  var WB_TURNSTILE_SITEKEY = '';
+  var wbTsToken = '', wbTsId = null;
+
+  function wbRenderTurnstile() {
+    var wrap = document.getElementById('wbTsWrap');
+    if (!wrap || !WB_TURNSTILE_SITEKEY || !window.turnstile) return;
+    wbTsToken = '';
+    if (wbTsId !== null) { try { window.turnstile.reset(wbTsId); } catch (e) {} return; }
+    wbTsId = window.turnstile.render(wrap, {
+      sitekey: WB_TURNSTILE_SITEKEY, theme: 'dark',
+      callback: function (t) { wbTsToken = t; },
+      'error-callback': function () { wbTsToken = ''; },
+      'expired-callback': function () { wbTsToken = ''; }
+    });
+  }
+
+  // "Did you mean …?" — catch common domain typos (client-side hint only).
+  var WB_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com',
+    'outlook.com', 'live.com', 'msn.com', 'icloud.com', 'me.com', 'proton.me',
+    'protonmail.com', 'aol.com', 'fastmail.com', 'zoho.com'];
+  function wbLev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) { d[0][j] = j; }
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+          d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+    }
+    return d[m][n];
+  }
+  function wbSuggest(email) {
+    var at = email.lastIndexOf('@');
+    if (at < 1) return null;
+    var dom = email.slice(at + 1).toLowerCase();
+    if (!dom || dom.indexOf('.') < 0 || WB_DOMAINS.indexOf(dom) >= 0) return null;
+    var best = null, bestD = 99;
+    WB_DOMAINS.forEach(function (d) { var dist = wbLev(dom, d); if (dist < bestD) { bestD = dist; best = d; } });
+    if (best && bestD > 0 && bestD <= 2) return email.slice(0, at + 1) + best;
+    return null;
+  }
+  function wbDym() {
+    var em = document.getElementById('wbEmail').value.trim();
+    var hint = document.getElementById('wbDym');
+    var sug = wbSuggest(em);
+    if (sug) {
+      hint.innerHTML = '↳ Did you mean <u id="wbDymFix">' + sug.replace(/</g, '&lt;') + '</u>?';
+      hint.style.display = 'block';
+      document.getElementById('wbDymFix').onclick = function () {
+        document.getElementById('wbEmail').value = sug;
+        hint.style.display = 'none';
+      };
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
   function wbStep(n) {
     for (var i = 1; i <= 5; i++) {
       var s = document.getElementById('wbS' + i);
@@ -1863,6 +1926,8 @@
     document.getElementById('wbOv').classList.add('on');
     document.body.style.overflow = 'hidden';
     wbStep(1);
+    var dym = document.getElementById('wbDym'); if (dym) dym.style.display = 'none';
+    wbRenderTurnstile();
     // Live founding-seats line (same source as the pricing cards).
     if (window.fetch) {
       fetch(WB_API + '/api/billing/founder-offer', { cache: 'no-store' })
@@ -1906,6 +1971,34 @@
   }
   function wbErr(id, on) { var e = document.getElementById(id); if (e) e.style.display = on ? 'block' : 'none'; }
 
+  function wbEsc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  // Success screen adapts to whether the server can actually send a confirm
+  // email. confirmed=true → double opt-in ("check your inbox"); false → the
+  // plain "you're on the list" flow (so we never ask for a confirm that can't send).
+  function wbSetOk(confirmed, email) {
+    var mark = document.getElementById('wbOkMark');
+    var e = wbEsc(email);
+    if (confirmed) {
+      mark.textContent = '✉';
+      mark.style.cssText = 'background:#f5a62322;border-color:var(--amber);color:var(--amber)';
+      document.getElementById('wbOkH').textContent = 'One quick step — check your inbox';
+      document.getElementById('wbOkSub').innerHTML = 'We sent a confirmation link to <b style="color:var(--text)">' + e + '</b>. Tap it to lock in your spot on the list.';
+      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>Confirmed requests get priority as seats open in the cohort.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
+      document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore the email and you’ll never hear from us again.';
+    } else {
+      mark.textContent = '✓';
+      mark.style.cssText = '';
+      document.getElementById('wbOkH').textContent = 'You’re on the list';
+      document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll email <b style="color:var(--text)">' + e + '</b> as a seat opens.';
+      document.getElementById('wbOkList').innerHTML = '<li>We review responses and send invites as the cohort opens.</li><li>Your invite email carries a secure sign-up link.</li><li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>';
+      document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore us and you’ll never hear from us again.';
+    }
+  }
+
   function wbValidEmail() {
     var em = document.getElementById('wbEmail').value.trim();
     var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
@@ -1936,7 +2029,8 @@
       frustration: document.getElementById('wbFrus').value.trim() || null,
       features: wbMultiVals('features'),
       source: wbPicked('source'),
-      company: document.getElementById('wbCompany').value   // honeypot
+      company: document.getElementById('wbCompany').value,   // honeypot
+      cf_turnstile_token: wbTsToken || null
     };
     btn = btn || document.querySelector('.wb-step.on .wb-primary');
     var original = btn ? btn.textContent : '';
@@ -1947,15 +2041,27 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      if (!r.ok) throw new Error('bad status ' + r.status);
-      return r.json();
-    }).then(function () {
-      document.getElementById('wbEchoName').textContent = ((payload.name || '').split(' ')[0] || '');
-      document.getElementById('wbEcho').textContent = payload.email;
-      wbStep(5);
+      return r.json().catch(function () { return {}; }).then(function (data) { return { r: r, data: data }; });
+    }).then(function (res) {
+      if (res.r.ok) {
+        wbSetOk(!!(res.data && res.data.email_configured), payload.email);
+        wbStep(5);
+        return;
+      }
+      // Server rejected it (bad human-check / undeliverable email) — show why.
+      var det = res.data && res.data.detail;
+      var msg = (det && det.message) ? det.message : 'Something went wrong. Please try again.';
+      if (det && det.field === 'email') {
+        if (!document.getElementById('wbS1').classList.contains('on')) wbStep(1);
+        var ee = document.getElementById('wbEmailErr'); ee.textContent = msg; ee.style.display = 'block';
+      } else {
+        var se = document.querySelector('.wb-step.on .wb-submit-err');
+        if (se) { se.textContent = msg; se.style.display = 'block'; }
+      }
+      if (WB_TURNSTILE_SITEKEY) wbRenderTurnstile();   // reset the challenge for retry
     }).catch(function () {
       var e = document.querySelector('.wb-step.on .wb-submit-err');
-      if (e) e.style.display = 'block';
+      if (e) { e.textContent = 'Something went wrong. Please try again.'; e.style.display = 'block'; }
     }).then(function () {
       wbSubmitting = false;
       if (btn) { btn.disabled = false; btn.textContent = original; }
@@ -1964,6 +2070,34 @@
   window.wbSubmit = wbSubmit;
   window.openInvite = openInvite;
   window.closeInvite = closeInvite;
+  window.wbDym = wbDym;
+
+  // Double opt-in landing: the confirm email links to the platform API, which
+  // 302s back here with ?confirm=ok|expired|bad. Show a dismissable banner.
+  (function () {
+    var c = new URLSearchParams(location.search).get('confirm');
+    if (!c) return;
+    var map = {
+      ok: { t: '✓ Email confirmed — you’re on the list. We’ll email you as a seat opens.', bd: 'var(--green)', fg: 'var(--green)', bg: 'var(--green-dim)' },
+      expired: { t: 'This confirmation link has expired. Request an invite again for a fresh link.', bd: 'var(--amber)', fg: 'var(--amber)', bg: '#f5a62318' },
+      bad: { t: 'We couldn’t verify that confirmation link. Request an invite again.', bd: 'var(--amber)', fg: 'var(--amber)', bg: '#f5a62318' }
+    };
+    var m = map[c] || map.bad;
+    var b = document.createElement('div');
+    b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10000;max-width:92%;'
+      + "font-family:'DM Mono',monospace;font-size:.8rem;color:" + m.fg + ';background:' + m.bg + ';border:1px solid ' + m.bd
+      + ';border-radius:10px;padding:12px 16px;box-shadow:0 20px 50px -20px #000;display:flex;gap:12px;align-items:center;line-height:1.5';
+    var span = document.createElement('span'); span.textContent = m.t; b.appendChild(span);
+    var x = document.createElement('button');
+    x.textContent = '✕'; x.setAttribute('aria-label', 'Dismiss');
+    x.style.cssText = 'background:none;border:none;color:inherit;cursor:pointer;font-size:1rem;line-height:1';
+    x.onclick = function () { b.remove(); };
+    b.appendChild(x);
+    document.body.appendChild(b);
+    if (history.replaceState) history.replaceState({}, '', location.pathname);
+    if (c === 'ok') setTimeout(function () { if (b.parentNode) b.remove(); }, 9000);
+  })();
 
 </script>
 </body>
