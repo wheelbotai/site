@@ -1687,15 +1687,11 @@
 
       <div class="wb-step" id="wbS5">
         <div class="wb-ok">
-          <div class="wb-mark" style="background:#f5a62322;border-color:var(--amber);color:var(--amber)">✉</div>
-          <h3 style="font-size:1.6rem">One quick step — check your inbox</h3>
-          <div style="font-size:.84rem;color:var(--muted)">We sent a confirmation link to <b id="wbEcho" style="color:var(--text)"></b><span id="wbEchoName"></span>. Tap it to lock in your spot on the list.</div>
-          <ul class="wb-next">
-            <li>Click the link in that email to confirm it's really you.</li>
-            <li>Confirmed requests get priority as seats open in the cohort.</li>
-            <li>No email in a minute? Check spam, or re-enter your address.</li>
-          </ul>
-          <div class="wb-foot amber">Didn't ask for this? Ignore the email and you'll never hear from us again.</div>
+          <div class="wb-mark" id="wbOkMark">✓</div>
+          <h3 id="wbOkH" style="font-size:1.6rem"></h3>
+          <div id="wbOkSub" style="font-size:.84rem;color:var(--muted)"></div>
+          <ul class="wb-next" id="wbOkList"></ul>
+          <div class="wb-foot amber" id="wbOkFoot"></div>
           <div class="wb-btns"><button class="wb-primary" type="button" onclick="closeInvite()">Done</button></div>
         </div>
       </div>
@@ -1975,6 +1971,34 @@
   }
   function wbErr(id, on) { var e = document.getElementById(id); if (e) e.style.display = on ? 'block' : 'none'; }
 
+  function wbEsc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  // Success screen adapts to whether the server can actually send a confirm
+  // email. confirmed=true → double opt-in ("check your inbox"); false → the
+  // plain "you're on the list" flow (so we never ask for a confirm that can't send).
+  function wbSetOk(confirmed, email) {
+    var mark = document.getElementById('wbOkMark');
+    var e = wbEsc(email);
+    if (confirmed) {
+      mark.textContent = '✉';
+      mark.style.cssText = 'background:#f5a62322;border-color:var(--amber);color:var(--amber)';
+      document.getElementById('wbOkH').textContent = 'One quick step — check your inbox';
+      document.getElementById('wbOkSub').innerHTML = 'We sent a confirmation link to <b style="color:var(--text)">' + e + '</b>. Tap it to lock in your spot on the list.';
+      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>Confirmed requests get priority as seats open in the cohort.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
+      document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore the email and you’ll never hear from us again.';
+    } else {
+      mark.textContent = '✓';
+      mark.style.cssText = '';
+      document.getElementById('wbOkH').textContent = 'You’re on the list';
+      document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll email <b style="color:var(--text)">' + e + '</b> as a seat opens.';
+      document.getElementById('wbOkList').innerHTML = '<li>We review responses and send invites as the cohort opens.</li><li>Your invite email carries a secure sign-up link.</li><li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>';
+      document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore us and you’ll never hear from us again.';
+    }
+  }
+
   function wbValidEmail() {
     var em = document.getElementById('wbEmail').value.trim();
     var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
@@ -2020,8 +2044,7 @@
       return r.json().catch(function () { return {}; }).then(function (data) { return { r: r, data: data }; });
     }).then(function (res) {
       if (res.r.ok) {
-        document.getElementById('wbEchoName').textContent = '';
-        document.getElementById('wbEcho').textContent = payload.email;
+        wbSetOk(!!(res.data && res.data.email_configured), payload.email);
         wbStep(5);
         return;
       }
