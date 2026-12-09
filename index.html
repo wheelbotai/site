@@ -1576,25 +1576,25 @@
         <div class="wb-intro">A systematic Wheel Strategy tool built on live capital. We're exploring what to build next — tell us what you need and request your invite.</div>
         <div class="wb-seat" id="wbSeat"><span class="dot"></span><span id="wbSeatTxt"></span></div>
         <div class="wb-q">
-          <div class="lab">Your name <span class="req">*</span></div>
-          <div class="hint">First and last name</div>
-          <input type="text" id="wbName" autocomplete="name" placeholder="Alex Rivera">
-          <div class="wb-err" id="wbNameErr">Please enter your name.</div>
-        </div>
-        <div class="wb-q">
           <div class="lab">Email address <span class="req">*</span></div>
-          <input type="email" id="wbEmail" autocomplete="email" placeholder="you@example.com">
+          <input type="email" id="wbEmail" autocomplete="email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')wbSubmit(this)">
           <div class="wb-err" id="wbEmailErr">Enter a valid email.</div>
         </div>
+        <div class="wb-q">
+          <div class="lab">First name <span style="color:var(--muted)">(optional)</span></div>
+          <input type="text" id="wbName" autocomplete="given-name" placeholder="Alex">
+        </div>
         <input type="text" class="wb-hp" id="wbCompany" tabindex="-1" aria-hidden="true" autocomplete="off" placeholder="Company">
-        <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbTo(2)">Continue →</button></div>
-        <div class="wb-foot">⚠ Joining the list does not start a subscription, a trial, or any trades. Options trading is not suitable for all investors.</div>
+        <div class="wb-err wb-submit-err" style="margin-top:12px">Something went wrong. Please try again.</div>
+        <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbSubmit(this)">Request invite ⚡</button></div>
+        <button class="wb-link" type="button" style="display:block;margin:12px auto 0;text-decoration:underline" onclick="wbTo(2)">Add a few optional details →</button>
+        <div class="wb-foot">⚠ Joining the list does not start a subscription, a trial, or any trades. Options trading is not suitable for all investors. One email is all we need — everything else is optional.</div>
       </div>
 
       <div class="wb-step" id="wbS2">
         <h3>About you</h3>
         <div class="wb-q">
-          <div class="lab">What would be most useful to you? <span class="req">*</span></div>
+          <div class="lab">What would be most useful to you? <span style="color:var(--muted)">(optional)</span></div>
           <div class="wb-opts" data-single="useful">
             <div class="wb-opt" data-v="daily_signal" onclick="wbSingle(this)"><span class="key">A</span><span>Daily Signal — free morning email with top Wheel setups (any broker)</span></div>
             <div class="wb-opt" data-v="trade_journal" onclick="wbSingle(this)"><span class="key">B</span><span>Trade Journal — AI coaching + analytics on my own trades</span></div>
@@ -1604,7 +1604,7 @@
           <div class="wb-err" id="wbUsefulErr">Pick one.</div>
         </div>
         <div class="wb-q">
-          <div class="lab">How would you describe your options experience? <span class="req">*</span></div>
+          <div class="lab">How would you describe your options experience? <span style="color:var(--muted)">(optional)</span></div>
           <div class="wb-opts" data-single="experience">
             <div class="wb-opt" data-v="beginner" onclick="wbSingle(this)"><span class="key">A</span><span>Beginner — still learning the basics</span></div>
             <div class="wb-opt" data-v="intermediate" onclick="wbSingle(this)"><span class="key">B</span><span>Intermediate — I trade occasionally but inconsistently</span></div>
@@ -1619,7 +1619,7 @@
       <div class="wb-step" id="wbS3">
         <h3>Your setup</h3>
         <div class="wb-q">
-          <div class="lab">What's your options trading account size? <span class="req">*</span></div>
+          <div class="lab">What's your options trading account size? <span style="color:var(--muted)">(optional)</span></div>
           <div class="wb-opts" data-single="account_size">
             <div class="wb-opt" data-v="paper" onclick="wbSingle(this)"><span class="key">A</span><span>Paper trading only — not using real money yet</span></div>
             <div class="wb-opt" data-v="under_25k" onclick="wbSingle(this)"><span class="key">B</span><span>Under $25,000</span></div>
@@ -1630,7 +1630,7 @@
           <div class="wb-err" id="wbAccount_sizeErr">Pick one.</div>
         </div>
         <div class="wb-q">
-          <div class="lab">Do you currently use Tradier as your broker? <span class="req">*</span></div>
+          <div class="lab">Do you currently use Tradier as your broker? <span style="color:var(--muted)">(optional)</span></div>
           <div class="wb-opts" data-single="tradier">
             <div class="wb-opt" data-v="yes" onclick="wbSingle(this)"><span class="key">A</span><span>Yes — I already have a Tradier account</span></div>
             <div class="wb-opt" data-v="willing" onclick="wbSingle(this)"><span class="key">B</span><span>No — but I'm willing to open one</span></div>
@@ -1645,7 +1645,7 @@
       <div class="wb-step" id="wbS4">
         <h3>Last bit</h3>
         <div class="wb-q">
-          <div class="lab">Your biggest frustration with options trading today? <span class="req">*</span></div>
+          <div class="lab">Your biggest frustration with options trading today? <span style="color:var(--muted)">(optional)</span></div>
           <div class="hint">e.g. I miss entries, I break my own rules, hard to track P&amp;L across brokers…</div>
           <textarea id="wbFrus" rows="3" placeholder="Tell us…"></textarea>
           <div class="wb-err" id="wbFrusErr">A sentence helps us a lot.</div>
@@ -1674,8 +1674,8 @@
             <div class="wb-opt" data-v="other" onclick="wbSingle(this)"><span>Other</span></div>
           </div>
         </div>
-        <div class="wb-err" id="wbSubmitErr" style="margin-top:12px">Something went wrong. Please try again.</div>
-        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(3)">← Back</button><button class="wb-primary" id="wbSubmit" type="button" onclick="wbSubmit()">Request invite ⚡</button></div>
+        <div class="wb-err wb-submit-err" id="wbSubmitErr" style="margin-top:12px">Something went wrong. Please try again.</div>
+        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(3)">← Back</button><button class="wb-primary" id="wbSubmit" type="button" onclick="wbSubmit(this)">Request invite ⚡</button></div>
       </div>
 
       <div class="wb-step" id="wbS5">
@@ -1855,7 +1855,8 @@
     for (var p = 1; p <= 4; p++) {
       document.getElementById('wbP' + p).classList.toggle('active', n >= p);
     }
-    document.getElementById('wbStepLbl').textContent = (n === 5) ? 'Request received' : ('Step ' + n + ' of 4');
+    var labels = { 1: 'Request your invite', 2: 'Optional · 1 of 3', 3: 'Optional · 2 of 3', 4: 'Optional · 3 of 3', 5: 'Request received' };
+    document.getElementById('wbStepLbl').textContent = labels[n] || '';
     var body = document.querySelector('.wb-body'); if (body) body.scrollTop = 0;
   }
   function openInvite() {
@@ -1905,47 +1906,42 @@
   }
   function wbErr(id, on) { var e = document.getElementById(id); if (e) e.style.display = on ? 'block' : 'none'; }
 
+  function wbValidEmail() {
+    var em = document.getElementById('wbEmail').value.trim();
+    var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+    wbErr('wbEmailErr', !ok);
+    if (!ok) { var e = document.getElementById('wbEmail'); if (e) e.focus(); }
+    return ok;
+  }
   function wbTo(n) {
-    if (n === 2) {
-      var nm = document.getElementById('wbName').value.trim();
-      var em = document.getElementById('wbEmail').value.trim();
-      var eok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
-      wbErr('wbNameErr', !nm); wbErr('wbEmailErr', !eok);
-      if (!nm || !eok) return;
-    }
-    if (n === 3) {
-      var a = wbPicked('useful'), b = wbPicked('experience');
-      wbErr('wbUsefulErr', !a); wbErr('wbExperienceErr', !b);
-      if (!a || !b) return;
-    }
-    if (n === 4) {
-      var c = wbPicked('account_size'), d = wbPicked('tradier');
-      wbErr('wbAccount_sizeErr', !c); wbErr('wbTradierErr', !d);
-      if (!c || !d) return;
-    }
+    // Email is the only gate; the optional questions never block.
+    if (n >= 2 && !wbValidEmail()) return;
     wbStep(n);
   }
 
-  function wbSubmit() {
+  function wbSubmit(btn) {
     if (wbSubmitting) return;
-    var frus = document.getElementById('wbFrus').value.trim();
-    wbErr('wbFrusErr', !frus);
-    if (!frus) return;
-    wbErr('wbSubmitErr', false);
+    if (!wbValidEmail()) {
+      if (!document.getElementById('wbS1').classList.contains('on')) wbStep(1);
+      return;
+    }
+    document.querySelectorAll('.wb-submit-err').forEach(function (e) { e.style.display = 'none'; });
     var payload = {
-      name: document.getElementById('wbName').value.trim(),
       email: document.getElementById('wbEmail').value.trim(),
+      name: document.getElementById('wbName').value.trim() || null,
       useful: wbPicked('useful'),
       experience: wbPicked('experience'),
       account_size: wbPicked('account_size'),
       tradier: wbPicked('tradier'),
-      frustration: frus,
+      frustration: document.getElementById('wbFrus').value.trim() || null,
       features: wbMultiVals('features'),
       source: wbPicked('source'),
       company: document.getElementById('wbCompany').value   // honeypot
     };
-    var btn = document.getElementById('wbSubmit');
-    wbSubmitting = true; btn.disabled = true; btn.textContent = 'Sending…';
+    btn = btn || document.querySelector('.wb-step.on .wb-primary');
+    var original = btn ? btn.textContent : '';
+    wbSubmitting = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     fetch(WB_API + '/api/public/survey', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1954,15 +1950,18 @@
       if (!r.ok) throw new Error('bad status ' + r.status);
       return r.json();
     }).then(function () {
-      document.getElementById('wbEchoName').textContent = (payload.name.split(' ')[0] || '');
+      document.getElementById('wbEchoName').textContent = ((payload.name || '').split(' ')[0] || '');
       document.getElementById('wbEcho').textContent = payload.email;
       wbStep(5);
     }).catch(function () {
-      wbErr('wbSubmitErr', true);
+      var e = document.querySelector('.wb-step.on .wb-submit-err');
+      if (e) e.style.display = 'block';
     }).then(function () {
-      wbSubmitting = false; btn.disabled = false; btn.textContent = 'Request invite ⚡';
+      wbSubmitting = false;
+      if (btn) { btn.disabled = false; btn.textContent = original; }
     });
   }
+  window.wbSubmit = wbSubmit;
   window.openInvite = openInvite;
   window.closeInvite = closeInvite;
 
