@@ -27,7 +27,6 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script async src="https://tally.so/widgets/embed.js"></script>
 <style>
   :root {
     --black: #080c10;
@@ -1067,6 +1066,59 @@
     .modal { padding: 32px 24px; }
     .radio-group { grid-template-columns: 1fr; }
   }
+
+  /* ── In-house "Request an Invite" modal (replaces Tally) ──────────────── */
+  .wb-ov{position:fixed;inset:0;background:rgba(3,6,9,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+  .wb-ov.on{display:flex}
+  .wb-modal{width:100%;max-width:480px;max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:wbpop .22s cubic-bezier(.2,.8,.2,1)}
+  @keyframes wbpop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .wb-top{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--border)}
+  .wb-top .k{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .wb-x{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;line-height:1}
+  .wb-x:hover{color:var(--text)}
+  .wb-prog{display:flex;gap:4px;padding:12px 20px 0}
+  .wb-prog span{height:3px;flex:1;background:var(--border);border-radius:2px;transition:background .3s}
+  .wb-prog span.active{background:linear-gradient(90deg,var(--amber),#ffcf6e);box-shadow:0 0 10px -1px rgba(245,166,35,.7)}
+  .wb-body{padding:16px 20px 20px;overflow-y:auto}
+  .wb-intro{font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:4px}
+  .wb-step{display:none}
+  .wb-step.on{display:block;animation:wbpop .25s ease}
+  .wb-step h3{font-family:'Bebas Neue',sans-serif;color:var(--white);font-size:1.4rem;line-height:1.05;margin:0 0 4px}
+  .wb-q{margin-top:16px}
+  .wb-q .lab{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--white);margin-bottom:2px}
+  .wb-q .req{color:var(--amber)}
+  .wb-q .hint{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+  .wb-modal input[type=text],.wb-modal input[type=email],.wb-modal textarea{width:100%;background:var(--black);border:1px solid var(--border);border-radius:7px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.92rem;padding:11px 13px;outline:none;resize:vertical}
+  .wb-modal input:focus,.wb-modal textarea:focus{border-color:var(--amber)}
+  .wb-opts{display:flex;flex-direction:column;gap:7px}
+  .wb-opt{position:relative;display:flex;align-items:flex-start;gap:10px;background:var(--black);border:1px solid var(--border);border-radius:9px;padding:11px 13px;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1),border-color .16s,background .16s,box-shadow .16s;font-size:.85rem;color:var(--text)}
+  .wb-opt:hover{border-color:var(--muted);transform:translateY(-1px);box-shadow:0 8px 20px -14px #000}
+  .wb-opt:active{transform:translateY(0) scale(.99)}
+  .wb-opt.sel{background:var(--green-dim);border-color:var(--green);box-shadow:0 0 0 1px rgba(0,232,122,.35),0 10px 26px -16px rgba(0,232,122,.7)}
+  .wb-opt .key{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);border:1px solid var(--border);border-radius:4px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .wb-opt.sel .key{color:var(--green);border-color:var(--green)}
+  .wb-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .wb-chips .wb-opt{flex:0 0 auto;padding:8px 12px}
+  .wb-btns{display:flex;gap:10px;margin-top:20px;align-items:center}
+  .wb-primary{position:relative;overflow:hidden;isolation:isolate;flex:1;font-family:'DM Mono',monospace;background:linear-gradient(135deg,#ffcf6e 0%,var(--amber) 52%,#e08e12 100%);color:#1a1200;border:none;border-radius:9px;padding:13px 24px;font-size:.9rem;font-weight:500;cursor:pointer;letter-spacing:.03em;box-shadow:0 6px 18px -6px rgba(245,166,35,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+  .wb-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(245,166,35,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+  .wb-primary:active{transform:translateY(0) scale(.985)}
+  .wb-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  .wb-primary::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);transform:translateX(-130%) skewX(-18deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .wb-primary:hover::after{transform:translateX(130%) skewX(-18deg)}
+  .wb-link{background:none;border:none;color:var(--muted);font-family:'DM Mono',monospace;font-size:.76rem;cursor:pointer;padding:13px 6px;white-space:nowrap}
+  .wb-link:hover{color:var(--text)}
+  .wb-err{color:var(--red);font-size:.72rem;font-family:'DM Mono',monospace;margin-top:6px;display:none}
+  .wb-foot{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);line-height:1.6;margin-top:14px;border-top:1px solid var(--border);padding-top:11px}
+  .wb-foot.amber{color:var(--amber)}
+  .wb-seat{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--green);background:var(--green-dim);border:1px solid var(--green);border-radius:6px;padding:8px 11px;margin:4px 0 2px;display:none;align-items:center;gap:7px}
+  .wb-seat .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:0 0 auto}
+  .wb-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .wb-ok{text-align:center;padding:6px 4px}
+  .wb-mark{width:56px;height:56px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:2px auto 12px;animation:wbpop .4s ease}
+  .wb-next{text-align:left;background:var(--black);border:1px solid var(--border);border-radius:8px;padding:13px;margin-top:14px;list-style:none}
+  .wb-next li{font-size:.78rem;color:var(--text);padding:5px 0 5px 22px;position:relative}
+  .wb-next li:before{content:'→';position:absolute;left:0;color:var(--amber)}
 </style>
 </head>
 <body>
@@ -1084,7 +1136,7 @@
     <li><a href="#pricing">Plans</a></li>
     <li><a href="#founder">About</a></li>
     <li><a href="mailto:wheelbotai@gmail.com">Contact</a></li>
-    <li><a href="#invite" class="nav-cta">Request Invite</a></li>
+    <li><a href="#invite" class="nav-cta" onclick="openInvite();return false;">Request Invite</a></li>
   </ul>
 </nav>
 
@@ -1120,7 +1172,7 @@
     </div>
 
     <div class="cta-group">
-      <a href="#invite" class="btn-primary" role="button">
+      <a href="#invite" class="btn-primary" role="button" onclick="openInvite();return false;">
         ⚡ Request an Invite
       </a>
       <a href="#how-it-works" class="btn-secondary" aria-label="See how WheelBot works">
@@ -1303,7 +1355,7 @@
           <li>Auto-roll, stop levels, profit targets &amp; kill switch</li>
           <li>1 connected brokerage account</li>
         </ul>
-        <button class="btn-tier primary" onclick="window.location.href='#invite'">Request an Invite →</button>
+        <button class="btn-tier primary" onclick="openInvite()">Request an Invite →</button>
         <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);margin-top:10px;line-height:1.6;border:1px solid rgba(245,166,35,0.2);border-radius:4px;padding:8px 10px;background:rgba(245,166,35,0.04);">
           ⚠ WheelBot places real trades in your own brokerage account under your direction. You are responsible for all positions and outcomes. Stop levels and profit targets are order instructions, not guarantees — they do not guarantee an execution price, and gaps can fill beyond them. Not suitable for all investors.
         </p>
@@ -1331,7 +1383,7 @@
           <li>1 connected brokerage account</li>
           <li class="dim">API access — in development</li>
         </ul>
-        <button class="btn-tier outline" onclick="window.location.href='#invite'">Request an Invite →</button>
+        <button class="btn-tier outline" onclick="openInvite()">Request an Invite →</button>
       </div>
 
     </div>
@@ -1419,7 +1471,7 @@
       <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);">Founding member · $99/mo · locked while subscribed</span>
       <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Standard · $199/mo</span>
     </div>
-    <button class="btn-primary" style="font-size:1.05rem; padding:18px 40px; border:none; cursor:pointer;" data-tally-open="0QvlNB" data-tally-overlay="1" data-tally-emoji-text="⚡" data-tally-emoji-animation="wave">
+    <button class="btn-primary" style="font-size:1.05rem; padding:18px 40px; border:none; cursor:pointer;" onclick="openInvite()">
       ⚡ Request an Invite
     </button>
     <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:16px;letter-spacing:.04em;">
@@ -1508,6 +1560,142 @@
     WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.
   </div>
 </footer>
+
+<!-- ── Request an Invite modal (in-house; replaces Tally) ──────────────────── -->
+<div class="wb-ov" id="wbOv" role="dialog" aria-modal="true" aria-labelledby="wbTitle">
+  <div class="wb-modal">
+    <div class="wb-top">
+      <span class="k" id="wbStepLbl">Step 1 of 4</span>
+      <button class="wb-x" type="button" aria-label="Close" onclick="closeInvite()">✕</button>
+    </div>
+    <div class="wb-prog"><span id="wbP1" class="active"></span><span id="wbP2"></span><span id="wbP3"></span><span id="wbP4"></span></div>
+    <div class="wb-body">
+
+      <div class="wb-step on" id="wbS1">
+        <h3 id="wbTitle">WheelBot Survey</h3>
+        <div class="wb-intro">A systematic Wheel Strategy tool built on live capital. We're exploring what to build next — tell us what you need and request your invite.</div>
+        <div class="wb-seat" id="wbSeat"><span class="dot"></span><span id="wbSeatTxt"></span></div>
+        <div class="wb-q">
+          <div class="lab">Your name <span class="req">*</span></div>
+          <div class="hint">First and last name</div>
+          <input type="text" id="wbName" autocomplete="name" placeholder="Alex Rivera">
+          <div class="wb-err" id="wbNameErr">Please enter your name.</div>
+        </div>
+        <div class="wb-q">
+          <div class="lab">Email address <span class="req">*</span></div>
+          <input type="email" id="wbEmail" autocomplete="email" placeholder="you@example.com">
+          <div class="wb-err" id="wbEmailErr">Enter a valid email.</div>
+        </div>
+        <input type="text" class="wb-hp" id="wbCompany" tabindex="-1" aria-hidden="true" autocomplete="off" placeholder="Company">
+        <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbTo(2)">Continue →</button></div>
+        <div class="wb-foot">⚠ Joining the list does not start a subscription, a trial, or any trades. Options trading is not suitable for all investors.</div>
+      </div>
+
+      <div class="wb-step" id="wbS2">
+        <h3>About you</h3>
+        <div class="wb-q">
+          <div class="lab">What would be most useful to you? <span class="req">*</span></div>
+          <div class="wb-opts" data-single="useful">
+            <div class="wb-opt" data-v="daily_signal" onclick="wbSingle(this)"><span class="key">A</span><span>Daily Signal — free morning email with top Wheel setups (any broker)</span></div>
+            <div class="wb-opt" data-v="trade_journal" onclick="wbSingle(this)"><span class="key">B</span><span>Trade Journal — AI coaching + analytics on my own trades</span></div>
+            <div class="wb-opt" data-v="autopilot" onclick="wbSingle(this)"><span class="key">C</span><span>Autopilot — rules-based automation on my own Tradier account (future tier)</span></div>
+            <div class="wb-opt" data-v="not_sure" onclick="wbSingle(this)"><span class="key">D</span><span>Not sure yet — just want to follow along</span></div>
+          </div>
+          <div class="wb-err" id="wbUsefulErr">Pick one.</div>
+        </div>
+        <div class="wb-q">
+          <div class="lab">How would you describe your options experience? <span class="req">*</span></div>
+          <div class="wb-opts" data-single="experience">
+            <div class="wb-opt" data-v="beginner" onclick="wbSingle(this)"><span class="key">A</span><span>Beginner — still learning the basics</span></div>
+            <div class="wb-opt" data-v="intermediate" onclick="wbSingle(this)"><span class="key">B</span><span>Intermediate — I trade occasionally but inconsistently</span></div>
+            <div class="wb-opt" data-v="active" onclick="wbSingle(this)"><span class="key">C</span><span>Active — I trade regularly with a defined strategy</span></div>
+            <div class="wb-opt" data-v="advanced" onclick="wbSingle(this)"><span class="key">D</span><span>Advanced — I run systematic / rules-based strategies</span></div>
+          </div>
+          <div class="wb-err" id="wbExperienceErr">Pick one.</div>
+        </div>
+        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(1)">← Back</button><button class="wb-primary" type="button" onclick="wbTo(3)">Continue →</button></div>
+      </div>
+
+      <div class="wb-step" id="wbS3">
+        <h3>Your setup</h3>
+        <div class="wb-q">
+          <div class="lab">What's your options trading account size? <span class="req">*</span></div>
+          <div class="wb-opts" data-single="account_size">
+            <div class="wb-opt" data-v="paper" onclick="wbSingle(this)"><span class="key">A</span><span>Paper trading only — not using real money yet</span></div>
+            <div class="wb-opt" data-v="under_25k" onclick="wbSingle(this)"><span class="key">B</span><span>Under $25,000</span></div>
+            <div class="wb-opt" data-v="25k_100k" onclick="wbSingle(this)"><span class="key">C</span><span>$25,000 – $100,000</span></div>
+            <div class="wb-opt" data-v="100k_500k" onclick="wbSingle(this)"><span class="key">D</span><span>$100,000 – $500,000</span></div>
+            <div class="wb-opt" data-v="over_500k" onclick="wbSingle(this)"><span class="key">E</span><span>Over $500,000</span></div>
+          </div>
+          <div class="wb-err" id="wbAccount_sizeErr">Pick one.</div>
+        </div>
+        <div class="wb-q">
+          <div class="lab">Do you currently use Tradier as your broker? <span class="req">*</span></div>
+          <div class="wb-opts" data-single="tradier">
+            <div class="wb-opt" data-v="yes" onclick="wbSingle(this)"><span class="key">A</span><span>Yes — I already have a Tradier account</span></div>
+            <div class="wb-opt" data-v="willing" onclick="wbSingle(this)"><span class="key">B</span><span>No — but I'm willing to open one</span></div>
+            <div class="wb-opt" data-v="other_broker" onclick="wbSingle(this)"><span class="key">C</span><span>No — I use a different broker (Robinhood, tastytrade, IBKR, etc.)</span></div>
+            <div class="wb-opt" data-v="no_account" onclick="wbSingle(this)"><span class="key">D</span><span>I don't have a brokerage account yet</span></div>
+          </div>
+          <div class="wb-err" id="wbTradierErr">Pick one.</div>
+        </div>
+        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(2)">← Back</button><button class="wb-primary" type="button" onclick="wbTo(4)">Continue →</button></div>
+      </div>
+
+      <div class="wb-step" id="wbS4">
+        <h3>Last bit</h3>
+        <div class="wb-q">
+          <div class="lab">Your biggest frustration with options trading today? <span class="req">*</span></div>
+          <div class="hint">e.g. I miss entries, I break my own rules, hard to track P&amp;L across brokers…</div>
+          <textarea id="wbFrus" rows="3" placeholder="Tell us…"></textarea>
+          <div class="wb-err" id="wbFrusErr">A sentence helps us a lot.</div>
+        </div>
+        <div class="wb-q">
+          <div class="lab">Which future features would you find most valuable? <span style="color:var(--muted)">(pick any)</span></div>
+          <div class="wb-chips" data-multi="features">
+            <div class="wb-opt" data-v="trade_alerts" onclick="wbMulti(this)"><span>Automated trade alerts</span></div>
+            <div class="wb-opt" data-v="rules_execution" onclick="wbMulti(this)"><span>Rules-based execution</span></div>
+            <div class="wb-opt" data-v="backtester" onclick="wbMulti(this)"><span>Strategy backtester</span></div>
+            <div class="wb-opt" data-v="greeks_dashboard" onclick="wbMulti(this)"><span>Portfolio Greeks dashboard</span></div>
+            <div class="wb-opt" data-v="tax_tracking" onclick="wbMulti(this)"><span>Tax &amp; wash-sale tracking</span></div>
+            <div class="wb-opt" data-v="mobile_app" onclick="wbMulti(this)"><span>Mobile app</span></div>
+            <div class="wb-opt" data-v="signals_enough" onclick="wbMulti(this)"><span>Signals &amp; journal are enough</span></div>
+          </div>
+        </div>
+        <div class="wb-q">
+          <div class="lab">How did you find WheelBot? <span style="color:var(--muted)">(optional)</span></div>
+          <div class="wb-chips" data-single="source">
+            <div class="wb-opt" data-v="r_thetagang" onclick="wbSingle(this)"><span>r/thetagang</span></div>
+            <div class="wb-opt" data-v="r_options" onclick="wbSingle(this)"><span>r/options</span></div>
+            <div class="wb-opt" data-v="r_algotrading" onclick="wbSingle(this)"><span>r/algotrading</span></div>
+            <div class="wb-opt" data-v="twitter" onclick="wbSingle(this)"><span>Twitter / X</span></div>
+            <div class="wb-opt" data-v="linkedin" onclick="wbSingle(this)"><span>LinkedIn</span></div>
+            <div class="wb-opt" data-v="word_of_mouth" onclick="wbSingle(this)"><span>Friend / word of mouth</span></div>
+            <div class="wb-opt" data-v="other" onclick="wbSingle(this)"><span>Other</span></div>
+          </div>
+        </div>
+        <div class="wb-err" id="wbSubmitErr" style="margin-top:12px">Something went wrong. Please try again.</div>
+        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(3)">← Back</button><button class="wb-primary" id="wbSubmit" type="button" onclick="wbSubmit()">Request invite ⚡</button></div>
+      </div>
+
+      <div class="wb-step" id="wbS5">
+        <div class="wb-ok">
+          <div class="wb-mark">✓</div>
+          <h3 style="font-size:1.6rem">You're on the list</h3>
+          <div style="font-size:.84rem;color:var(--muted)">Thanks <b id="wbEchoName" style="color:var(--text)"></b> — we'll email <b id="wbEcho" style="color:var(--text)"></b> as a seat opens.</div>
+          <ul class="wb-next">
+            <li>We review responses and send invites as the cohort opens.</li>
+            <li>Your invite email carries a secure sign-up link.</li>
+            <li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>
+          </ul>
+          <div class="wb-foot amber">A confirmation email is on its way. Didn't ask for this? Ignore it and you'll never hear from us again.</div>
+          <div class="wb-btns"><button class="wb-primary" type="button" onclick="closeInvite()">Done</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
 
 <script>
   // ── TRIAL LENGTH — single source for this page ───────────────────────────
@@ -1653,6 +1841,130 @@
       document.getElementById('navBurger').setAttribute('aria-expanded', 'false');
     });
   });
+
+  // ── Request an Invite — in-house survey modal (replaces Tally) ────────────
+  var WB_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost:8081' : 'https://platform.wheelbot.io';
+  var wbSubmitting = false;
+
+  function wbStep(n) {
+    for (var i = 1; i <= 5; i++) {
+      var s = document.getElementById('wbS' + i);
+      if (s) s.classList.toggle('on', i === n);
+    }
+    for (var p = 1; p <= 4; p++) {
+      document.getElementById('wbP' + p).classList.toggle('active', n >= p);
+    }
+    document.getElementById('wbStepLbl').textContent = (n === 5) ? 'Request received' : ('Step ' + n + ' of 4');
+    var body = document.querySelector('.wb-body'); if (body) body.scrollTop = 0;
+  }
+  function openInvite() {
+    document.getElementById('wbOv').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    wbStep(1);
+    // Live founding-seats line (same source as the pricing cards).
+    if (window.fetch) {
+      fetch(WB_API + '/api/billing/founder-offer', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (o) {
+          if (!o || !o.active) return;
+          var seat = document.getElementById('wbSeat');
+          document.getElementById('wbSeatTxt').textContent =
+            o.seats_left + ' of ' + o.seats_total + ' founding seats remaining · $99/mo locked for life';
+          seat.style.display = 'flex';
+        }).catch(function () {});
+    }
+    setTimeout(function () { var e = document.getElementById('wbName'); if (e) e.focus(); }, 50);
+  }
+  function closeInvite() {
+    document.getElementById('wbOv').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('wbOv').addEventListener('click', function (e) {
+    if (e.target === this) closeInvite();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('wbOv').classList.contains('on')) closeInvite();
+  });
+
+  function wbSingle(el) {
+    var box = el.parentElement;
+    box.querySelectorAll('.wb-opt').forEach(function (o) { o.classList.remove('sel'); });
+    el.classList.add('sel');
+  }
+  function wbMulti(el) { el.classList.toggle('sel'); }
+  function wbPicked(key) {
+    var box = document.querySelector('[data-single="' + key + '"]');
+    var sel = box ? box.querySelector('.wb-opt.sel') : null;
+    return sel ? sel.getAttribute('data-v') : null;
+  }
+  function wbMultiVals(key) {
+    return Array.prototype.map.call(
+      document.querySelectorAll('[data-multi="' + key + '"] .wb-opt.sel'),
+      function (o) { return o.getAttribute('data-v'); });
+  }
+  function wbErr(id, on) { var e = document.getElementById(id); if (e) e.style.display = on ? 'block' : 'none'; }
+
+  function wbTo(n) {
+    if (n === 2) {
+      var nm = document.getElementById('wbName').value.trim();
+      var em = document.getElementById('wbEmail').value.trim();
+      var eok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+      wbErr('wbNameErr', !nm); wbErr('wbEmailErr', !eok);
+      if (!nm || !eok) return;
+    }
+    if (n === 3) {
+      var a = wbPicked('useful'), b = wbPicked('experience');
+      wbErr('wbUsefulErr', !a); wbErr('wbExperienceErr', !b);
+      if (!a || !b) return;
+    }
+    if (n === 4) {
+      var c = wbPicked('account_size'), d = wbPicked('tradier');
+      wbErr('wbAccount_sizeErr', !c); wbErr('wbTradierErr', !d);
+      if (!c || !d) return;
+    }
+    wbStep(n);
+  }
+
+  function wbSubmit() {
+    if (wbSubmitting) return;
+    var frus = document.getElementById('wbFrus').value.trim();
+    wbErr('wbFrusErr', !frus);
+    if (!frus) return;
+    wbErr('wbSubmitErr', false);
+    var payload = {
+      name: document.getElementById('wbName').value.trim(),
+      email: document.getElementById('wbEmail').value.trim(),
+      useful: wbPicked('useful'),
+      experience: wbPicked('experience'),
+      account_size: wbPicked('account_size'),
+      tradier: wbPicked('tradier'),
+      frustration: frus,
+      features: wbMultiVals('features'),
+      source: wbPicked('source'),
+      company: document.getElementById('wbCompany').value   // honeypot
+    };
+    var btn = document.getElementById('wbSubmit');
+    wbSubmitting = true; btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(WB_API + '/api/public/survey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad status ' + r.status);
+      return r.json();
+    }).then(function () {
+      document.getElementById('wbEchoName').textContent = (payload.name.split(' ')[0] || '');
+      document.getElementById('wbEcho').textContent = payload.email;
+      wbStep(5);
+    }).catch(function () {
+      wbErr('wbSubmitErr', true);
+    }).then(function () {
+      wbSubmitting = false; btn.disabled = false; btn.textContent = 'Request invite ⚡';
+    });
+  }
+  window.openInvite = openInvite;
+  window.closeInvite = closeInvite;
 
 </script>
 </body>
