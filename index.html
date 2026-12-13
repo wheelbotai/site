@@ -5,15 +5,15 @@
 <!-- Pinch-zoom stays ON: this is the public page, and its disclaimers must be
      readable at any size (WCAG 1.4.4). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WheelBot — Automated Wheel Strategy Execution</title>
-<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, live IV-Rank data, and systematic strike selection. One plan, every strategy, your rules, your account.">
+<title>WheelBot — Your wheel rules, run every market day</title>
+<meta name="description" content="WheelBot sells cash-secured puts and covered calls inside your rules, in your own Tradier or tastytrade account. Try it on paper first. One plan, 7 strategies, $0 for 60 days.">
 <link rel="canonical" href="https://wheelbot.io/">
 <meta name="theme-color" content="#080c10">
 <!-- Link previews (Reddit, X, Slack, iMessage…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WheelBot">
 <meta property="og:url" content="https://wheelbot.io/">
-<meta property="og:title" content="WheelBot — The Wheel Strategy, Systematized">
+<meta property="og:title" content="WheelBot — Your wheel rules, run every market day">
 <meta property="og:description" content="Self-directed options automation on your own brokerage account. You set the rules; WheelBot runs them.">
 <meta property="og:image" content="https://wheelbot.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="WheelBot — The Wheel Strategy. Systematized. Automated.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wheelbotai">
-<meta name="twitter:title" content="WheelBot — The Wheel Strategy, Systematized">
+<meta name="twitter:title" content="WheelBot — Your wheel rules, run every market day">
 <meta name="twitter:description" content="Self-directed options automation on your own brokerage account. You set the rules; WheelBot runs them.">
 <meta name="twitter:image" content="https://wheelbot.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -1123,6 +1123,48 @@
   .wb-next{text-align:left;background:var(--black);border:1px solid var(--border);border-radius:8px;padding:13px;margin-top:14px;list-style:none}
   .wb-next li{font-size:.78rem;color:var(--text);padding:5px 0 5px 22px;position:relative}
   .wb-next li:before{content:'→';position:absolute;left:0;color:var(--amber)}
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  /* ── LANDING REDESIGN (2026-12-12, approved mockup C1–C10 + catalog K1–K7) ── */
+  .lp-hero { display:flex; flex-wrap:wrap; gap:48px; align-items:center; max-width:1100px; margin:0 auto; padding:140px 40px 72px; position:relative; z-index:1; }
+  .lp-hero-main { flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:22px; }
+  .lp-hero h1 { font-size:clamp(2.8rem, 6vw, 4.75rem); line-height:0.95; margin-bottom:0; }
+  .lp-hero .hero-sub { margin:0; max-width:560px; }
+  .lp-hero .hero-badge { margin-bottom:0; text-transform:none; letter-spacing:.04em; }
+  .lp-checks { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:0.95rem; color:var(--text); }
+  .lp-checks li { padding-left:24px; position:relative; }
+  .lp-checks li::before { content:'✓'; position:absolute; left:0; color:var(--green); }
+  .lp-checks strong { color:var(--white); font-weight:600; }
+  .lp-card { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+  .lp-card h3 { font-size:1.05rem; color:var(--white); font-weight:600; }
+  .lp-card p { font-size:0.9rem; color:var(--muted); line-height:1.65; }
+  .lp-card.on { border-color:rgba(0,232,122,0.35); }
+  .lp-today { flex:1 1 380px; min-width:0; gap:14px; }
+  .lp-row { border:1px solid var(--border); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+  .lp-row-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .lp-row-head strong { color:var(--white); font-weight:600; font-size:0.92rem; }
+  .lp-ok { color:var(--green); } .lp-warn { color:var(--amber); }
+  .lp-pill { display:inline-flex; align-items:center; min-height:40px; padding:0 16px; border-radius:6px; border:1px solid var(--green); color:var(--green); font-size:0.85rem; }
+  .lp-mono { font-family:'DM Mono',monospace; font-size:0.8rem; line-height:1.75; color:var(--muted); }
+  .lp-note { font-size:0.78rem; color:var(--muted); }
+  .lp-strip { border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .lp-strip-in { max-width:1100px; margin:0 auto; padding:20px 40px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--muted); }
+  .lp-strip-in strong { color:var(--white); font-weight:500; }
+  .lp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:20px; margin:32px 0; }
+  .lp-k { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+  .lp-lead { color:var(--muted); max-width:680px; font-size:0.98rem; }
+  .lp-shot { width:100%; aspect-ratio:16/10; background:#131b24; border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:0.8rem; font-family:'DM Mono',monospace; }
+  .lp-list { margin:0; padding-left:20px; font-size:0.9rem; color:var(--muted); line-height:1.9; }
+  .lp-faq { display:flex; flex-direction:column; gap:12px; margin-top:32px; }
+  .lp-faq details { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:18px 22px; }
+  .lp-faq summary { cursor:pointer; color:var(--white); font-weight:600; font-size:1rem; min-height:24px; }
+  .lp-faq details p { margin-top:10px; color:var(--muted); font-size:0.9rem; line-height:1.7; }
+  .lp-timeline { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-top:28px; font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--muted); line-height:1.7; }
+  .lp-timeline strong { color:var(--white); font-weight:500; }
+  .lp-seats { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--green); }
+  @media (max-width: 768px) {
+    .lp-hero { padding:110px 20px 48px; gap:32px; }
+    .lp-strip-in { padding:16px 20px; }
+  }
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -1136,159 +1178,148 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks" role="list">
-    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#decisions">How it decides</a></li>
+    <li><a href="#strategies">Strategies</a></li>
     <li id="navVideos" hidden><a href="#videos">Videos</a></li>
-    <li><a href="#pricing">Plans</a></li>
-    <li><a href="#founder">About</a></li>
-    <li><a href="mailto:wheelbotai@gmail.com">Contact</a></li>
-    <li><a href="https://app.wheelbot.io/sign-up" class="nav-cta">Start Free Trial</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://app.wheelbot.io/sign-in">Sign in</a></li>
+    <li><a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=nav" class="nav-cta">Start free</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
+<!-- HERO — approved redesign 2026-12-12 (mockup C1–C10, catalog K1–K7). Product facts only, never performance figures. -->
 <section id="hero" aria-label="Hero">
-  <div class="hero">
-    <div class="hero-badge" role="status">Invite-Only Launch — Capacity-Gated Cohort</div>
-    <h1>The Wheel<br>Strategy.<br><span class="accent">Systematized.<br>Automated.</span></h1>
-    <p class="hero-sub">
-      Runs the morning entry window whether or not you are at the desk, and exits when your rules say exit.
-      WheelBot runs the rules <strong>you</strong> configure — scanning your watchlist, evaluating strikes against your parameters, placing limit orders, and managing exits —
-      <strong>on your own brokerage account, with your money, under your direction</strong>.
-    </p>
-
-    <!-- Product facts only — never performance figures (see "No Real Performance Data" below). -->
-    <div class="stats-row">
-      <div class="stat">
-        <div class="stat-val">21–45</div>
-        <div class="stat-label">Day Expiry Window</div>
+  <div class="lp-hero">
+    <div class="lp-hero-main">
+      <div class="hero-badge" role="status">Founding price $99/mo · <span class="seat-count">first 100 members</span></div>
+      <h1>Your wheel rules, run every market day. <span class="accent">Try them on paper first.</span></h1>
+      <p class="hero-sub">
+        WheelBot sells cash-secured puts and covered calls on your watchlist, inside your rules, in your own
+        Tradier or tastytrade account. Start on paper. Pay nothing for <span class="trial-days">60</span> days.
+      </p>
+      <div class="cta-group">
+        <a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=hero" class="btn-primary" role="button"><span>Start my <span class="trial-days">60</span>-day free trial →</span></a>
       </div>
-      <div class="stat">
-        <div class="stat-val">7</div>
-        <div class="stat-label">Strategies</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val amber">2</div>
-        <div class="stat-label">Brokers · Tradier &amp; tastytrade</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val"><span class="trial-days">60</span></div>
-        <div class="stat-label">Day Trial</div>
-      </div>
+      <ul class="lp-checks">
+        <li><strong>$0 for <span class="trial-days">60</span> days.</strong> Cancel any time before day <span class="trial-days">60</span> and you're never charged.</li>
+        <li><strong>Paper first.</strong> Run your rules on simulated money before a real order goes out.</li>
+        <li><strong>It never borrows.</strong> Every put, spread and option it buys is paid for with cash you already have.</li>
+        <li><strong>Your money stays at your broker.</strong> WheelBot never holds funds.</li>
+      </ul>
     </div>
 
-    <div class="cta-group">
-      <a href="https://app.wheelbot.io/sign-up" class="btn-primary" role="button">
-        ⚡ Start Your <span class="trial-days">60</span>-Day Free Trial
-      </a>
-      <a href="#how-it-works" class="btn-secondary" aria-label="See how WheelBot works">
-        → See How It Works
-      </a>
-    </div>
-
-    <!-- Terminal -->
-    <div class="terminal">
-      <div class="term-header">
-        <div class="dot dot-r"></div>
-        <div class="dot dot-y"></div>
-        <div class="dot dot-g"></div>
-        <div class="term-title">wheelbot_session.log — sample · 09:46 ET</div>
+    <div class="lp-card lp-today">
+      <p class="sr-only">An example of the app's Today screen on a paper account.</p>
+      <div aria-hidden="true" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="lp-row-head"><strong style="color:var(--white);">Today · Paper account</strong><span class="lp-mono">09:46 scan</span></div>
+        <div class="lp-row">
+          <div class="lp-row-head"><strong>Sold 1 put · example ticker</strong><span class="lp-ok">Entered</span></div>
+          <span class="lp-mono">Strike at 0.22 delta · 34 days</span>
+          <span class="lp-mono" style="color:var(--text);">✓ delta inside 0.15–0.30<br>✓ expiry inside 21–45 days<br>✓ no earnings before expiry<br>✓ cash set aside: 100 × strike</span>
+        </div>
+        <div class="lp-row">
+          <div class="lp-row-head"><strong>Skipped · second ticker</strong><span class="lp-warn">Skipped</span></div>
+          <span class="lp-mono" style="color:var(--text);">✗ earnings in 9 days, inside your blackout</span>
+        </div>
+        <div class="lp-row" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div><strong style="color:var(--white);font-size:0.92rem;">Roll suggested</strong><br><span class="lp-mono">Call breached your 0.50 delta trigger</span></div>
+          <span class="lp-pill">Approve in app</span>
+        </div>
       </div>
-      <div class="term-body">
-        <div class="t-line t-muted">▸ open +15 min. entry window on. scanning 24 tickers...</div>
-        <div class="t-line t-white">▸ AMD   IVR:58  delta:0.24  ✓ threshold met</div>
-        <div class="t-line t-white">▸ MSFT  IVR:41  delta:0.22  ✓ threshold met</div>
-        <div class="t-line t-muted">▸ TSLA  IVR:22  — below IVR floor, skip</div>
-        <div class="t-line t-amber">▸ VIX:18.4 → regime: NORMAL. params nominal.</div>
-        <div class="t-line t-green">▸ SELL 1x AMD  35 DTE 0.24Δ put @ lmt → FILLED</div>
-        <div class="t-line t-green">▸ SELL 1x MSFT 35 DTE 0.22Δ put @ lmt → FILLED</div>
-        <div class="t-line t-muted">▸ positions: 2 new · 0 rolls due · 0 alerts</div>
-        <div class="t-line t-muted">▸ next scan: 11:00 ET</div>
-        <div class="t-line t-green">▸ portfolio delta: -0.31 ✓ within bounds</div>
-      </div>
-      <div style="padding:8px 20px 14px;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);letter-spacing:.06em;border-top:1px solid var(--border);">⚠ Sample output — illustrative only.</div>
+      <span class="lp-note">Illustration of the app on a paper account. Tickers and numbers are examples, not results.</span>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PAIN POINTS -->
-<section>
-  <div class="section-inner">
-    <div class="section-label">The Problem</div>
-    <h2>You Have a Strategy.<br>You Just Don't Execute It.</h2>
-    <div class="pain-grid">
-      <div class="pain-card">
-        <div class="pain-icon">⏰</div>
-        <div class="pain-title">You Miss the Setup Window</div>
-        <div class="pain-body">The best CSP entries happen between 9:45–10:15am. You're in a meeting. By noon the premium is gone and IV has compressed. WheelBot is always at the desk.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">😬</div>
-        <div class="pain-title">You Break Your Own Rules</div>
-        <div class="pain-body">Position goes against you. You hold past your delta trigger. You tell yourself "it'll bounce." The rules engine never second-guesses itself — it exits when the rules say exit.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">📉</div>
-        <div class="pain-title">You Ignore the VIX</div>
-        <div class="pain-body">Selling premium into a volatility spike is a capital-destroying mistake. WheelBot automatically tightens strike selection and reduces position size when VIX crosses the regime thresholds <strong>you set</strong>.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">🧩</div>
-        <div class="pain-title">You Can't Track It All</div>
-        <div class="pain-body">Three CSPs approaching expiry. Two assignments needing CC coverage. One roll due. One new setup signaling. Managing a live wheel book is a full-time cognitive load. WheelBot tracks every position, every expiry, every roll trigger — simultaneously.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- HOW IT WORKS -->
-<section id="how-it-works">
-  <div class="section-inner">
-    <div class="section-label">How It Works</div>
-    <h2>The System Behind the Signals.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title">Daily Market Scan</div>
-        <div class="step-desc">Each morning, the system scans the Wheel-suitable tickers <strong>on your watchlist</strong> for IV Rank, liquidity, and the technical conditions you've enabled. Only setups that pass all of your filters surface.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title">Strike Evaluation</div>
-        <div class="step-desc">Live Greeks from your broker's data feed are used to evaluate candidate strikes against your configured delta range and DTE window. MACD phase and support/resistance checks run as additional filters you can enable or disable.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-title">Regime Filter</div>
-        <div class="step-desc">VIX level determines parameter tightness against the thresholds you set. Elevated volatility means tighter strikes, smaller size, or no trade. The system respects the conditions you configure.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-title">Order Execution & Management</div>
-        <div class="step-desc">Limit orders are placed and walked if needed for fills. Positions are monitored intraday — delta breaches, earnings windows, and expiry triggers auto-roll or close per <strong>your</strong> rules, without hesitation.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">05</div>
-        <div class="step-title">AI Journal & Review</div>
-        <div class="step-desc">Every trade is logged with entry rationale and Greeks against your configured rules. A morning briefing and EOD summary show how your positions performed relative to your own parameters — educational context for your own analysis.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON CALLOUT -->
-<div style="max-width:980px;margin:0 auto;padding:0 40px 0;">
-  <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:22px 28px;display:flex;align-items:flex-start;gap:16px;">
-    <span style="font-size:1.1rem;margin-top:1px;flex-shrink:0;">⚡</span>
-    <div>
-      <span style="color:var(--white);font-size:0.92rem;font-weight:500;">WheelBot targets 21–45 DTE with live IV Rank filtering, rather than selling the nearest expiry.</span>
-      <span style="color:var(--muted);font-size:0.85rem;margin-left:8px;">VIX-gated, delta-targeted, and driven entirely by thresholds you set.</span>
-    </div>
+<div class="lp-strip">
+  <div class="lp-strip-in">
+    <span><strong>Tradier</strong> and <strong>tastytrade</strong></span>
+    <span><strong>7</strong> strategies</span>
+    <span><strong>Paper</strong> and live</span>
+    <span><strong>Approve</strong> in the app</span>
+    <span><strong>Kill switch</strong> on every account</span>
   </div>
 </div>
+
+<!-- FIRST VISIT -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="section-label">What happens when you click</div>
+    <h2>You'll see your first scan the next market day.</h2>
+    <p class="lp-lead">No sales call. Here's exactly what the first visit looks like.</p>
+    <div class="lp-grid">
+      <div class="lp-card"><span class="lp-k">1 · 1 min</span><h3>Create your account</h3><p>Sign up with email. Add a card for the <span class="trial-days">60</span>-day trial. Nothing is charged today.</p></div>
+      <div class="lp-card"><span class="lp-k">2 · 3 min</span><h3>Connect your broker</h3><p>Tradier or tastytrade, paper or live. Trade-only keys, checked before they're saved.</p></div>
+      <div class="lp-card"><span class="lp-k">3 · 2 min</span><h3>Pick a starter preset</h3><p>Three presets, Standard already selected. Add your watchlist. Change anything later.</p></div>
+      <div class="lp-card"><span class="lp-k">4 · next market day</span><h3>Watch it work</h3><p>The morning scan runs, and every trade or skip shows the rule behind it.</p></div>
+    </div>
+    <a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=first" class="btn-primary" role="button"><span>Start my <span class="trial-days">60</span>-day free trial →</span></a>
+  </div>
+</section>
+
+<!-- HOW IT DECIDES -->
+<section id="decisions">
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">How it decides</div>
+    <h2>No black box. Every trade comes with its reasons.</h2>
+    <p class="lp-lead">WheelBot doesn't pick stocks or predict prices. It checks your rules, in order, and writes down what passed and what didn't.</p>
+    <div class="lp-grid">
+      <div class="lp-card"><h3>Why it traded</h3><p>Each entry lists the checks it passed and the Greeks when it filled.</p><span class="lp-mono">09:46 scan · 18 symbols checked<br>✓ strike at 0.21 delta<br>✓ 34 days to expiry<br>✓ cash covers 100 × strike<br>→ limit order placed, filled at mid</span></div>
+      <div class="lp-card"><h3>Why it didn't</h3><p>Skipped setups show the rule that blocked them, so you tune rules instead of guessing.</p><span class="lp-mono">✗ earnings inside blackout<br>✗ bid–ask spread too wide<br>✗ not enough cash to secure the put<br>✗ would pass your 25-position cap</span></div>
+      <div class="lp-card"><h3>What it does next</h3><p>Open positions are watched all day for your roll, close and profit triggers.</p><span class="lp-mono">14:10 call at 0.52 delta<br>▸ your roll trigger is 0.50<br>→ roll proposed in Approvals<br>→ waiting for your approve</span></div>
+    </div>
+    <p class="lp-note">Examples of the app's logs on a paper account, not trading results.</p>
+  </div>
+</section>
+
+<!-- CONTROL MODES -->
+<section>
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">You decide how much it does</div>
+    <h2>Start hands-on. Let go when you trust it.</h2>
+    <div class="lp-grid">
+      <div class="lp-card"><span class="lp-k">Step 1</span><h3>Paper</h3><p>The full engine on your broker's paper account. See how your rules behave before a dollar moves.</p></div>
+      <div class="lp-card"><span class="lp-k">Step 2 · most start here live</span><h3>Approve each trade</h3><p>Every order waits for your tap in the app. Nothing goes out without you.</p></div>
+      <div class="lp-card"><span class="lp-k">Step 3</span><h3>Full auto</h3><p>Trades and rolls run on your rules, and the app logs every action.</p></div>
+      <div class="lp-card on"><span class="lp-k">Always on</span><h3>Kill switch</h3><p>One press stops all new orders. Plus caps of 25 symbols and 25 positions, stop levels and delta bounds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section id="strategies">
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">7 strategies, one plan</div>
+    <h2>The wheel, and everything around it.</h2>
+    <p class="lp-lead">The wheel is on when you start. Switch on any other strategy in Bot settings when you're ready. Each one runs inside the same rules, caps and kill switch.</p>
+    <div class="lp-grid">
+      <div class="lp-card on"><span class="lp-k">On by default</span><h3>Wheel</h3><p>Sell cash-secured puts, take assignment, sell covered calls.</p></div>
+      <div class="lp-card"><h3>Short-DTE</h3><p>Puts on shorter expiries for faster premium.</p></div>
+      <div class="lp-card"><h3>Iron Condor</h3><p>Defined risk on range-bound names.</p></div>
+      <div class="lp-card"><h3>Credit Spread</h3><p>Directional premium with a capped loss.</p></div>
+      <div class="lp-card"><h3>LEAP</h3><p>Long-dated calls in place of shares.</p></div>
+      <div class="lp-card"><h3>PMCC</h3><p>Sell calls against a LEAP for less capital.</p></div>
+      <div class="lp-card"><h3>Hedge</h3><p>Protective puts or collars, placed only when you approve each one.</p></div>
+    </div>
+    <p class="lp-mono">On every trade: earnings blackout, delta and expiry bounds, spread checks, position caps. Spreads, condors and PMCC need spread approval at your broker.</p>
+  </div>
+</section>
+
+<!-- INSIDE THE APP -->
+<section>
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">Inside the app</div>
+    <h2>Built for the 2 minutes you check it each day.</h2>
+    <p class="lp-lead">On desktop and phone. Screens shown from a paper account.</p>
+    <div class="lp-grid">
+      <div class="lp-card"><div class="lp-shot" aria-hidden="true">Screenshot coming soon</div><h3>Home</h3><p>Today's P&amp;L, open positions and the bot's next move.</p></div>
+      <div class="lp-card"><div class="lp-shot" aria-hidden="true">Screenshot coming soon</div><h3>Positions</h3><p>Greeks, days left and the rule managing each trade.</p></div>
+      <div class="lp-card"><div class="lp-shot" aria-hidden="true">Screenshot coming soon</div><h3>Approvals</h3><p>Trades and rolls waiting for your tap.</p></div>
+      <div class="lp-card"><div class="lp-shot" aria-hidden="true">Screenshot coming soon</div><h3>On your phone</h3><p>The whole app, with a guided tour on first open.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- VIDEOS — stays hidden until WB_VIDEOS (bottom script) has an entry. -->
 <div id="videosBlock" hidden>
@@ -1308,33 +1339,45 @@
 </section>
 </div>
 
+<!-- FIT -->
+<section>
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">Straight answer</div>
+    <h2>Is WheelBot for you?</h2>
+    <div class="lp-grid">
+      <div class="lp-card"><h3>A good fit if you</h3><ul class="lp-list"><li>Already sell puts or covered calls, or want to learn on paper first</li><li>Have rules you know you should follow, and sometimes don't</li><li>Trade at Tradier or tastytrade, or will open an account there</li><li>Want to check in a few minutes a day</li></ul></div>
+      <div class="lp-card"><h3>Not a fit if you</h3><ul class="lp-list"><li>Want someone to pick trades or promise returns</li><li>Aren't approved for spreads, if you want more than the wheel</li><li>Need more than 25 symbols or 25 positions</li><li>Want to sell puts on margin</li><li>Aren't approved for options trading yet</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner" style="padding-top:40px;">
+    <div class="section-label">Before you connect a broker</div>
+    <h2>The questions we'd ask, too.</h2>
+    <div class="lp-faq">
+      <details><summary>Where is my money?</summary><p>In your own brokerage account, always. WheelBot sends orders to your account and never holds, moves or withdraws your funds.</p></details>
+      <details><summary>Can it trade without me?</summary><p>Only if you turn on full auto. On paper nothing real happens, and in approve mode every order waits for your tap. The kill switch stops new orders at once.</p></details>
+      <details><summary>How does it connect to my broker?</summary><p>With trade-only API credentials, checked with your broker before they're saved and stored encrypted. WheelBot can't move or withdraw money. Revoke access any time in Settings or at your broker.</p></details>
+      <details><summary>What happens to open trades if I cancel?</summary><p>Your bot stops. Open positions stay in your brokerage account exactly as they are, and WheelBot no longer manages them, so close or manage them yourself at your broker.</p></details>
+      <details><summary>When am I charged?</summary><p>Not for the first <span class="trial-days">60</span> days. Stripe holds your card, and you can cancel in the app before day <span class="trial-days">60</span> to pay $0. After that it's your plan price each month or year. First trial only.</p></details>
+      <details><summary>Why don't you show performance?</summary><p>Results depend on your rules, your symbols and the market, so a number from someone else's account says nothing about yours. A paper account on your own rules will.</p></details>
+      <details><summary>Do I need a big account?</summary><p>You need options approval for cash-secured puts at your broker, and enough cash to cover each put you sell: 100 × the strike. A $20 strike needs $2,000 set aside. Spreads and condors set aside their width less the credit. WheelBot never sells a put your cash can't cover.</p></details>
+    </div>
+  </div>
+</section>
+
 <div class="divider"></div>
 
 <!-- PRICING -->
 <section id="pricing">
   <div class="section-inner">
     <div class="section-label">Pricing</div>
-    <h2>One Plan.<br>Every Strategy. Your Rules.</h2>
-    <p style="color:var(--muted);max-width:660px;margin-bottom:16px;font-size:0.95rem;">
-      There is one WheelBot plan and it includes <strong style="color:var(--text);">everything</strong> — the
-      self-directed automation engine, every strategy module, every signal and integration, on your own brokerage
-      account. You configure everything; WheelBot executes the rules you set. WheelBot does not select securities
-      for you, advise on suitability, or override your parameters.
-    </p>
-    <!-- Status bar -->
-    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:32px;">
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--green);">✓ Tradier &amp; tastytrade · live · more brokerages rolling out</span>
-      <div style="width:1px;height:20px;background:var(--border);"></div>
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);">No free tier · no "unlimited" · flat monthly fee</span>
-      <div style="width:1px;height:20px;background:var(--border);"></div>
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);"><span class="trial-days">60</span>-day trial · card required · cancel anytime</span>
-    </div>
-
-    <!-- Trial note -->
-    <p style="color:var(--muted);max-width:760px;margin-bottom:32px;font-size:0.84rem;line-height:1.7;">
-      <strong style="color:var(--text);">Try it first:</strong> the plan starts with a <strong style="color:var(--text);"><span class="trial-days">60</span>-day trial</strong>,
-      then bills at your plan price. A card is required at signup; your trial and billing are managed by Stripe —
-      cancel anytime before it ends and you won't be charged.
+    <h2>One plan. Every feature. $0 for <span class="trial-days">60</span> days.</h2>
+    <p class="lp-lead" style="margin-bottom:28px;">
+      Same features at both prices. Founding members keep $99 for as long as they stay.
+      <span class="lp-seats seat-hide"><span id="founderSeats" class="seat-count">first 100 members</span></span>
     </p>
 
     <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 980px;">
@@ -1345,22 +1388,17 @@
         <div class="price-tier">Founding member</div>
         <div class="price-name">WheelBot</div>
         <div class="price-amount">$99<span>/mo</span></div>
-        <div class="price-desc" style="min-height:auto;">or $990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--green);margin:10px 0 14px;letter-spacing:.04em;">
-          Locked while you stay subscribed · <span id="founderSeats">first 100 members</span> · standard price $199/mo after
-        </div>
-        <ul class="price-features">
-          <li><strong>Everything</strong> — same plan, same features, founder price</li>
-          <li>Self-directed automated <strong>CSP + covered calls</strong> on your account</li>
-          <li>Credit spreads, Iron Condor, LEAP &amp; leveraged covered calls (PMCC)</li>
-          <li>AI morning briefing + EOD journal review</li>
-          <li>IV Rank, percentile &amp; earnings-risk calendar</li>
-          <li>Slack alerts + tap-to-approve manual approvals</li>
-          <li>Live + paper trading · up to 25 symbols / 25 positions</li>
-          <li>Auto-roll, stop levels, profit targets &amp; kill switch</li>
-          <li>1 connected brokerage account</li>
+        <div class="price-desc" style="min-height:auto;">or $990/yr · price locked while subscribed</div>
+        <ul class="price-features" style="margin-top:14px;">
+          <li>All 7 strategies</li>
+          <li>Paper and live trading</li>
+          <li>Approvals and alerts in the app</li>
+          <li>Kill switch, caps and stop levels</li>
+          <li>Up to 25 symbols and 25 positions · 1 brokerage account</li>
+          <li>Every new feature as it ships</li>
         </ul>
-        <a class="btn-tier primary" href="https://app.wheelbot.io/sign-up" style="display:block;text-align:center;text-decoration:none;">Start Free Trial →</a>
+        <a class="btn-tier primary" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-founder" style="display:block;text-align:center;text-decoration:none;">Start my free trial</a>
+        <p class="lp-note" style="margin-top:10px;text-align:center;">$0 today · cancel before day <span class="trial-days">60</span>, pay nothing</p>
         <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);margin-top:10px;line-height:1.6;border:1px solid rgba(245,166,35,0.2);border-radius:4px;padding:8px 10px;background:rgba(245,166,35,0.04);">
           ⚠ WheelBot places real trades in your own brokerage account under your direction. You are responsible for all positions and outcomes. Stop levels and profit targets are order instructions, not guarantees — they do not guarantee an execution price, and gaps can fill beyond them. Not suitable for all investors.
         </p>
@@ -1372,25 +1410,22 @@
         <div class="price-tier">Standard</div>
         <div class="price-name">WheelBot</div>
         <div class="price-amount">$199<span>/mo</span></div>
-        <div class="price-desc" style="min-height:auto;">or $1,990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin:10px 0 14px;letter-spacing:.04em;">
-          The same plan, once founding seats are gone
-        </div>
-        <ul class="price-features">
-          <li><strong>Everything</strong> in the plan — identical features</li>
-          <li>Self-directed automated <strong>CSP + covered calls</strong> on your account</li>
-          <li>Credit spreads, Iron Condor, LEAP &amp; leveraged covered calls (PMCC)</li>
-          <li>AI morning briefing + EOD journal review</li>
-          <li>IV Rank, percentile &amp; earnings-risk calendar</li>
-          <li>Slack alerts + tap-to-approve manual approvals</li>
-          <li>Live + paper trading · up to 25 symbols / 25 positions</li>
-          <li>Auto-roll, stop levels, profit targets &amp; kill switch</li>
-          <li>1 connected brokerage account</li>
+        <div class="price-desc" style="min-height:auto;">or $1,990/yr · after founding seats are gone</div>
+        <ul class="price-features" style="margin-top:14px;">
+          <li>Everything in Founding</li>
           <li class="dim">API access — in development</li>
         </ul>
-        <a class="btn-tier outline" href="https://app.wheelbot.io/sign-up" style="display:block;text-align:center;text-decoration:none;">Start Free Trial →</a>
+        <a class="btn-tier outline" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-standard" style="display:block;text-align:center;text-decoration:none;">Start my free trial</a>
+        <p class="lp-note" style="margin-top:10px;text-align:center;">$0 today · cancel before day <span class="trial-days">60</span>, pay nothing</p>
       </div>
 
+    </div>
+
+    <div class="lp-timeline">
+      <span><strong>Today</strong><br>Create account, add card. $0.</span>
+      <span><strong>Days 1–<span class="trial-days">60</span></strong><br>Paper or live, every feature. $0.</span>
+      <span><strong>Before day <span class="trial-days">60</span></strong><br>Cancel in the app. Still $0.</span>
+      <span><strong>Day <span class="trial-days-next">61</span></strong><br>First charge at your plan price.</span>
     </div>
 
     <!-- What "one plan" means -->
@@ -1409,7 +1444,7 @@
           <div style="font-weight:600;color:var(--white);font-size:0.9rem;margin-bottom:8px;">Everyone after</div>
           <ul style="list-style:none;font-size:0.82rem;color:var(--muted);line-height:2;">
             <li>→ $199/mo for the identical plan</li>
-            <li>→ No feature tiers, no "unlimited"</li>
+            <li>→ No feature tiers, no free tier, no "unlimited"</li>
             <li>→ Cancel anytime; nothing is auto-upgraded</li>
           </ul>
         </div>
@@ -1423,8 +1458,7 @@
     <p style="color:var(--muted);margin-top:24px;font-size:0.82rem;max-width:720px;line-height:1.8;">
       ⚠ WheelBot is self-directed automation software, not an investment adviser. The plan places real trades in your own
       brokerage account under your own direction — WheelBot does not manage your money, select securities for you, or
-      override your parameters. Options trading is not suitable for all investors. Launch access is invite-only and
-      limited to a capacity-gated initial cohort. Read the full
+      override your parameters. Options trading is not suitable for all investors. Read the full
       <a href="https://app.wheelbot.io/terms" style="color:var(--green);">Terms &amp; Risk Disclosure</a>
       and the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" style="color:var(--green);" target="_blank" rel="noopener">Characteristics &amp; Risks of Standardized Options</a> before trading.
     </p>
@@ -1436,20 +1470,14 @@
 <!-- FOUNDER -->
 <section id="founder" class="founder-section">
   <div class="section-inner">
-    <div class="section-label">Who Built This</div>
-    <h2>Built by a Trading Enthusiast,<br>for Personal Use.</h2>
+    <div class="section-label">Who built this</div>
     <div class="founder-card">
       <div class="founder-avatar">SG</div>
       <div>
-        <div class="founder-name">The Builder</div>
-        <div class="founder-title">Options Trader · Learning from Real Trades · Built This for My Own Account</div>
         <div class="founder-quote">
-          "I'm not a professional trader — I'm someone who got serious about the Wheel Strategy, learned it through real trades (and real losses), and eventually got tired of undermining my own rules.
-          <br><br>
-          I kept missing the morning entry window because life got in the way. I'd hold positions past my own delta trigger because I convinced myself it would bounce. I knew the rules — I just couldn't execute them consistently. So I spent months building the system that would.
-          <br><br>
-          WheelBot runs my configured rules every morning — scanning my watchlist, evaluating strikes against my parameters, placing limit orders, and managing exits — on my account, with my money. It's a personal automation project I decided to share. Not financial advice. Not a fund. Just a tool that executes the rules I set, because I couldn't maintain them manually."
+          "I learned the wheel through real trades and real losses. I kept missing entries and holding past my own delta triggers, so I built a tool to follow my rules for me. Try it on paper. If it doesn't earn your trust in <span class="trial-days">60</span> days, cancel and it costs you nothing."
         </div>
+        <div class="founder-title" style="margin-top:12px;">Founder, WheelBot</div>
       </div>
     </div>
   </div>
@@ -1457,29 +1485,17 @@
 
 <div class="divider"></div>
 
-<!-- FINAL CTA / INVITE -->
+<!-- FINAL CTA -->
 <section id="invite">
   <div class="section-inner" style="text-align:center; padding: 100px 40px;">
-    <div class="section-label">Founding Seats Open</div>
-    <h2 style="margin-bottom:16px;">Stop Leaving Premium<br>on the Table.</h2>
-    <p style="color:var(--muted); max-width:560px; margin:0 auto 16px; font-size:0.95rem;">
-      Create your account, start on a <strong style="color:var(--text);">paper account</strong> if you like, and set your rules.
-      Your plan starts through secure Stripe checkout with a <span class="trial-days">60</span>-day trial; you won't be charged
-      until it ends, and you can cancel anytime before then. The first 100 subscribers lock the founding-member price.
+    <h2 style="margin-bottom:16px;">See your rules run this week, on paper.</h2>
+    <p style="color:var(--muted); max-width:560px; margin:0 auto 28px; font-size:0.95rem;">
+      About 10 minutes to set up. $0 for <span class="trial-days">60</span> days.
+      <span class="seat-hide">Founding price while <span class="seat-count">the first 100 members</span> last.</span>
     </p>
-    <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--amber);margin:0 auto 24px;max-width:560px;letter-spacing:.04em;">
-      ⚠ Nothing trades live until you connect a brokerage account and turn it on. Options trading is not suitable for all investors.
-    </p>
-    <!-- Price pills — one plan, two prices -->
-    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px;">
-      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);">Founding member · $99/mo · locked while subscribed</span>
-      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Standard · $199/mo</span>
-    </div>
-    <a class="btn-primary" href="https://app.wheelbot.io/sign-up" style="font-size:1.05rem; padding:18px 40px; border:none; cursor:pointer;">
-      ⚡ Start Your <span class="trial-days">60</span>-Day Free Trial
-    </a>
+    <a class="btn-primary" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=final" style="font-size:1.05rem; padding:18px 40px;"><span>Start my <span class="trial-days">60</span>-day free trial →</span></a>
     <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:16px;letter-spacing:.04em;">
-      $0 for <span class="trial-days">60</span> days · Cancel before it ends and pay nothing ·
+      Opens sign-up in the app ·
       <a href="#invite" onclick="openInvite();return false;" style="color:var(--green);">Not ready? Tell us what you need</a>
     </p>
   </div>
@@ -1498,7 +1514,7 @@
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
         <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Real Performance Data</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">No actual trading results or performance figures are presented on this website. The sample session log and any videos are illustrative only, recorded on a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</p>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">No actual trading results or performance figures are presented on this website. The example screens, logs and any videos are illustrative only, from a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
@@ -1508,7 +1524,7 @@
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
         <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Risk of Loss</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. You are solely responsible for your own trading decisions and any resulting gains or losses.</p>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. Spreads, iron condors and LEAP calls can lose their full defined maximum, and a hedge costs its premium. You are solely responsible for your own trading decisions and any resulting gains or losses.</p>
       </div>
 
       <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
@@ -1713,6 +1729,9 @@
   document.querySelectorAll('.trial-days').forEach(function (el) {
     el.textContent = String(WB_TRIAL_DAYS);
   });
+  document.querySelectorAll('.trial-days-next').forEach(function (el) {
+    el.textContent = String(WB_TRIAL_DAYS + 1);
+  });
 
   // ── FOUNDING SEATS — live from the platform ───────────────────────────────
   // The seat count is derived server-side from real subscriptions, so the
@@ -1730,8 +1749,15 @@
       .then(function (o) {
         if (!o) return;
         if (o.active) {
-          seats.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left';
+          // Every seat badge on the page (hero, pricing, final call to action).
+          document.querySelectorAll('.seat-count').forEach(function (el) {
+            el.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left';
+          });
         } else {
+          // Offer over: no seat badge anywhere, and the hero says the standard price.
+          document.querySelectorAll('.seat-hide').forEach(function (el) { el.style.display = 'none'; });
+          var badge = document.querySelector('.hero-badge');
+          if (badge) badge.textContent = 'One plan · $199/mo · $0 for ' + WB_TRIAL_DAYS + ' days';
           founder.style.display = 'none';
           standard.classList.add('featured');
           var tier = standard.querySelector('.price-tier');
