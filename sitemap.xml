@@ -3,7 +3,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://wheelbot.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <!-- One block per video in WB_VIDEOS (index.html), e.g.:
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg</video:thumbnail_loc>
@@ -14,4 +14,6 @@
     </video:video>
     -->
   </url>
+  <url><loc>https://wheelbot.io/terms</loc></url>
+  <url><loc>https://wheelbot.io/privacy</loc></url>
 </urlset>
