@@ -25,1049 +25,22 @@
 <meta name="twitter:description" content="Self-directed options automation on your own brokerage account. You set the rules; WheelBot runs them.">
 <meta name="twitter:image" content="https://wheelbot.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --black: #080c10;
-    --panel: #0d1117;
-    --border: #1e2a38;
-    --green: #00e87a;
-    --green-dim: #00e87a22;
-    --amber: #f5a623;
-    --red: #ff4757;
-    --text: #c9d1d9;
-    --muted: #7a848e; /* 5.1:1 on --black (was #586069 = 3.1:1, failed WCAG AA) */
-    --white: #f0f6fc;
-  }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* GRID OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,232,122,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,232,122,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    height: 64px;
-    background: rgba(8,12,16,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 0.12em;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .nav-logo span { color: var(--green); }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--green); }
-
-  .nav-cta {
-    background: var(--green);
-    color: var(--black) !important;
-    padding: 8px 18px;
-    border-radius: 4px;
-    font-weight: 600 !important;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 120px 40px 80px;
-    max-width: 1100px;
-    margin: 0 auto;
-    z-index: 1;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--green);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.2s forwards;
-  }
-
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    /* 8vw / 7.25rem max keeps "SYSTEMATIZED." clear of the sample terminal (≥1100px). */
-    font-size: clamp(3.5rem, 8vw, 7.25rem);
-    line-height: 0.92;
-    letter-spacing: 0.04em;
-    color: var(--white);
-    margin-bottom: 12px;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.35s forwards;
-  }
-
-  h1 .accent { color: var(--green); }
-
-  .hero-sub {
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    color: var(--muted);
-    max-width: 580px;
-    margin: 20px 0 48px;
-    font-weight: 300;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.5s forwards;
-  }
-
-  .hero-sub strong { color: var(--text); font-weight: 500; }
-
-  /* ── LIVE STATS TICKER ── */
-  .stats-row {
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.65s forwards;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .stat-val {
-    font-family: 'DM Mono', monospace;
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: var(--green);
-    letter-spacing: -0.02em;
-  }
-
-  .stat-val.neg { color: var(--red); }
-  .stat-val.amber { color: var(--amber); }
-
-  .stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  /* ── CTA BUTTONS ── */
-  .cta-group {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.8s forwards;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--green);
-    color: var(--black);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-primary:hover {
-    background: #00ff88;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(0,232,122,0.3);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: transparent;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  /* ── TERMINAL WIDGET ── */
-  .terminal {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 420px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,232,122,0.05);
-    opacity: 0;
-    animation: fadeLeft 0.9s 0.9s forwards;
-    display: none;
-  }
-
-  @media (min-width: 1100px) { .terminal { display: block; } }
-
-  .term-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    background: #161b22;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot-r { background: #ff5f56; }
-  .dot-y { background: #ffbd2e; }
-  .dot-g { background: #27c93f; }
-
-  .term-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-left: 8px;
-    letter-spacing: 0.06em;
-  }
-
-  .term-body {
-    padding: 20px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    line-height: 1.8;
-  }
-
-  .t-line { opacity: 0; }
-  .t-line:nth-child(1) { animation: fadeIn 0.3s 1.4s forwards; }
-  .t-line:nth-child(2) { animation: fadeIn 0.3s 1.7s forwards; }
-  .t-line:nth-child(3) { animation: fadeIn 0.3s 2.0s forwards; }
-  .t-line:nth-child(4) { animation: fadeIn 0.3s 2.3s forwards; }
-  .t-line:nth-child(5) { animation: fadeIn 0.3s 2.6s forwards; }
-  .t-line:nth-child(6) { animation: fadeIn 0.3s 2.9s forwards; }
-  .t-line:nth-child(7) { animation: fadeIn 0.3s 3.2s forwards; }
-  .t-line:nth-child(8) { animation: fadeIn 0.3s 3.5s forwards; }
-  .t-line:nth-child(9) { animation: fadeIn 0.3s 3.8s forwards; }
-  .t-line:nth-child(10) { animation: fadeIn 0.3s 4.1s forwards; }
-
-  .t-green { color: var(--green); }
-  .t-amber { color: var(--amber); }
-  .t-red { color: var(--red); }
-  .t-muted { color: var(--muted); }
-  .t-white { color: var(--white); }
-
-  /* ── SECTIONS ── */
-  section { position: relative; z-index: 1; }
-
-  .section-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 80px 40px;
-  }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 16px;
-  }
-
-  h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: 0.06em;
-    color: var(--white);
-    line-height: 1.05;
-    margin-bottom: 20px;
-  }
-
-  /* ── PAIN POINTS ── */
-  .pain-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-    margin-top: 48px;
-  }
-
-  .pain-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 32px;
-    transition: border-color 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .pain-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--green);
-    transform: scaleX(0);
-    transition: transform 0.3s;
-    transform-origin: left;
-  }
-
-  .pain-card:hover { border-color: rgba(0,232,122,0.3); }
-  .pain-card:hover::before { transform: scaleX(1); }
-
-  .pain-icon {
-    font-size: 1.8rem;
-    margin-bottom: 16px;
-  }
-
-  .pain-title {
-    font-weight: 600;
-    color: var(--white);
-    font-size: 1rem;
-    margin-bottom: 10px;
-  }
-
-  .pain-body {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ── HOW IT WORKS ── */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0;
-    margin-top: 48px;
-    position: relative;
-  }
-
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: 32px;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-  }
-
-  .step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 0 24px;
-  }
-
-  .step-num {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: var(--green-dim);
-    border: 1px solid var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    color: var(--green);
-    margin-bottom: 24px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .step-title {
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 10px;
-  }
-
-  .step-desc {
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ── PRICING ── */
-  #pricing { background: linear-gradient(180deg, var(--black) 0%, #0a1020 100%); }
-
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 48px;
-  }
-
-  .price-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 32px 28px;
-    position: relative;
-    transition: all 0.3s;
-  }
-
-  .price-card.featured {
-    border-color: var(--green);
-    background: linear-gradient(135deg, #0d1117, #0d2018);
-  }
-
-  /* Founder card only — the standard card can become .featured once seats are gone. */
-  #founderCard.featured::after {
-    content: 'FOUNDER PRICE';
-    position: absolute;
-    top: -1px; right: 20px;
-    background: var(--green);
-    color: var(--black);
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    padding: 4px 10px;
-    border-radius: 0 0 4px 4px;
-  }
-
-  .price-card:hover:not(.featured) { border-color: rgba(0,232,122,0.2); transform: translateY(-2px); }
-  .price-card.featured:hover { transform: translateY(-2px); }
-
-  .price-tier {
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .price-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: 0.08em;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .price-amount {
-    font-family: 'DM Mono', monospace;
-    font-size: 2.2rem;
-    color: var(--green);
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-
-  .price-amount span {
-    font-size: 0.9rem;
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  .price-desc {
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-bottom: 24px;
-    min-height: 40px;
-  }
-
-  .price-features {
-    list-style: none;
-    margin-bottom: 28px;
-  }
-
-  .price-features li {
-    font-size: 0.83rem;
-    color: var(--text);
-    padding: 6px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .price-features li::before {
-    content: '→';
-    color: var(--green);
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    flex-shrink: 0;
-  }
-
-  .price-features li.dim { color: var(--muted); }
-  .price-features li.dim::before { color: var(--border); }
-
-  .btn-tier {
-    width: 100%;
-    padding: 12px;
-    border-radius: 4px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
-    border: none;
-  }
-
-  .btn-tier.primary {
-    background: var(--green);
-    color: var(--black);
-  }
-
-  .btn-tier.primary:hover { background: #00ff88; }
-
-  .btn-tier.outline {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
-  .btn-tier.outline:hover { border-color: var(--green); color: var(--green); }
-
-  /* ── WAITLIST MODAL ── */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(8,12,16,0.92);
-    backdrop-filter: blur(8px);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-  }
-
-  .modal-overlay.active {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .modal {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 48px;
-    max-width: 520px;
-    width: 100%;
-    position: relative;
-    transform: translateY(20px);
-    transition: transform 0.3s;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-
-  .modal-overlay.active .modal { transform: translateY(0); }
-
-  .modal-close {
-    position: absolute;
-    top: 16px; right: 20px;
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 1.4rem;
-    cursor: pointer;
-    line-height: 1;
-    transition: color 0.2s;
-  }
-
-  .modal-close:hover { color: var(--white); }
-
-  .modal-tag {
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 12px;
-  }
-
-  .modal h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.2rem;
-    letter-spacing: 0.06em;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .modal-sub {
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-bottom: 32px;
-  }
-
-  .form-group {
-    margin-bottom: 20px;
-  }
-
-  .form-label {
-    display: block;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    background: #0d1117;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 12px 14px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    color: var(--white);
-    transition: border-color 0.2s;
-    appearance: none;
-  }
-
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    outline: none;
-    border-color: var(--green);
-  }
-
-  .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23586069' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-
-  .form-textarea { resize: vertical; min-height: 80px; }
-
-  .radio-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .radio-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #0d1117;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.85rem;
-    color: var(--text);
-  }
-
-  .radio-option input[type="radio"] { display: none; }
-
-  .radio-option.selected,
-  .radio-option:has(input:checked) {
-    border-color: var(--green);
-    background: var(--green-dim);
-    color: var(--green);
-  }
-
-  .submit-btn {
-    width: 100%;
-    padding: 16px;
-    background: var(--green);
-    color: var(--black);
-    border: none;
-    border-radius: 4px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: all 0.2s;
-    letter-spacing: 0.02em;
-  }
-
-  .submit-btn:hover { background: #00ff88; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,232,122,0.3); }
-
-  .form-note {
-    font-size: 0.75rem;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 12px;
-  }
-
-  /* ── SUCCESS STATE ── */
-  .success-state {
-    text-align: center;
-    display: none;
-    padding: 20px 0;
-  }
-
-  .success-icon {
-    font-size: 3rem;
-    margin-bottom: 16px;
-  }
-
-  .success-state h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    color: var(--green);
-    letter-spacing: 0.06em;
-    margin-bottom: 12px;
-  }
-
-  .success-state p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  /* ── SOCIAL PROOF / FOUNDER ── */
-  .founder-section {
-    border-top: 1px solid var(--border);
-  }
-
-  .founder-card {
-    display: flex;
-    gap: 40px;
-    align-items: flex-start;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 40px;
-    margin-top: 48px;
-  }
-
-  .founder-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #0d2018, #1a4030);
-    border: 2px solid var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    color: var(--green);
-    flex-shrink: 0;
-  }
-
-  .founder-name {
-    font-weight: 600;
-    color: var(--white);
-    font-size: 1.05rem;
-    margin-bottom: 4px;
-  }
-
-  .founder-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--green);
-    letter-spacing: 0.08em;
-    margin-bottom: 16px;
-  }
-
-  .founder-quote {
-    font-size: 0.92rem;
-    color: var(--text);
-    line-height: 1.75;
-    font-style: italic;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.2rem;
-    letter-spacing: 0.12em;
-    color: var(--white);
-  }
-
-  .footer-logo span { color: var(--green); }
-
-  .footer-note {
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-  }
-
-  .footer-social {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .footer-social a {
-    font-family: 'DM Mono', monospace;
-    font-size:0.7rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    transition: color 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .footer-social a:hover { color: var(--green); }
-
-  /* ── DIVIDER ── */
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeLeft {
-    from { opacity: 0; transform: translate(20px, -50%); }
-    to { opacity: 1; transform: translate(0, -50%); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* ── VIDEOS (hidden until WB_VIDEOS has an entry) ── */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
-  }
-  .video-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    min-width: 0;
-  }
-  .video-frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    max-width: 100%;
-    background: linear-gradient(135deg, #0d2018, #10161f);
-  }
-  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video-play {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    border: 0; padding: 0; cursor: pointer;
-    background: transparent;
-    display: grid; place-items: center;
-  }
-  .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .video-play .play-dot {
-    position: relative;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    display: grid; place-items: center;
-    transition: transform 0.2s;
-  }
-  .video-play .play-dot::after {
-    content: '';
-    border-left: 16px solid var(--black);
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
-    margin-left: 5px;
-  }
-  .video-play:hover .play-dot { transform: scale(1.08); }
-  .video-tag, .video-dur {
-    position: absolute;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgba(8,12,16,0.85);
-  }
-  .video-tag { top: 10px; left: 10px; color: var(--amber); border: 1px solid rgba(245,166,35,0.4); }
-  .video-dur { bottom: 10px; right: 10px; color: var(--white); }
-  .video-meta { padding: 14px 16px; }
-  .video-title { color: var(--white); font-weight: 600; font-size: 0.95rem; }
-  .video-desc { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
-
-  /* ── RESPONSIVE ── */
-  /* ── ACCESSIBILITY ── */
-  .skip-link {
-    position: absolute;
-    top: -100px;
-    left: 20px;
-    z-index: 9999;
-    background: var(--green);
-    color: var(--black);
-    font-family: 'DM Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 10px 20px;
-    border-radius: 4px;
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    transition: top 0.2s;
-  }
-  .skip-link:focus { top: 16px; }
-  *:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
-
-  /* ── HAMBURGER ── */
-  .nav-burger {
-    display: none;
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 6px 9px;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .nav-burger span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: var(--text);
-    border-radius: 2px;
-    transition: all 0.25s;
-  }
-  .nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-  @media (max-width: 768px) {
-    nav { padding: 0 20px; }
-    .nav-burger { display: flex; }
-    .nav-links {
-      display: none;
-      position: fixed;
-      top: 64px; left: 0; right: 0;
-      background: rgba(8,12,16,0.97);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      flex-direction: column;
-      gap: 0;
-      padding: 12px 0;
-      z-index: 99;
-    }
-    .nav-links.open { display: flex; }
-    .nav-links li { width: 100%; }
-    .nav-links a {
-      display: block;
-      padding: 14px 24px;
-      font-size: 0.85rem;
-      border-bottom: 1px solid rgba(30,42,56,0.4);
-    }
-    .nav-links li:last-child a { border-bottom: none; }
-    .nav-cta { margin: 8px 16px; border-radius: 4px; text-align: center; }
-    .hero { padding: 100px 20px 60px; }
-    .section-inner { padding: 60px 20px; }
-    .founder-card { flex-direction: column; gap: 20px; }
-    footer { gap: 16px; }
-    footer > div:first-child { flex-direction: column; gap: 12px; align-items: flex-start; }
-    .footer-social { flex-direction: column; align-items: flex-start; }
-    .pricing-grid { grid-template-columns: 1fr; }
-    .modal { padding: 32px 24px; }
-    .radio-group { grid-template-columns: 1fr; }
-  }
-
-  /* ── In-house "Request an Invite" modal (replaces Tally) ──────────────── */
+:root{--bg:#f7f8f6;--surface:#ffffff;--surface2:#eef1ec;--text:#0f1712;--muted:#5b6660;--border:#dde3dc;--accent:#0a8f52;--accent-ink:#ffffff;--accent2:#e39a14;--warn:#b4580b;--glow:rgba(10,143,82,.18);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0d;--surface:#121815;--surface2:#18201c;--text:#eef3ef;--muted:#97a39c;--border:#26302b;--accent:#22d47f;--accent-ink:#04140b;--accent2:#f5b43a;--warn:#f0a25a;--glow:rgba(34,212,127,.16)}}
+:root[data-theme="dark"]{--bg:#0b0f0d;--surface:#121815;--surface2:#18201c;--text:#eef3ef;--muted:#97a39c;--border:#26302b;--accent:#22d47f;--accent-ink:#04140b;--accent2:#f5b43a;--warn:#f0a25a;--glow:rgba(34,212,127,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:64px}a{color:inherit;text-decoration:none}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:15px 24px;border-radius:12px;font-weight:800;font-size:16.5px;box-shadow:0 10px 30px var(--glow)}
+.wrap{max-width:1120px;margin:0 auto;padding:72px 16px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.h2{font-size:clamp(27px,4.6vw,42px);letter-spacing:-.025em;line-height:1.08;margin:8px 0 12px}.lead{color:var(--muted);max-width:660px;margin:0 0 32px;font-size:17px}.band{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph{background:var(--surface2);border:1px dashed var(--warn);color:var(--warn);border-radius:6px;padding:0 5px;font-size:.92em}
+
+:root{--green:var(--accent);--green-dim:var(--glow);--panel:var(--surface);--black:var(--bg);--white:var(--text);--amber:var(--accent2);--red:var(--warn)}
+.disc{max-width:1120px;margin:0 auto;padding:0 16px 40px}.disc details{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:14px 18px}.disc summary{font-weight:700;cursor:pointer}.disc .dx{font-size:13px;color:var(--muted);display:grid;gap:10px;margin-top:10px}.disc .dx b{color:var(--text)}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.own>div{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.own h3{margin:0 0 6px;font-size:16.5px}.own p{margin:0;color:var(--muted);font-size:14.5px}
+.foot-in a{text-decoration:underline}
+
+/* ── In-house "Request an Invite" modal (replaces Tally) ──────────────── */
   .wb-ov{position:fixed;inset:0;background:rgba(3,6,9,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
   .wb-ov.on{display:flex}
   .wb-modal{width:100%;max-width:480px;max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:wbpop .22s cubic-bezier(.2,.8,.2,1)}
@@ -1127,444 +100,179 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
-
-<!-- NAV -->
-<a href="#hero" class="skip-link">Skip to main content</a>
-<nav role="navigation" aria-label="Main navigation">
-  <a href="/" class="nav-logo" aria-label="WheelBot home">Wheel<span>Bot</span></a>
-  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links" id="navLinks" role="list">
-    <li><a href="#how-it-works">How It Works</a></li>
-    <li id="navVideos" hidden><a href="#videos">Videos</a></li>
-    <li><a href="#pricing">Plans</a></li>
-    <li><a href="#founder">About</a></li>
-    <li><a href="mailto:wheelbotai@gmail.com">Contact</a></li>
-    <li><a href="https://app.wheelbot.io/sign-up" class="nav-cta">Start Free Trial</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero" aria-label="Hero">
-  <div class="hero">
-    <div class="hero-badge" role="status">Invite-Only Launch — Capacity-Gated Cohort</div>
-    <h1>The Wheel<br>Strategy.<br><span class="accent">Systematized.<br>Automated.</span></h1>
-    <p class="hero-sub">
-      Runs the morning entry window whether or not you are at the desk, and exits when your rules say exit.
-      WheelBot runs the rules <strong>you</strong> configure — scanning your watchlist, evaluating strikes against your parameters, placing limit orders, and managing exits —
-      <strong>on your own brokerage account, with your money, under your direction</strong>.
-    </p>
-
-    <!-- Product facts only — never performance figures (see "No Real Performance Data" below). -->
-    <div class="stats-row">
-      <div class="stat">
-        <div class="stat-val">21–45</div>
-        <div class="stat-label">Day Expiry Window</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">7</div>
-        <div class="stat-label">Strategies</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val amber">2</div>
-        <div class="stat-label">Brokers · Tradier &amp; tastytrade</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val"><span class="trial-days">60</span></div>
-        <div class="stat-label">Day Trial</div>
-      </div>
-    </div>
-
-    <div class="cta-group">
-      <a href="https://app.wheelbot.io/sign-up" class="btn-primary" role="button">
-        ⚡ Start Your <span class="trial-days">60</span>-Day Free Trial
-      </a>
-      <a href="#how-it-works" class="btn-secondary" aria-label="See how WheelBot works">
-        → See How It Works
-      </a>
-    </div>
-
-    <!-- Terminal -->
-    <div class="terminal">
-      <div class="term-header">
-        <div class="dot dot-r"></div>
-        <div class="dot dot-y"></div>
-        <div class="dot dot-g"></div>
-        <div class="term-title">wheelbot_session.log — sample · 09:46 ET</div>
-      </div>
-      <div class="term-body">
-        <div class="t-line t-muted">▸ open +15 min. entry window on. scanning 24 tickers...</div>
-        <div class="t-line t-white">▸ AMD   IVR:58  delta:0.24  ✓ threshold met</div>
-        <div class="t-line t-white">▸ MSFT  IVR:41  delta:0.22  ✓ threshold met</div>
-        <div class="t-line t-muted">▸ TSLA  IVR:22  — below IVR floor, skip</div>
-        <div class="t-line t-amber">▸ VIX:18.4 → regime: NORMAL. params nominal.</div>
-        <div class="t-line t-green">▸ SELL 1x AMD  35 DTE 0.24Δ put @ lmt → FILLED</div>
-        <div class="t-line t-green">▸ SELL 1x MSFT 35 DTE 0.22Δ put @ lmt → FILLED</div>
-        <div class="t-line t-muted">▸ positions: 2 new · 0 rolls due · 0 alerts</div>
-        <div class="t-line t-muted">▸ next scan: 11:00 ET</div>
-        <div class="t-line t-green">▸ portfolio delta: -0.31 ✓ within bounds</div>
-      </div>
-      <div style="padding:8px 20px 14px;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);letter-spacing:.06em;border-top:1px solid var(--border);">⚠ Sample output — illustrative only.</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- PAIN POINTS -->
-<section>
-  <div class="section-inner">
-    <div class="section-label">The Problem</div>
-    <h2>You Have a Strategy.<br>You Just Don't Execute It.</h2>
-    <div class="pain-grid">
-      <div class="pain-card">
-        <div class="pain-icon">⏰</div>
-        <div class="pain-title">You Miss the Setup Window</div>
-        <div class="pain-body">The best CSP entries happen between 9:45–10:15am. You're in a meeting. By noon the premium is gone and IV has compressed. WheelBot is always at the desk.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">😬</div>
-        <div class="pain-title">You Break Your Own Rules</div>
-        <div class="pain-body">Position goes against you. You hold past your delta trigger. You tell yourself "it'll bounce." The rules engine never second-guesses itself — it exits when the rules say exit.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">📉</div>
-        <div class="pain-title">You Ignore the VIX</div>
-        <div class="pain-body">Selling premium into a volatility spike is a capital-destroying mistake. WheelBot automatically tightens strike selection and reduces position size when VIX crosses the regime thresholds <strong>you set</strong>.</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-icon">🧩</div>
-        <div class="pain-title">You Can't Track It All</div>
-        <div class="pain-body">Three CSPs approaching expiry. Two assignments needing CC coverage. One roll due. One new setup signaling. Managing a live wheel book is a full-time cognitive load. WheelBot tracks every position, every expiry, every roll trigger — simultaneously.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- HOW IT WORKS -->
-<section id="how-it-works">
-  <div class="section-inner">
-    <div class="section-label">How It Works</div>
-    <h2>The System Behind the Signals.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title">Daily Market Scan</div>
-        <div class="step-desc">Each morning, the system scans the Wheel-suitable tickers <strong>on your watchlist</strong> for IV Rank, liquidity, and the technical conditions you've enabled. Only setups that pass all of your filters surface.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title">Strike Evaluation</div>
-        <div class="step-desc">Live Greeks from your broker's data feed are used to evaluate candidate strikes against your configured delta range and DTE window. MACD phase and support/resistance checks run as additional filters you can enable or disable.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-title">Regime Filter</div>
-        <div class="step-desc">VIX level determines parameter tightness against the thresholds you set. Elevated volatility means tighter strikes, smaller size, or no trade. The system respects the conditions you configure.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-title">Order Execution & Management</div>
-        <div class="step-desc">Limit orders are placed and walked if needed for fills. Positions are monitored intraday — delta breaches, earnings windows, and expiry triggers auto-roll or close per <strong>your</strong> rules, without hesitation.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">05</div>
-        <div class="step-title">AI Journal & Review</div>
-        <div class="step-desc">Every trade is logged with entry rationale and Greeks against your configured rules. A morning briefing and EOD summary show how your positions performed relative to your own parameters — educational context for your own analysis.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON CALLOUT -->
-<div style="max-width:980px;margin:0 auto;padding:0 40px 0;">
-  <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:22px 28px;display:flex;align-items:flex-start;gap:16px;">
-    <span style="font-size:1.1rem;margin-top:1px;flex-shrink:0;">⚡</span>
-    <div>
-      <span style="color:var(--white);font-size:0.92rem;font-weight:500;">WheelBot targets 21–45 DTE with live IV Rank filtering, rather than selling the nearest expiry.</span>
-      <span style="color:var(--muted);font-size:0.85rem;margin-left:8px;">VIX-gated, delta-targeted, and driven entirely by thresholds you set.</span>
-    </div>
-  </div>
+<header>
+<div style="position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)"><div style="max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="#top" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Wheel<span style="color:var(--accent)">Bot</span></a><nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="#decisions" style="color:var(--muted)">How it decides</a><a href="#pricing" style="color:var(--muted)">Pricing</a><a href="https://app.wheelbot.io/sign-in" style="color:var(--muted)">Sign in</a><a href="https://app.wheelbot.io/sign-up?plan=pro&src=landing" style="background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;font-weight:800">Start free</a></nav></div></div>
+<div id="top" style="max-width:1120px;margin:0 auto;padding:56px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center">
+<div>
+<div style="display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);margin-bottom:18px"><span style="color:var(--accent)">●</span> Founding price $99/mo · <span class="seat-left">first 100 members</span></div>
+<h1 style="font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px">Your wheel rules,<br>run every market day.<br><span style="color:var(--accent)">Try it with no broker first.</span></h1>
+<p style="font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:540px">WheelBot scans your watchlist, picks strikes inside your rules and manages every position in your own Tradier or tastytrade account. Start in Shadow mode on real-time quotes with a simulated account, no broker needed. Pay nothing for 60 days.</p>
+<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a>
+<ul style="list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px">
+<li>✓ <b>$0 for 60 days.</b> Cancel any time before day 60 and you're never charged.</li>
+<li>✓ <b>Shadow mode first.</b> No broker and no real trades until you connect one.</li>
+<li>✓ <b>Your money stays at your broker.</b> WheelBot never holds funds.</li>
+</ul>
 </div>
-
-<!-- VIDEOS — stays hidden until WB_VIDEOS (bottom script) has an entry. -->
-<div id="videosBlock" hidden>
-<div class="divider" style="margin-top:80px;"></div>
-<section id="videos" aria-labelledby="videosTitle">
-  <div class="section-inner">
-    <div class="section-label">Watch It Work</div>
-    <h2 id="videosTitle">See the Rules Run.</h2>
-    <p style="color:var(--muted);max-width:620px;font-size:0.95rem;">
-      Short walkthroughs recorded on a paper (sandbox) account. They show how the software works, not results.
-    </p>
-    <div class="video-grid" id="videoGrid"></div>
-    <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--amber);margin-top:24px;max-width:720px;letter-spacing:.04em;border:1px solid rgba(245,166,35,0.25);border-radius:4px;padding:10px 14px;background:rgba(245,166,35,0.04);">
-      ⚠ Recorded on a paper account. No real account results are shown. Options trading is not suitable for all investors.
-    </p>
-  </div>
-</section>
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 70px -30px var(--glow);overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px"><b>Today · Shadow account</b><span style="color:var(--muted)">VIX 15.8 · normal regime</span></div>
+<div style="padding:14px 16px;display:grid;gap:10px;font-size:14px">
+<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Sold 1 put · example ticker</b><span style="color:var(--accent);font-weight:800">Entered</span></div><div style="color:var(--muted);font-size:13px;margin-top:4px">Strike at 0.22 delta · 34 days · IV Rank 41</div><div style="font-family:var(--mono);font-size:12px;margin-top:8px;display:grid;gap:2px"><span>✓ delta inside 0.15–0.30</span><span>✓ expiry inside 21–45 days</span><span>✓ no earnings before expiry</span><span>✓ portfolio delta within bounds</span></div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Skipped · second ticker</b><span style="color:var(--warn);font-weight:800">Skipped</span></div><div style="font-family:var(--mono);font-size:12px;margin-top:8px">✗ earnings in 9 days, inside your blackout</div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Roll suggested</b><div style="color:var(--muted);font-size:13px">Call breached your 0.50 delta trigger</div></div><span style="background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:8px;padding:7px 12px;font-size:13px">Approve</span></div>
 </div>
+<div style="padding:10px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">Illustration of the app in Shadow mode. Tickers and numbers are examples, not results.</div>
+</div>
+</div>
+</header>
 
-<div class="divider"></div>
+<style>.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;max-width:1120px;margin:0 auto;padding:16px;font-size:14px;color:var(--muted)}.strip b{color:var(--text)}</style>
+<div class="band"><div class="strip"><span><b>Tradier</b> and <b>tastytrade</b></span><span><b>7</b> strategies</span><span><b>Shadow</b>, paper and live</span><span><b>Slack</b> tap-to-approve</span><span><b>Kill switch</b> on every account</span></div></div>
 
-<!-- PRICING -->
-<section id="pricing">
-  <div class="section-inner">
-    <div class="section-label">Pricing</div>
-    <h2>One Plan.<br>Every Strategy. Your Rules.</h2>
-    <p style="color:var(--muted);max-width:660px;margin-bottom:16px;font-size:0.95rem;">
-      There is one WheelBot plan and it includes <strong style="color:var(--text);">everything</strong> — the
-      self-directed automation engine, every strategy module, every signal and integration, on your own brokerage
-      account. You configure everything; WheelBot executes the rules you set. WheelBot does not select securities
-      for you, advise on suitability, or override your parameters.
-    </p>
-    <!-- Status bar -->
-    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:32px;">
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--green);">✓ Tradier &amp; tastytrade · live · more brokerages rolling out</span>
-      <div style="width:1px;height:20px;background:var(--border);"></div>
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);">No free tier · no "unlimited" · flat monthly fee</span>
-      <div style="width:1px;height:20px;background:var(--border);"></div>
-      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);"><span class="trial-days">60</span>-day trial · card required · cancel anytime</span>
-    </div>
-
-    <!-- Trial note -->
-    <p style="color:var(--muted);max-width:760px;margin-bottom:32px;font-size:0.84rem;line-height:1.7;">
-      <strong style="color:var(--text);">Try it first:</strong> the plan starts with a <strong style="color:var(--text);"><span class="trial-days">60</span>-day trial</strong>,
-      then bills at your plan price. A card is required at signup; your trial and billing are managed by Stripe —
-      cancel anytime before it ends and you won't be charged.
-    </p>
-
-    <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 980px;">
-
-      <!-- FOUNDING MEMBER — the same plan at the launch price. Hidden by the
-           script below once the platform reports zero seats left. -->
-      <div class="price-card featured" id="founderCard">
-        <div class="price-tier">Founding member</div>
-        <div class="price-name">WheelBot</div>
-        <div class="price-amount">$99<span>/mo</span></div>
-        <div class="price-desc" style="min-height:auto;">or $990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--green);margin:10px 0 14px;letter-spacing:.04em;">
-          Locked while you stay subscribed · <span id="founderSeats">first 100 members</span> · standard price $199/mo after
-        </div>
-        <ul class="price-features">
-          <li><strong>Everything</strong> — same plan, same features, founder price</li>
-          <li>Self-directed automated <strong>CSP + covered calls</strong> on your account</li>
-          <li>Credit spreads, Iron Condor, LEAP &amp; leveraged covered calls (PMCC)</li>
-          <li>AI morning briefing + EOD journal review</li>
-          <li>IV Rank, percentile &amp; earnings-risk calendar</li>
-          <li>Slack alerts + tap-to-approve manual approvals</li>
-          <li>Live + paper trading · up to 25 symbols / 25 positions</li>
-          <li>Auto-roll, stop levels, profit targets &amp; kill switch</li>
-          <li>1 connected brokerage account</li>
-        </ul>
-        <a class="btn-tier primary" href="https://app.wheelbot.io/sign-up" style="display:block;text-align:center;text-decoration:none;">Start Free Trial →</a>
-        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--amber);margin-top:10px;line-height:1.6;border:1px solid rgba(245,166,35,0.2);border-radius:4px;padding:8px 10px;background:rgba(245,166,35,0.04);">
-          ⚠ WheelBot places real trades in your own brokerage account under your direction. You are responsible for all positions and outcomes. Stop levels and profit targets are order instructions, not guarantees — they do not guarantee an execution price, and gaps can fill beyond them. Not suitable for all investors.
-        </p>
-      </div>
-
-      <!-- STANDARD — the same plan at the ongoing price. Becomes the featured
-           card once founding seats are gone. -->
-      <div class="price-card" id="standardCard">
-        <div class="price-tier">Standard</div>
-        <div class="price-name">WheelBot</div>
-        <div class="price-amount">$199<span>/mo</span></div>
-        <div class="price-desc" style="min-height:auto;">or $1,990/yr (2 months free). <span class="trial-days">60</span>-day free trial.</div>
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin:10px 0 14px;letter-spacing:.04em;">
-          The same plan, once founding seats are gone
-        </div>
-        <ul class="price-features">
-          <li><strong>Everything</strong> in the plan — identical features</li>
-          <li>Self-directed automated <strong>CSP + covered calls</strong> on your account</li>
-          <li>Credit spreads, Iron Condor, LEAP &amp; leveraged covered calls (PMCC)</li>
-          <li>AI morning briefing + EOD journal review</li>
-          <li>IV Rank, percentile &amp; earnings-risk calendar</li>
-          <li>Slack alerts + tap-to-approve manual approvals</li>
-          <li>Live + paper trading · up to 25 symbols / 25 positions</li>
-          <li>Auto-roll, stop levels, profit targets &amp; kill switch</li>
-          <li>1 connected brokerage account</li>
-          <li class="dim">API access — in development</li>
-        </ul>
-        <a class="btn-tier outline" href="https://app.wheelbot.io/sign-up" style="display:block;text-align:center;text-decoration:none;">Start Free Trial →</a>
-      </div>
-
-    </div>
-
-    <!-- What "one plan" means -->
-    <div style="margin-top:40px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:28px 32px;max-width:980px;">
-      <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px;">One plan — two prices, nothing gated</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
-        <div>
-          <div style="font-weight:600;color:var(--white);font-size:0.9rem;margin-bottom:8px;">Founding members</div>
-          <ul style="list-style:none;font-size:0.82rem;color:var(--muted);line-height:2;">
-            <li>→ The first 100 subscribers</li>
-            <li>→ $99/mo, locked for as long as you stay subscribed</li>
-            <li>→ Every feature, today and as new ones ship</li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-weight:600;color:var(--white);font-size:0.9rem;margin-bottom:8px;">Everyone after</div>
-          <ul style="list-style:none;font-size:0.82rem;color:var(--muted);line-height:2;">
-            <li>→ $199/mo for the identical plan</li>
-            <li>→ No feature tiers, no "unlimited"</li>
-            <li>→ Cancel anytime; nothing is auto-upgraded</li>
-          </ul>
-        </div>
-      </div>
-      <p style="color:var(--muted);margin-top:20px;font-size:0.82rem;line-height:1.7;">
-        The founder price is a launch offer on the same plan, not a discount on a price anyone has paid. It executes
-        your rules automatically on your own account with the same symbol and position caps as every other subscriber.
-      </p>
-    </div>
-
-    <p style="color:var(--muted);margin-top:24px;font-size:0.82rem;max-width:720px;line-height:1.8;">
-      ⚠ WheelBot is self-directed automation software, not an investment adviser. The plan places real trades in your own
-      brokerage account under your own direction — WheelBot does not manage your money, select securities for you, or
-      override your parameters. Options trading is not suitable for all investors. Launch access is invite-only and
-      limited to a capacity-gated initial cohort. Read the full
-      <a href="https://app.wheelbot.io/terms" style="color:var(--green);">Terms &amp; Risk Disclosure</a>
-      and the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" style="color:var(--green);" target="_blank" rel="noopener">Characteristics &amp; Risks of Standardized Options</a> before trading.
-    </p>
-  </div>
+<style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.st{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.st .n{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.st h3{margin:0 0 6px;font-size:17px}.st p{margin:0;color:var(--muted);font-size:14.5px}</style>
+<section id="first" class="wrap">
+<div class="eyebrow">What happens when you click</div>
+<h2 class="h2">You'll see your first scan in about 10 minutes.</h2>
+<p class="lead">No sales call, no waiting list. Here's exactly what the first visit looks like.</p>
+<div class="steps">
+<div class="st"><div class="n">1 · 1 min</div><h3>Create your account</h3><p>Email or Google. Add a card for the 60-day trial. Nothing is charged today.</p></div>
+<div class="st"><div class="n">2 · 1 min</div><h3>Start in Shadow</h3><p>No broker needed. Connect Tradier or tastytrade for paper or live whenever you're ready.</p></div>
+<div class="st"><div class="n">3 · 5 min</div><h3>Set your rules</h3><p>Choose a strategy, your watchlist, delta range and expiry window. A starter preset fills it in for you.</p></div>
+<div class="st"><div class="n">4 · next market day</div><h3>Watch it work</h3><p>The morning scan runs, and every trade or skip shows the rule behind it. Change anything, any time.</p></div>
+</div>
+<div style="margin-top:28px"><a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a></div>
 </section>
 
-<div class="divider"></div>
+<style>.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.dcard{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:20px}.dcard h3{margin:0 0 6px;font-size:18px}.dcard p{margin:0;color:var(--muted);font-size:14.5px}.log{margin-top:14px;font-family:var(--mono);font-size:12.5px;background:var(--surface2);border-radius:10px;padding:12px;display:grid;gap:3px}</style>
+<section id="decisions" class="band"><div class="wrap">
+<div class="eyebrow">How it decides</div>
+<h2 class="h2">No black box.<br>Every trade comes with its reasons.</h2>
+<p class="lead">WheelBot doesn't pick stocks or predict prices. It checks your rules, in order, and writes down what passed and what didn't.</p>
+<div class="dec">
+<div class="dcard"><h3>Why it traded</h3><p>Each entry lists the checks it passed and the Greeks at the moment it filled.</p><div class="log"><span>09:46 scan · 18 symbols checked</span><span>✓ IV Rank above your 30 floor</span><span>✓ strike at 0.21 delta</span><span>✓ VIX regime: normal size</span><span>→ limit order placed, filled at mid</span></div></div>
+<div class="dcard"><h3>Why it didn't</h3><p>Skipped setups show the rule that blocked them, so you can tune rules instead of guessing.</p><div class="log"><span>✗ earnings inside blackout</span><span>✗ bid–ask spread too wide</span><span>✗ would breach portfolio delta cap</span><span>✗ VIX above your no-trade level</span></div></div>
+<div class="dcard"><h3>What it does next</h3><p>Open positions are watched all day for your roll, close and profit triggers.</p><div class="log"><span>14:10 call at 0.52 delta</span><span>▸ your roll trigger is 0.50</span><span>→ roll proposed, sent to Slack</span><span>→ waiting for your approve</span></div></div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin:16px 0 0">Examples of the app's logs in Shadow mode, not trading results.</p>
+</div></section>
 
-<!-- FOUNDER -->
-<section id="founder" class="founder-section">
-  <div class="section-inner">
-    <div class="section-label">Who Built This</div>
-    <h2>Built by a Trading Enthusiast,<br>for Personal Use.</h2>
-    <div class="founder-card">
-      <div class="founder-avatar">SG</div>
-      <div>
-        <div class="founder-name">The Builder</div>
-        <div class="founder-title">Options Trader · Learning from Real Trades · Built This for My Own Account</div>
-        <div class="founder-quote">
-          "I'm not a professional trader — I'm someone who got serious about the Wheel Strategy, learned it through real trades (and real losses), and eventually got tired of undermining my own rules.
-          <br><br>
-          I kept missing the morning entry window because life got in the way. I'd hold positions past my own delta trigger because I convinced myself it would bounce. I knew the rules — I just couldn't execute them consistently. So I spent months building the system that would.
-          <br><br>
-          WheelBot runs my configured rules every morning — scanning my watchlist, evaluating strikes against my parameters, placing limit orders, and managing exits — on my account, with my money. It's a personal automation project I decided to share. Not financial advice. Not a fund. Just a tool that executes the rules I set, because I couldn't maintain them manually."
-        </div>
-      </div>
-    </div>
-  </div>
+<style>.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mode{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.mode.on{border:2px solid var(--accent)}.mode h3{margin:0 0 6px;font-size:17px}.mode p{margin:0;color:var(--muted);font-size:14.5px}.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}</style>
+<section class="wrap">
+<div class="eyebrow">You decide how much it does</div>
+<h2 class="h2">Start hands-on. Let go when you trust it.</h2>
+<p class="lead">Most people begin in Shadow, move to approving each trade, and only then turn on full automation. You can step back any time.</p>
+<div class="modes">
+<div class="mode"><span class="tag">Step 1</span><h3>Shadow, then paper</h3><p>Full engine on real-time quotes with simulated money, then your broker's sandbox. Learn how your rules behave before a dollar moves.</p></div>
+<div class="mode on"><span class="tag">Step 2 · most start here live</span><h3>Approve each trade</h3><p>Every order waits for your tap in Slack or the app. Nothing goes out without you.</p></div>
+<div class="mode"><span class="tag">Step 3</span><h3>Full auto</h3><p>Trades and rolls run on your rules, with Slack alerts on every action.</p></div>
+<div class="mode"><span class="tag">Always on</span><h3>Kill switch</h3><p>One press stops all new orders. Plus caps of 25 symbols and 25 positions, stop levels and delta bounds.</p></div>
+</div>
 </section>
 
-<div class="divider"></div>
+<style>.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.sg div{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px}.sg b{display:block;font-size:16px;margin-bottom:2px}.sg span{font-size:14px;color:var(--muted)}</style>
+<section class="band"><div class="wrap">
+<div class="eyebrow">7 strategies, one plan</div>
+<h2 class="h2">The wheel, and everything around it.</h2>
+<p class="lead">Every strategy is included. Run one, or mix them across your watchlist.</p>
+<div class="sg">
+<div><b>Wheel</b><span>Sell puts, take assignment, sell covered calls</span></div>
+<div><b>Short-DTE</b><span>Faster premium on short expiries</span></div>
+<div><b>Iron Condor</b><span>Defined risk on range-bound names</span></div>
+<div><b>Credit Spread</b><span>Directional premium with a capped loss</span></div>
+<div><b>LEAP</b><span>Long-dated calls in place of shares</span></div>
+<div><b>PMCC</b><span>Sell calls against a LEAP for less capital</span></div>
+<div><b>Hedge</b><span>Protective positions for the whole book</span></div>
+<div><b>Plus, on every strategy</b><span>IV Rank filters, earnings calendar, VIX regime, AI morning brief and end-of-day journal</span></div>
+</div>
+</div></section>
 
-<!-- FINAL CTA / INVITE -->
-<section id="invite">
-  <div class="section-inner" style="text-align:center; padding: 100px 40px;">
-    <div class="section-label">Founding Seats Open</div>
-    <h2 style="margin-bottom:16px;">Stop Leaving Premium<br>on the Table.</h2>
-    <p style="color:var(--muted); max-width:560px; margin:0 auto 16px; font-size:0.95rem;">
-      Create your account, start on a <strong style="color:var(--text);">paper account</strong> if you like, and set your rules.
-      Your plan starts through secure Stripe checkout with a <span class="trial-days">60</span>-day trial; you won't be charged
-      until it ends, and you can cancel anytime before then. The first 100 subscribers lock the founding-member price.
-    </p>
-    <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--amber);margin:0 auto 24px;max-width:560px;letter-spacing:.04em;">
-      ⚠ Nothing trades live until you connect a brokerage account and turn it on. Options trading is not suitable for all investors.
-    </p>
-    <!-- Price pills — one plan, two prices -->
-    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px;">
-      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);">Founding member · $99/mo · locked while subscribed</span>
-      <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);">Standard · $199/mo</span>
-    </div>
-    <a class="btn-primary" href="https://app.wheelbot.io/sign-up" style="font-size:1.05rem; padding:18px 40px; border:none; cursor:pointer;">
-      ⚡ Start Your <span class="trial-days">60</span>-Day Free Trial
-    </a>
-    <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:16px;letter-spacing:.04em;">
-      $0 for <span class="trial-days">60</span> days · Cancel before it ends and pay nothing ·
-      <a href="#invite" onclick="openInvite();return false;" style="color:var(--green);">Not ready? Tell us what you need</a>
-    </p>
-  </div>
+<style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.shot{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}.shot .img{aspect-ratio:16/10;background:linear-gradient(135deg,var(--surface2),var(--surface));border-bottom:1px solid var(--border);display:grid;place-items:center;font-size:12px;color:var(--muted);font-family:var(--mono)}.shot .tx{padding:12px 14px}.shot h3{margin:0 0 2px;font-size:15.5px}.shot p{margin:0;color:var(--muted);font-size:13.5px}</style>
+<section id="app" class="wrap">
+<div class="eyebrow">Inside the app</div>
+<h2 class="h2">Built for the 2 minutes you check it each day.</h2>
+<p class="lead">On desktop and phone. Here is what you get.</p>
+<div class="shots">
+<div class="shot"><div class="tx"><h3>Home</h3><p>Today's P&amp;L, open positions and the bot's next move.</p></div></div>
+<div class="shot"><div class="tx"><h3>Daily Screen</h3><p>Today's candidates, and why each passed or failed.</p></div></div>
+<div class="shot"><div class="tx"><h3>Positions</h3><p>Greeks, days left and the rule managing each trade.</p></div></div>
+<div class="shot"><div class="tx"><h3>Defense</h3><p>Positions under pressure and the rolls lined up.</p></div></div>
+<div class="shot"><div class="tx"><h3>Analytics</h3><p>Premium, win rate and returns by strategy and symbol.</p></div></div>
+<div class="shot"><div class="tx"><h3>On your phone</h3><p>The whole app, with a guided tour on first open.</p></div></div>
+</div>
 </section>
 
-<!-- DISCLAIMER -->
-<section style="background:linear-gradient(180deg,var(--black) 0%,#060a0e 100%);border-top:1px solid var(--border);">
-  <div class="section-inner" style="padding:60px 40px;">
-    <div class="section-label" style="color:var(--amber);">Important Disclaimers</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px;">
+<style>.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.fit>div{border-radius:18px;padding:22px;border:1px solid var(--border);background:var(--bg)}.fit h3{margin:0 0 10px;font-size:18px}.fit ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px}</style>
+<section class="band"><div class="wrap">
+<div class="eyebrow">Straight answer</div>
+<h2 class="h2">Is WheelBot for you?</h2>
+<p class="lead">We'd rather you skip it than sign up and be disappointed.</p>
+<div class="fit">
+<div style="border-color:var(--accent)"><h3>A good fit if you</h3><ul><li>Already sell puts or covered calls, or want to learn in Shadow mode first</li><li>Have rules you know you should follow, and sometimes don't</li><li>Trade at Tradier or tastytrade, or are happy to open an account there</li><li>Want to check in a few minutes a day, not watch screens</li></ul></div>
+<div><h3>Not a fit if you</h3><ul><li>Want someone to pick trades or promise returns</li><li>Want a signal service to copy by hand at another broker</li><li>Need more than 25 symbols or one connected account today</li><li>Aren't approved for options trading at your broker yet</li></ul></div>
+</div>
+</div></section>
 
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not Financial Advice</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Nothing on this website — including trade signals, performance data, dashboards, or any other content — constitutes financial advice, investment advice, or a recommendation to buy or sell any security. This is a personal automation project shared for informational and educational purposes only.</p>
-      </div>
+<section id="own" class="band"><div class="wrap">
+<div class="eyebrow">Yours, start to finish</div>
+<h2 class="h2">You own the account, the rules and the data.</h2>
+<p class="lead">WheelBot is software you run on your own brokerage account. Nothing about your money or your trading lives with us.</p>
+<div class="own">
+<div><h3>Your money</h3><p>Stays in your own Tradier or tastytrade account. WheelBot never holds, moves or withdraws funds.</p></div>
+<div><h3>Your broker keys</h3><p>Trade-only, checked with your broker before they're saved, and stored encrypted. Revoke them in Settings or at your broker any time.</p></div>
+<div><h3>Your rules</h3><p>Every strike, size and exit is a setting you choose. Export your configuration from the app whenever you like.</p></div>
+<div><h3>Your data</h3><p>Every trade and journal entry is yours. Download it any time from the Data export page in the app.</p></div>
+<div><h3>Your exit</h3><p>Cancel on the Billing page. Your bot stops, your positions stay at your broker untouched, and your data is kept.</p></div>
+</div>
+</div></section>
 
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Real Performance Data</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">No actual trading results or performance figures are presented on this website. The sample session log and any videos are illustrative only, recorded on a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</p>
-      </div>
-
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Not an Advisor or Broker-Dealer</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">WheelBot is a self-directed trading automation tool. It is not a registered investment advisor, broker-dealer, or financial service. It does not manage third-party funds, execute trades on anyone else's behalf as an advisor, or provide personalized investment recommendations. It executes the rules each user configures, on that user's own account, under that user's own direction.</p>
-      </div>
-
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Risk of Loss</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. You are solely responsible for your own trading decisions and any resulting gains or losses.</p>
-      </div>
-
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">No Guarantee of Results</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">Any signals, setups, or trade ideas generated by the software are produced by rules-based logic you configure. They do not account for your personal financial situation, tax circumstances, risk tolerance, or investment objectives. Always consult a licensed financial professional before making trading decisions.</p>
-      </div>
-
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Jurisdiction</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">This website is intended for informational purposes only and does not constitute an offer or solicitation in any jurisdiction where such activity would be unlawful. Users outside the United States are responsible for ensuring compliance with their local laws and regulations before acting on any information presented here.</p>
-      </div>
-
-      <div style="background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:24px;">
-        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Broker Relationship Disclosure</div>
-        <p style="font-size:0.83rem;color:var(--muted);line-height:1.75;">WheelBot may receive compensation from a broker for accounts opened through this platform. This relationship does not influence which securities are evaluated or how the rules engine operates. Tradier and tastytrade are currently supported for execution; additional brokerages are rolling out. Always review your broker's own disclosures and fee schedule before opening an account.</p>
-      </div>
-
-    </div>
-    <p style="font-size:0.78rem;color:var(--muted);margin-top:24px;line-height:1.8;border-top:1px solid var(--border);padding-top:20px;">
-      <strong style="color:var(--text);">Self-directed tool:</strong> WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.
-    </p>
-    <p style="font-size:0.78rem;color:var(--muted);margin-top:32px;line-height:1.8;border-top:1px solid var(--border);padding-top:24px;">
-      <strong style="color:var(--text);">TL;DR:</strong> I built this for myself, learned from real experience and real money, and I'm sharing what I built — not selling financial advice. Do your own research. Trade your own plan. Never risk money you can't afford to lose.
-    </p>
-  </div>
+<style>.faq{display:grid;gap:10px;max-width:820px}.faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin:8px 0 0;font-size:15px}</style>
+<section id="trust" class="wrap">
+<div class="eyebrow">Before you connect a broker</div>
+<h2 class="h2">The questions we'd ask, too.</h2>
+<div class="faq">
+<details open><summary>Where is my money?</summary><p>In your own brokerage account, always. WheelBot sends orders to your account and never holds, moves or withdraws your funds.</p></details>
+<details open><summary>Can it trade without me?</summary><p>Only if you turn on full auto. In Shadow and paper nothing real happens, and in approve mode every order waits for your tap. The kill switch stops new orders at once.</p></details>
+<details><summary>How does it connect to my broker?</summary><p>With trade-only API credentials that are checked with your broker before they're saved, and stored encrypted. WheelBot can't move or withdraw money. Revoke access any time in Settings or at your broker.</p></details>
+<details><summary>What happens to open trades if I cancel?</summary><p>Your bot stops placing and managing orders, and your open positions stay in your brokerage account exactly as they are, for you to manage. Nothing is closed for you. Your settings and history are kept, so you can pick up where you left off if you come back.</p></details>
+<details><summary>When am I charged?</summary><p>Not for the first 60 days. Your card is held by Stripe, we email you a few days before the trial ends, and you can cancel on the Billing page before day 60 to pay $0. After that it's your plan price each month or year.</p></details>
+<details><summary>Why don't you show performance?</summary><p>Results depend on your rules, your symbols and the market, so a number from someone else's account would tell you nothing about yours. Shadow mode on your own rules will.</p></details>
+<details><summary>Do I need a big account?</summary><p>Not to start: Shadow mode needs no broker at all. For live trading you need options approval at your broker and enough buying power for the puts you sell. WheelBot sets no account minimum of its own. Cash-secured puts usually need options Level 2 at your broker, and spreads and iron condors usually need Level 3.</p></details>
+</div>
 </section>
 
-<!-- FOOTER -->
-<footer style="flex-direction:column;gap:20px;align-items:flex-start;">
-  <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:16px;">
-    <div class="footer-logo">Wheel<span>Bot</span></div>
-    <div class="footer-social">
-      <a href="https://reddit.com/u/wheelbotai" target="_blank" rel="noopener noreferrer" aria-label="WheelBot on Reddit">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
-        u/wheelbotai
-      </a>
-      <a href="https://x.com/wheelbotai" target="_blank" rel="noopener noreferrer" aria-label="WheelBot on X">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        @wheelbotai
-      </a>
-      <a href="mailto:wheelbotai@gmail.com" aria-label="Email WheelBot">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        wheelbotai@gmail.com
-      </a>
-    </div>
-  </div>
-  <div class="footer-legal-links" style="display:flex;gap:18px;flex-wrap:wrap;font-size:0.78rem;">
-    <a href="https://app.wheelbot.io/terms" target="_blank" rel="noopener noreferrer" style="color:var(--muted);">Terms &amp; Risk Disclosure</a>
-    <a href="https://app.wheelbot.io/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--muted);">Privacy Policy</a>
-    <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer" style="color:var(--muted);">OCC Options Disclosure</a>
-  </div>
-  <div class="footer-note" style="line-height:1.8;">
-    © <span id="copyYear">2026</span> WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results<br>
-    WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.
-  </div>
-</footer>
+<style>.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;max-width:860px;margin:0 auto}.plan{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative}.plan.hi{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}.ribbon{position:absolute;top:-12px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.plan .p{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1}.plan .p small{font-size:15px;color:var(--muted);font-weight:500}.plan .was{color:var(--muted);font-size:14px}.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;flex:1}.plan li{padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:800;border:1px solid var(--border)}.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.fine{font-size:12.5px;color:var(--muted);text-align:center}.bill{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:860px;margin:22px auto 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg)}.bill div{padding:14px 16px;border-right:1px solid var(--border);font-size:14px}.bill div:last-child{border-right:0}.bill b{display:block;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}</style>
+<section id="pricing" class="band"><div class="wrap">
+<div style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="h2">One plan. Every feature. $0 for 60 days.</h2><p class="lead" style="margin:0 auto 34px">Same features at both prices. Founding members lock in $99 for as long as they stay.</p></div>
+<div class="plans">
+<div class="plan hi" id="founderCard"><div class="ribbon" id="founderSeats">First 100 members</div><b>Founding member</b><div class="p">$99<small>/mo</small></div><div class="was">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Shadow, paper and live trading</li><li>Slack approvals and alerts</li><li>AI morning brief and journal</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
+<div class="plan" id="standardCard"><b>Standard</b><div class="p">$199<small>/mo</small></div><div class="was">or $1,990/yr · after founding seats are gone</div><ul><li>Everything in Founding</li><li>API access (in development)</li></ul><a class="btn" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
+</div>
+<div class="bill"><div><b>Today</b>Create account, add card. $0.</div><div><b>Days 1–60</b>Shadow, paper or live, every feature. $0.</div><div><b>Before day 60</b>Cancel in the app. Still $0.</div><div><b>Day 61</b>First charge at your plan price.</div></div>
+</div></section>
+
+<style>.founder{max-width:820px;margin:0 auto;padding:72px 16px;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:20px}.founder blockquote{margin:0;font-size:18px;line-height:1.6}.founder cite{display:block;margin-top:10px;font-style:normal;color:var(--muted);font-size:14px}</style>
+<section class="founder"><div class="av">SG</div><div><blockquote>"I'm not a professional trader. I got serious about the wheel, learned it through real trades and real losses, and got tired of undermining my own rules. I kept missing the morning entry window and holding past my own delta trigger. I knew the rules, I just couldn't execute them consistently. So I spent months building the system that would."</blockquote><cite>SG, builder of WheelBot</cite></div></section>
+
+<style>.final{max-width:1120px;margin:0 auto 56px;padding:0 16px}.final-in{border-radius:24px;padding:48px 24px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,var(--glow),transparent 70%),var(--surface);border:1px solid var(--border)}.final-in h2{margin:0 0 10px;font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;line-height:1.05}.final-in p{color:var(--muted);margin:0 0 24px;font-size:17px}</style>
+<section id="start" class="final"><div class="final-in">
+<h2>See your rules run this week, no broker needed.</h2>
+<p>About 10 minutes to set up. $0 for 60 days. Founding price for the <span class="seat-left">first 100 members</span>.</p>
+<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a>
+<p style="font-size:13px;margin:16px 0 0">Opens sign-up, then a short setup in the app. <a href="#invite" onclick="openInvite();return false;" style="color:var(--accent);text-decoration:underline">Not ready? Tell us what you need</a></p>
+</div></section>
+
+<section class="disc"><details><summary>Important disclaimers</summary><div class="dx"><div><b>Not Financial Advice.</b> Nothing on this website — including trade signals, performance data, dashboards, or any other content — constitutes financial advice, investment advice, or a recommendation to buy or sell any security. This is a personal automation project shared for informational and educational purposes only.</div><div><b>No Real Performance Data.</b> No actual trading results or performance figures are presented on this website. The sample session log and any videos are illustrative only, recorded on a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</div><div><b>Not an Advisor or Broker-Dealer.</b> WheelBot is a self-directed trading automation tool. It is not a registered investment advisor, broker-dealer, or financial service. It does not manage third-party funds, execute trades on anyone else's behalf as an advisor, or provide personalized investment recommendations. It executes the rules each user configures, on that user's own account, under that user's own direction.</div><div><b>Risk of Loss.</b> Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. You are solely responsible for your own trading decisions and any resulting gains or losses.</div><div><b>No Guarantee of Results.</b> Any signals, setups, or trade ideas generated by the software are produced by rules-based logic you configure. They do not account for your personal financial situation, tax circumstances, risk tolerance, or investment objectives. Always consult a licensed financial professional before making trading decisions.</div><div><b>Jurisdiction.</b> This website is intended for informational purposes only and does not constitute an offer or solicitation in any jurisdiction where such activity would be unlawful. Users outside the United States are responsible for ensuring compliance with their local laws and regulations before acting on any information presented here.</div><div><b>Broker Relationship Disclosure.</b> WheelBot may receive compensation from a broker for accounts opened through this platform. This relationship does not influence which securities are evaluated or how the rules engine operates. Tradier and tastytrade are currently supported for execution; additional brokerages are rolling out. Always review your broker's own disclosures and fee schedule before opening an account.</div><div><b>Self-directed tool:</b> WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.</div></div></details></section>
+
+<style>.foot{border-top:1px solid var(--border);background:var(--surface)}.foot-in{max-width:1120px;margin:0 auto;padding:26px 16px;font-size:12.5px;color:var(--muted);display:grid;gap:10px}.foot-in b{color:var(--text)}</style>
+<footer class="foot"><div class="foot-in">
+<div><b>WheelBot</b> is self-directed trading software. You set every rule and approve how it runs in your own brokerage account. It is not an investment adviser or broker-dealer and does not give investment advice. Options involve substantial risk and are not suitable for all investors; read the OCC's Characteristics and Risks of Standardized Options before trading. Examples on this page come from simulated accounts and are not results.</div>
+<div><a href="https://app.wheelbot.io/terms">Terms &amp; Risk Disclosure</a> · <a href="https://app.wheelbot.io/privacy">Privacy Policy</a> · <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer">OCC Options Disclosure</a> · <a href="mailto:wheelbotai@gmail.com">wheelbotai@gmail.com</a> · <a href="https://x.com/wheelbotai">@wheelbotai</a> · <a href="https://reddit.com/u/wheelbotai">u/wheelbotai</a></div>
+<div>© <span id="copyYear">2026</span> WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results</div>
+</div></footer>
+
+<style>.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.mbar span{font-size:13px;color:var(--muted)}.mbar b{color:var(--text)}.mbar a{background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap}</style>
+<div class="mbar"><span><b>$0 for 60 days</b> · <span class="seat-left">first 100 members</span></span><a href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start free</a></div>
+
 
 <!-- ── Request an Invite modal (in-house; replaces Tally) ──────────────────── -->
 <div class="wb-ov" id="wbOv" role="dialog" aria-modal="true" aria-labelledby="wbTitle">
@@ -1593,7 +301,7 @@
         <input type="text" class="wb-hp" id="wbCompany" tabindex="-1" aria-hidden="true" autocomplete="off" placeholder="Company">
         <div class="wb-ts" id="wbTsWrap"></div>
         <div class="wb-err wb-submit-err" style="margin-top:12px">Something went wrong. Please try again.</div>
-        <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbSubmit(this)">Request invite ⚡</button></div>
+        <div class="wb-btns"><button class="wb-primary" type="button" onclick="wbSubmit(this)">Send ⚡</button></div>
         <button class="wb-link" type="button" style="display:block;margin:12px auto 0;text-decoration:underline" onclick="wbTo(2)">Add a few optional details →</button>
         <div class="wb-foot">⚠ Joining the list does not start a subscription, a trial, or any trades. Options trading is not suitable for all investors. One email is all we need — everything else is optional.</div>
       </div>
@@ -1682,7 +390,7 @@
           </div>
         </div>
         <div class="wb-err wb-submit-err" id="wbSubmitErr" style="margin-top:12px">Something went wrong. Please try again.</div>
-        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(3)">← Back</button><button class="wb-primary" id="wbSubmit" type="button" onclick="wbSubmit(this)">Request invite ⚡</button></div>
+        <div class="wb-btns"><button class="wb-link" type="button" onclick="wbTo(3)">← Back</button><button class="wb-primary" id="wbSubmit" type="button" onclick="wbSubmit(this)">Send ⚡</button></div>
       </div>
 
       <div class="wb-step" id="wbS5">
@@ -1731,11 +439,13 @@
         if (!o) return;
         if (o.active) {
           seats.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left';
+          document.querySelectorAll('.seat-left').forEach(function (el) { el.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left'; });
         } else {
           founder.style.display = 'none';
           standard.classList.add('featured');
           var tier = standard.querySelector('.price-tier');
           if (tier) tier.textContent = 'Founding seats are gone';
+          document.querySelectorAll('.seat-left').forEach(function (el) { el.textContent = 'founding seats are gone'; });
         }
       })
       .catch(function () { /* fallback text stays */ });
@@ -1918,7 +628,7 @@
     for (var p = 1; p <= 4; p++) {
       document.getElementById('wbP' + p).classList.toggle('active', n >= p);
     }
-    var labels = { 1: 'Request your invite', 2: 'Optional · 1 of 3', 3: 'Optional · 2 of 3', 4: 'Optional · 3 of 3', 5: 'Request received' };
+    var labels = { 1: 'Tell us what you need', 2: 'Optional · 1 of 3', 3: 'Optional · 2 of 3', 4: 'Optional · 3 of 3', 5: 'Request received' };
     document.getElementById('wbStepLbl').textContent = labels[n] || '';
     var body = document.querySelector('.wb-body'); if (body) body.scrollTop = 0;
   }
@@ -1987,14 +697,14 @@
       mark.style.cssText = 'background:#f5a62322;border-color:var(--amber);color:var(--amber)';
       document.getElementById('wbOkH').textContent = 'One quick step — check your inbox';
       document.getElementById('wbOkSub').innerHTML = 'We sent a confirmation link to <b style="color:var(--text)">' + e + '</b>. Tap it to lock in your spot on the list.';
-      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>Confirmed requests get priority as seats open in the cohort.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
+      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>We reply to confirmed requests first.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore the email and you’ll never hear from us again.';
     } else {
       mark.textContent = '✓';
       mark.style.cssText = '';
       document.getElementById('wbOkH').textContent = 'You’re on the list';
-      document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll email <b style="color:var(--text)">' + e + '</b> as a seat opens.';
-      document.getElementById('wbOkList').innerHTML = '<li>We review responses and send invites as the cohort opens.</li><li>Your invite email carries a secure sign-up link.</li><li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>';
+      document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll reply to <b style="color:var(--text)">' + e + '</b> soon.';
+      document.getElementById('wbOkList').innerHTML = '<li>We read every answer and reply by email.</li><li>You can start your 60-day trial any time at app.wheelbot.io/sign-up.</li><li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore us and you’ll never hear from us again.';
     }
   }
@@ -2102,5 +812,3 @@
 </script>
 </body>
 </html>
-
-
