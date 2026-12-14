@@ -6,7 +6,7 @@
      readable at any size (WCAG 1.4.4). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WheelBot — Automated Wheel Strategy Execution</title>
-<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, live IV-Rank data, and systematic strike selection. One plan, every strategy, your rules, your account.">
+<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, an earnings blackout, and systematic strike selection. One plan, every strategy, your rules, your account.">
 <link rel="canonical" href="https://wheelbot.io/">
 <meta name="theme-color" content="#080c10">
 <!-- Link previews (Reddit, X, Slack, iMessage…) -->
@@ -101,13 +101,13 @@
 </head>
 <body>
 <header>
-<div style="position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)"><div style="max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="#top" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Wheel<span style="color:var(--accent)">Bot</span></a><nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="#decisions" style="color:var(--muted)">How it decides</a><a href="#pricing" style="color:var(--muted)">Pricing</a><a href="https://app.wheelbot.io/sign-in" style="color:var(--muted)">Sign in</a><a href="https://app.wheelbot.io/sign-up?plan=pro&src=landing" style="background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;font-weight:800">Start free</a></nav></div></div>
+<div style="position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)"><div style="max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="#top" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Wheel<span style="color:var(--accent)">Bot</span></a><nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="#decisions" style="color:var(--muted)">How it decides</a><a href="#pricing" style="color:var(--muted)">Pricing</a><a href="https://app.wheelbot.io/sign-in" style="color:var(--muted)">Sign in</a><a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=nav" style="background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;font-weight:800">Start free</a></nav></div></div>
 <div id="top" style="max-width:1120px;margin:0 auto;padding:56px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center">
 <div>
 <div style="display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);margin-bottom:18px"><span style="color:var(--accent)">●</span> Founding price $99/mo · <span class="seat-left">first 100 members</span></div>
 <h1 style="font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px">Your wheel rules,<br>run every market day.<br><span style="color:var(--accent)">Try it with no broker first.</span></h1>
 <p style="font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:540px">WheelBot scans your watchlist, picks strikes inside your rules and manages every position in your own Tradier or tastytrade account. Start in Shadow mode on real-time quotes with a simulated account, no broker needed. Pay nothing for 60 days.</p>
-<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a>
+<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=hero">Start my 60-day free trial →</a>
 <ul style="list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px">
 <li>✓ <b>$0 for 60 days.</b> Cancel any time before day 60 and you're never charged.</li>
 <li>✓ <b>Shadow mode first.</b> No broker and no real trades until you connect one.</li>
@@ -117,7 +117,7 @@
 <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 70px -30px var(--glow);overflow:hidden">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px"><b>Today · Shadow account</b><span style="color:var(--muted)">VIX 15.8 · normal regime</span></div>
 <div style="padding:14px 16px;display:grid;gap:10px;font-size:14px">
-<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Sold 1 put · example ticker</b><span style="color:var(--accent);font-weight:800">Entered</span></div><div style="color:var(--muted);font-size:13px;margin-top:4px">Strike at 0.22 delta · 34 days · IV Rank 41</div><div style="font-family:var(--mono);font-size:12px;margin-top:8px;display:grid;gap:2px"><span>✓ delta inside 0.15–0.30</span><span>✓ expiry inside 21–45 days</span><span>✓ no earnings before expiry</span><span>✓ portfolio delta within bounds</span></div></div>
+<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Sold 1 put · example ticker</b><span style="color:var(--accent);font-weight:800">Entered</span></div><div style="color:var(--muted);font-size:13px;margin-top:4px">Strike at 0.22 delta · 34 days</div><div style="font-family:var(--mono);font-size:12px;margin-top:8px;display:grid;gap:2px"><span>✓ delta inside 0.15–0.30</span><span>✓ expiry inside 21–45 days</span><span>✓ no earnings before expiry</span><span>✓ portfolio delta within bounds</span></div></div>
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Skipped · second ticker</b><span style="color:var(--warn);font-weight:800">Skipped</span></div><div style="font-family:var(--mono);font-size:12px;margin-top:8px">✗ earnings in 9 days, inside your blackout</div></div>
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Roll suggested</b><div style="color:var(--muted);font-size:13px">Call breached your 0.50 delta trigger</div></div><span style="background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:8px;padding:7px 12px;font-size:13px">Approve</span></div>
 </div>
@@ -127,12 +127,12 @@
 </header>
 
 <style>.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;max-width:1120px;margin:0 auto;padding:16px;font-size:14px;color:var(--muted)}.strip b{color:var(--text)}</style>
-<div class="band"><div class="strip"><span><b>Tradier</b> and <b>tastytrade</b></span><span><b>7</b> strategies</span><span><b>Shadow</b>, paper and live</span><span><b>Slack</b> tap-to-approve</span><span><b>Kill switch</b> on every account</span></div></div>
+<div class="band"><div class="strip"><span><b>Tradier</b> and <b>tastytrade</b></span><span><b>7</b> strategies</span><span><b>Shadow</b>, paper and live</span><span><b>Approve</b> in the app</span><span><b>Kill switch</b> on every account</span></div></div>
 
 <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.st{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.st .n{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.st h3{margin:0 0 6px;font-size:17px}.st p{margin:0;color:var(--muted);font-size:14.5px}</style>
 <section id="first" class="wrap">
 <div class="eyebrow">What happens when you click</div>
-<h2 class="h2">You'll see your first scan in about 10 minutes.</h2>
+<h2 class="h2">You'll see your first scan the next market day.</h2>
 <p class="lead">No sales call, no waiting list. Here's exactly what the first visit looks like.</p>
 <div class="steps">
 <div class="st"><div class="n">1 · 1 min</div><h3>Create your account</h3><p>Email or Google. Add a card for the 60-day trial. Nothing is charged today.</p></div>
@@ -140,7 +140,7 @@
 <div class="st"><div class="n">3 · 5 min</div><h3>Set your rules</h3><p>Choose a strategy, your watchlist, delta range and expiry window. A starter preset fills it in for you.</p></div>
 <div class="st"><div class="n">4 · next market day</div><h3>Watch it work</h3><p>The morning scan runs, and every trade or skip shows the rule behind it. Change anything, any time.</p></div>
 </div>
-<div style="margin-top:28px"><a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a></div>
+<div style="margin-top:28px"><a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=first">Start my 60-day free trial →</a></div>
 </section>
 
 <style>.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.dcard{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:20px}.dcard h3{margin:0 0 6px;font-size:18px}.dcard p{margin:0;color:var(--muted);font-size:14.5px}.log{margin-top:14px;font-family:var(--mono);font-size:12.5px;background:var(--surface2);border-radius:10px;padding:12px;display:grid;gap:3px}</style>
@@ -149,9 +149,9 @@
 <h2 class="h2">No black box.<br>Every trade comes with its reasons.</h2>
 <p class="lead">WheelBot doesn't pick stocks or predict prices. It checks your rules, in order, and writes down what passed and what didn't.</p>
 <div class="dec">
-<div class="dcard"><h3>Why it traded</h3><p>Each entry lists the checks it passed and the Greeks at the moment it filled.</p><div class="log"><span>09:46 scan · 18 symbols checked</span><span>✓ IV Rank above your 30 floor</span><span>✓ strike at 0.21 delta</span><span>✓ VIX regime: normal size</span><span>→ limit order placed, filled at mid</span></div></div>
+<div class="dcard"><h3>Why it traded</h3><p>Each entry lists the checks it passed and the Greeks at the moment it filled.</p><div class="log"><span>09:46 scan · 18 symbols checked</span><span>✓ no earnings before expiry</span><span>✓ strike at 0.21 delta</span><span>✓ VIX regime: normal size</span><span>→ limit order placed, filled at mid</span></div></div>
 <div class="dcard"><h3>Why it didn't</h3><p>Skipped setups show the rule that blocked them, so you can tune rules instead of guessing.</p><div class="log"><span>✗ earnings inside blackout</span><span>✗ bid–ask spread too wide</span><span>✗ would breach portfolio delta cap</span><span>✗ VIX above your no-trade level</span></div></div>
-<div class="dcard"><h3>What it does next</h3><p>Open positions are watched all day for your roll, close and profit triggers.</p><div class="log"><span>14:10 call at 0.52 delta</span><span>▸ your roll trigger is 0.50</span><span>→ roll proposed, sent to Slack</span><span>→ waiting for your approve</span></div></div>
+<div class="dcard"><h3>What it does next</h3><p>Open positions are watched all day for your roll, close and profit triggers.</p><div class="log"><span>14:10 call at 0.52 delta</span><span>▸ your roll trigger is 0.50</span><span>→ roll proposed in Approvals</span><span>→ waiting for your approve</span></div></div>
 </div>
 <p style="font-size:13px;color:var(--muted);margin:16px 0 0">Examples of the app's logs in Shadow mode, not trading results.</p>
 </div></section>
@@ -163,7 +163,7 @@
 <p class="lead">Most people begin in Shadow, move to approving each trade, and only then turn on full automation. You can step back any time.</p>
 <div class="modes">
 <div class="mode"><span class="tag">Step 1</span><h3>Shadow, then paper</h3><p>Full engine on real-time quotes with simulated money, then your broker's sandbox. Learn how your rules behave before a dollar moves.</p></div>
-<div class="mode on"><span class="tag">Step 2 · most start here live</span><h3>Approve each trade</h3><p>Every order waits for your tap in Slack or the app. Nothing goes out without you.</p></div>
+<div class="mode on"><span class="tag">Step 2 · most start here live</span><h3>Approve each trade</h3><p>Every order waits for your tap in the app. Nothing goes out without you.</p></div>
 <div class="mode"><span class="tag">Step 3</span><h3>Full auto</h3><p>Trades and rolls run on your rules, with Slack alerts on every action.</p></div>
 <div class="mode"><span class="tag">Always on</span><h3>Kill switch</h3><p>One press stops all new orders. Plus caps of 25 symbols and 25 positions, stop levels and delta bounds.</p></div>
 </div>
@@ -182,7 +182,7 @@
 <div><b>LEAP</b><span>Long-dated calls in place of shares</span></div>
 <div><b>PMCC</b><span>Sell calls against a LEAP for less capital</span></div>
 <div><b>Hedge</b><span>Protective positions for the whole book</span></div>
-<div><b>Plus, on every strategy</b><span>IV Rank filters, earnings calendar, VIX regime, AI morning brief and end-of-day journal</span></div>
+<div><b>Plus, on every strategy</b><span>Earnings blackout, VIX regime, delta and expiry bounds, spread checks and position caps</span></div>
 </div>
 </div></section>
 
@@ -193,7 +193,7 @@
 <p class="lead">On desktop and phone. Here is what you get.</p>
 <div class="shots">
 <div class="shot"><div class="tx"><h3>Home</h3><p>Today's P&amp;L, open positions and the bot's next move.</p></div></div>
-<div class="shot"><div class="tx"><h3>Daily Screen</h3><p>Today's candidates, and why each passed or failed.</p></div></div>
+<div class="shot"><div class="tx"><h3>Approvals</h3><p>Trades and rolls waiting for your tap.</p></div></div>
 <div class="shot"><div class="tx"><h3>Positions</h3><p>Greeks, days left and the rule managing each trade.</p></div></div>
 <div class="shot"><div class="tx"><h3>Defense</h3><p>Positions under pressure and the rolls lined up.</p></div></div>
 <div class="shot"><div class="tx"><h3>Analytics</h3><p>Premium, win rate and returns by strategy and symbol.</p></div></div>
@@ -244,8 +244,8 @@
 <section id="pricing" class="band"><div class="wrap">
 <div style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="h2">One plan. Every feature. $0 for 60 days.</h2><p class="lead" style="margin:0 auto 34px">Same features at both prices. Founding members lock in $99 for as long as they stay.</p></div>
 <div class="plans">
-<div class="plan hi" id="founderCard"><div class="ribbon" id="founderSeats">First 100 members</div><b>Founding member</b><div class="p">$99<small>/mo</small></div><div class="was">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Shadow, paper and live trading</li><li>Slack approvals and alerts</li><li>AI morning brief and journal</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
-<div class="plan" id="standardCard"><b>Standard</b><div class="p">$199<small>/mo</small></div><div class="was">or $1,990/yr · after founding seats are gone</div><ul><li>Everything in Founding</li><li>API access (in development)</li></ul><a class="btn" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
+<div class="plan hi" id="founderCard"><div class="ribbon" id="founderSeats">First 100 members</div><b>Founding member</b><div class="p">$99<small>/mo</small></div><div class="was">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Shadow, paper and live trading</li><li>Approvals in the app, alerts in Slack</li><li>Kill switch, caps and stop levels</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-founder">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
+<div class="plan" id="standardCard"><b>Standard</b><div class="p">$199<small>/mo</small></div><div class="was">or $1,990/yr · after founding seats are gone</div><ul><li>Everything in Founding</li><li>API access (in development)</li></ul><a class="btn" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-standard">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
 </div>
 <div class="bill"><div><b>Today</b>Create account, add card. $0.</div><div><b>Days 1–60</b>Shadow, paper or live, every feature. $0.</div><div><b>Before day 60</b>Cancel in the app. Still $0.</div><div><b>Day 61</b>First charge at your plan price.</div></div>
 </div></section>
@@ -257,7 +257,7 @@
 <section id="start" class="final"><div class="final-in">
 <h2>See your rules run this week, no broker needed.</h2>
 <p>About 10 minutes to set up. $0 for 60 days. Founding price for the <span class="seat-left">first 100 members</span>.</p>
-<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start my 60-day free trial →</a>
+<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=final">Start my 60-day free trial →</a>
 <p style="font-size:13px;margin:16px 0 0">Opens sign-up, then a short setup in the app. <a href="#invite" onclick="openInvite();return false;" style="color:var(--accent);text-decoration:underline">Not ready? Tell us what you need</a></p>
 </div></section>
 
@@ -270,8 +270,8 @@
 <div>© <span id="copyYear">2026</span> WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results</div>
 </div></footer>
 
-<style>.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.mbar span{font-size:13px;color:var(--muted)}.mbar b{color:var(--text)}.mbar a{background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap}</style>
-<div class="mbar"><span><b>$0 for 60 days</b> · <span class="seat-left">first 100 members</span></span><a href="https://app.wheelbot.io/sign-up?plan=pro&src=landing">Start free</a></div>
+<style>.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.mbar span{font-size:13px;color:var(--muted)}.mbar b{color:var(--text)}.mbar a{background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap}@media(min-width:760px){.mbar{display:none}}</style>
+<div class="mbar"><span><b>$0 for 60 days</b> · <span class="seat-left">first 100 members</span></span><a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=sticky">Start free</a></div>
 
 
 <!-- ── Request an Invite modal (in-house; replaces Tally) ──────────────────── -->
