@@ -113,7 +113,7 @@
 <h1 style="font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px">Your wheel rules,<br>run every market day.<br><span style="color:var(--accent)">Try them on paper first.</span></h1>
 <p style="font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:540px">WheelBot scans your watchlist, picks strikes inside your rules and manages every position in your own Tradier account. Start on paper, with simulated money, and go live only when you choose to.</p>
 <a class="cta" href="#invite" onclick="openInvite();return false;">Request an invite →</a>
-<div style="font-size:14px;color:var(--muted);margin-top:12px;max-width:520px">No card. Leave your email. We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes.</div>
+<div style="font-size:14px;color:var(--muted);margin-top:12px;max-width:520px">No card. Leave your email. We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes. Already invited? <a href="https://app.wheelbot.io/sign-up" style="color:var(--accent);font-weight:700;text-decoration:underline">Create your account</a></div>
 <ul style="list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px">
 <li>✓ <b>$0 for your first 60 days.</b> Cancel before day 60 and you're never charged.</li>
 <li>✓ <b>Paper first.</b> No real order goes out until you switch to live.</li>
@@ -261,8 +261,8 @@
 <details><summary>What happens when a put is assigned?</summary><p>You buy 100 shares per contract at the strike, with the cash set aside for it. The bot then looks for a covered call to sell on those shares, under your rules.</p></details>
 <details><summary>How does it behave when the market gaps or turns choppy?</summary><p>New trades stop at your daily loss level, around scheduled events you block, and when its price data goes stale. Exits still run, but after a gap a fill can be worse than the level you set.</p></details>
 <details><summary>What if WheelBot or my broker goes down?</summary><p>Your positions stay at your broker and you can manage them there directly. While WheelBot is down, its exit rules don't run.</p></details>
-<details id="faq-cancel" open><summary>How do I cancel, and what happens to my open trades?</summary><p>Cancel on the Billing page. New trades and rolls stop. Your profit and stop rules keep closing open options until none are left, then the bot stops. Shares stay in your account.</p></details>
-<details><summary>When am I charged?</summary><p>Requesting an invite is free and needs no card. When you join you add a card, and nothing is charged for 60 days. Cancel before day 60 and you pay $0.</p></details>
+<details id="faq-cancel" open><summary>How do I cancel, and what happens to my open trades?</summary><p>Cancel on the Billing page. New trades and rolls stop. Your profit and stop rules keep closing open options until none are left, then the bot stops. Cancelling never force-closes a trade or sells your shares. They stay in your account, and you can manage them at Tradier at any time. A paper bot stops when your plan ends. Download your trade history while the bot is still running.</p></details>
+<details><summary>When do my 60 days start, and when am I charged?</summary><p>Requesting an invite is free, needs no card and doesn't start the clock. Your 60 days start on the day you join and add a card, and nothing is charged that day. Cancel before day 60 and you pay $0.</p></details>
 <details><summary>Why don't you show performance?</summary><p>Results depend on your rules, your symbols and the market, so a number from someone else's account would tell you nothing about yours. A paper account on your own rules will.</p></details>
 <details><summary>Is this financial advice?</summary><p>No. You set the rules and the software runs them. WheelBot doesn't pick trades for you, and it isn't an adviser or a broker.</p></details>
 </div>
@@ -729,14 +729,14 @@
       mark.style.cssText = 'background:#f5a62322;border-color:var(--amber);color:var(--amber)';
       document.getElementById('wbOkH').textContent = 'One quick step — check your inbox';
       document.getElementById('wbOkSub').innerHTML = 'We sent a confirmation link to <b style="color:var(--text)">' + e + '</b>. Tap it to lock in your spot on the list.';
-      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>We reply to confirmed requests first.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
+      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>We reply to confirmed requests first. Your 60 days start when you join, not today.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore the email and you’ll never hear from us again.';
     } else {
       mark.textContent = '✓';
       mark.style.cssText = '';
       document.getElementById('wbOkH').textContent = 'You’re on the list';
       document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll reply to <b style="color:var(--text)">' + e + '</b> soon.';
-      document.getElementById('wbOkList').innerHTML = '<li>We read every answer and reply by email.</li><li>We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes.</li><li>You add a card only when you join. $0 for the first 60 days; cancel before day 60 and you pay nothing.</li>';
+      document.getElementById('wbOkList').innerHTML = '<li>We read every answer and reply by email.</li><li>We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes.</li><li>Your 60 days start when you join, not today. You add a card then and pay $0; cancel before day 60 and you pay nothing.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore us and you’ll never hear from us again.';
     }
   }
