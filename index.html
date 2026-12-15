@@ -223,6 +223,28 @@
 </div>
 </section>
 
+<!-- WATCH IT WORK — RULE: paper account only. No P&L, account value or returns on
+     screen (the "No Real Performance Data" disclaimer promises this). Files are
+     self-hosted in /media; add each video to sitemap.xml too. -->
+<style>.wvid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.wcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}.wframe{position:relative;aspect-ratio:16/9;background:#000}.wframe video,.wframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.wplay{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}.wplay span{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}.wplay span:after{content:"";border-left:16px solid var(--accent-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}.wplay:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.wpill{position:absolute;font:700 12px var(--mono);padding:2px 8px;border-radius:6px;background:rgba(8,12,10,.85);color:#eef3ef;pointer-events:none}.wpill.p{top:10px;left:10px;color:#f5b43a}.wpill.d{bottom:10px;right:10px}.wmeta{padding:12px 14px}.wmeta h3{margin:0 0 2px;font-size:15.5px}.wmeta p{margin:0;color:var(--muted);font-size:13.5px}.wshots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.55fr);gap:14px;margin-top:16px;align-items:start}.wshots figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}.wshots img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}.wshots figcaption{padding:10px 12px;font-size:13.5px;color:var(--muted)}.wshots figcaption b{display:block;color:var(--text);font-size:15px}@media(max-width:860px){.wshots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wshots{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="watch" class="band"><div class="wrap">
+<div class="eyebrow">Watch it work</div>
+<h2 class="h2">See the rules run.</h2>
+<p class="lead">Short walkthroughs recorded on a paper account. They show how the software works, not results.</p>
+<div class="wvid">
+<div class="wcard"><div class="wframe"><img src="/media/set-your-rules.jpg" alt="" loading="lazy" width="1280" height="720"><button class="wplay" type="button" data-v="set-your-rules" aria-label="Play video: Set your rules"><span></span></button><span class="wpill p">PAPER</span><span class="wpill d">0:21</span></div><div class="wmeta"><h3>Set your rules</h3><p>Put, call and exit rules: every one is a number you set.</p></div></div>
+<div class="wcard"><div class="wframe"><img src="/media/why-it-held-back.jpg" alt="" loading="lazy" width="1280" height="720"><button class="wplay" type="button" data-v="why-it-held-back" aria-label="Play video: See why it held back"><span></span></button><span class="wpill p">PAPER</span><span class="wpill d">0:18</span></div><div class="wmeta"><h3>See why it held back</h3><p>Each skipped trade names the rule that blocked it.</p></div></div>
+<div class="wcard"><div class="wframe"><img src="/media/your-broker-keys.jpg" alt="" loading="lazy" width="1280" height="720"><button class="wplay" type="button" data-v="your-broker-keys" aria-label="Play video: Your broker keys"><span></span></button><span class="wpill p">PAPER</span><span class="wpill d">0:17</span></div><div class="wmeta"><h3>Your broker keys</h3><p>Can trade on your account. Can never move money out.</p></div></div>
+</div>
+<div class="wshots">
+<figure><img src="/media/rules.png" alt="Bot config screen: cash-secured put rules with delta 0.25 to 0.38 and 14 to 45 days to expiry" loading="lazy"><figcaption><b>Your rules, as numbers</b>Delta, days to expiry, strike floor. Change any of them.</figcaption></figure>
+<figure><img src="/media/held-back.png" alt="Activity screen, Held back tab: trades skipped by two rules, with the symbols and when each clears" loading="lazy"><figcaption><b>Why a trade was skipped</b>The rule that blocked it, and what clears it.</figcaption></figure>
+<figure><img src="/media/broker-keys.png" alt="Broker settings: the keys can read and trade, and can never move or withdraw money" loading="lazy"><figcaption><b>What your keys can do</b>Read and trade. Never move money.</figcaption></figure>
+<figure><img src="/media/phone-config.png" alt="Phone screen: config hub with Selective, Standard and Active presets" loading="lazy"><figcaption><b>On your phone</b>The same rules.</figcaption></figure>
+</div>
+<p style="font-size:13px;color:var(--muted);margin:16px 0 0">Recorded on a paper account. No real account results are shown. Options trading is not suitable for all investors.</p>
+</div></section>
+
 <style>.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}.fit>div{border-radius:18px;padding:22px;border:1px solid var(--border);background:var(--bg)}.fit h3{margin:0 0 10px;font-size:18px}.fit ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px}</style>
 <section class="band"><div class="wrap">
 <div class="eyebrow">Straight answer</div>
@@ -475,90 +497,29 @@
       .catch(function () { /* fallback text stays */ });
   })();
 
-  // ── VIDEOS — add one line per YouTube video and the section appears ─────────
-  // id: the 11-char YouTube id (youtube.com/watch?v=<id>). duration: ISO-8601
-  // (PT3M10S) for search engines; length: what the card shows. uploaded: date.
-  // RULE: paper account only — no P&L, account value or returns on screen
-  // (the "No Real Performance Data" disclaimer promises this).
-  // Also add each video to sitemap.xml (<video:video> block, template there).
-  var WB_VIDEOS = [
-    // { id: 'XXXXXXXXXXX', title: 'Connect your broker', desc: 'Tradier, paper first',
-    //   length: '3:10', duration: 'PT3M10S', uploaded: '2027-01-15' },
-  ];
+  // ── WATCH IT WORK videos (#watch) — self-hosted in /media, paper account only.
+  // Nothing downloads until someone presses play; the poster image stands in.
   (function () {
-    var list = WB_VIDEOS.filter(function (v) { return v && /^[A-Za-z0-9_-]{11}$/.test(v.id); });
-    if (!list.length) return;
-    var grid = document.getElementById('videoGrid');
-    list.forEach(function (v) {
-      var card = document.createElement('div');
-      card.className = 'video-card';
-      var frame = document.createElement('div');
-      frame.className = 'video-frame';
-      var btn = document.createElement('button');
-      btn.className = 'video-play';
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Play video: ' + v.title);
-      var img = document.createElement('img');
-      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
-      img.alt = '';
-      img.loading = 'lazy';
-      var dot = document.createElement('span');
-      dot.className = 'play-dot';
-      btn.appendChild(img);
-      btn.appendChild(dot);
-      // The player only loads on tap (privacy-enhanced domain, no cookies until then).
-      btn.addEventListener('click', function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0';
-        f.title = v.title;
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.allowFullscreen = true;
-        frame.innerHTML = '';
-        frame.appendChild(f);
-      });
-      frame.appendChild(btn);
-      var tag = document.createElement('span');
-      tag.className = 'video-tag';
-      tag.textContent = 'PAPER';
-      frame.appendChild(tag);
-      if (v.length) {
-        var dur = document.createElement('span');
-        dur.className = 'video-dur';
-        dur.textContent = v.length;
-        frame.appendChild(dur);
-      }
-      var meta = document.createElement('div');
-      meta.className = 'video-meta';
-      var t = document.createElement('div');
-      t.className = 'video-title';
-      t.textContent = v.title;
-      meta.appendChild(t);
-      if (v.desc) {
-        var d = document.createElement('div');
-        d.className = 'video-desc';
-        d.textContent = v.desc;
-        meta.appendChild(d);
-      }
-      card.appendChild(frame);
-      card.appendChild(meta);
-      grid.appendChild(card);
+    var sec = document.getElementById('watch');
+    if (!sec) return;
+    sec.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.wplay');
+      if (!b) return;
+      var name = b.getAttribute('data-v');
+      var frame = b.parentNode;
+      var v = document.createElement('video');
+      v.src = '/media/' + name + '.webm';
+      v.poster = '/media/' + name + '.jpg';
+      v.controls = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play video: ', ''));
+      frame.innerHTML = '';
+      frame.appendChild(v);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      v.focus();
     });
-    // Search-engine video metadata (schema.org VideoObject).
-    var ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify(list.map(function (v) {
-      return {
-        '@context': 'https://schema.org', '@type': 'VideoObject',
-        name: v.title, description: v.desc || v.title,
-        thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg',
-        uploadDate: v.uploaded, duration: v.duration,
-        embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id,
-        contentUrl: 'https://www.youtube.com/watch?v=' + v.id
-      };
-    }));
-    document.head.appendChild(ld);
-    document.getElementById('videosBlock').hidden = false;
-    document.getElementById('navVideos').hidden = false;
   })();
 
   // A link to a closed question opens it.
