@@ -133,7 +133,7 @@
 </header>
 
 <style>.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;max-width:1120px;margin:0 auto;padding:16px;font-size:14px;color:var(--muted)}.strip b{color:var(--text)}</style>
-<div class="band"><div class="strip"><span><b>Tradier</b> today · tastytrade in development</span><span><b>7</b> strategies</span><span><b>Paper</b> and live</span><span><b>Approve</b> in the app</span><span><b>Kill switch</b> on every account</span></div></div>
+<div class="band"><div class="strip"><span><b>Tradier</b> accounts</span><span><b>7</b> strategies</span><span><b>Paper</b> and live</span><span><b>Approve</b> in the app</span><span><b>Kill switch</b> on every account</span></div></div>
 
 <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.st{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.st .n{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.st h3{margin:0 0 6px;font-size:17px}.st p{margin:0;color:var(--muted);font-size:14.5px}</style>
 <section id="first" class="wrap">
@@ -277,7 +277,7 @@
 <details id="faq-start" open><summary>What do I need to start?</summary><p>A Tradier account with options approval. Cash-secured puts usually need Level 2, and spreads and iron condors usually need Level 3. You can set up on a Tradier paper account first.</p></details>
 <details open><summary>What account size is this built for?</summary><p>There's no minimum, but two numbers help. First, the cash one put ties up: 100 × the strike. Second, what the $99 a month comes to against your account.</p>
 <div style="overflow-x:auto;margin-top:12px"><table style="border-collapse:collapse;font-size:14px;min-width:420px;width:100%"><thead><tr style="text-align:left;color:var(--muted)"><th style="padding:8px;border-bottom:1px solid var(--border)">Account</th><th style="padding:8px;border-bottom:1px solid var(--border)">$99 a month is, per year</th><th style="padding:8px;border-bottom:1px solid var(--border)">Puts it could cover at a $50 strike</th></tr></thead><tbody><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$10,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">11.9% of the account</td><td style="padding:8px;border-bottom:1px solid var(--border)">2</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$25,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">4.8%</td><td style="padding:8px;border-bottom:1px solid var(--border)">5</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$50,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">2.4%</td><td style="padding:8px;border-bottom:1px solid var(--border)">10</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$100,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">1.2%</td><td style="padding:8px;border-bottom:1px solid var(--border)">20</td></tr></tbody></table></div></details>
-<details><summary>Which brokers work today?</summary><p>Tradier, for paper and live. tastytrade is in development. Tell us your broker when you request an invite and we'll write when it's ready.</p></details>
+<details><summary>Which brokers work today?</summary><p>Tradier, for paper and live. It's the only broker WheelBot works with today. Tell us your broker when you request an invite and we'll write if we add it.</p></details>
 <details><summary>Can it trade without me?</summary><p>Only if you turn on full auto. On paper nothing real happens, and in approve mode every order waits for your tap. You can also close any position yourself.</p></details>
 <details id="faq-paper"><summary>What's the difference between paper and live?</summary><p>Paper uses a separate Tradier practice account with its own key, so its orders can't reach your real one. Paper fills are simulated and can differ from live fills.</p></details>
 <details><summary>What happens when a put is assigned?</summary><p>You buy 100 shares per contract at the strike, with the cash set aside for it. The bot then looks for a covered call to sell on those shares, under your rules.</p></details>
@@ -398,7 +398,7 @@
           <div class="wb-opts" data-single="tradier">
             <div class="wb-opt" data-v="yes" onclick="wbSingle(this)"><span class="key">A</span><span>Yes — I already have a Tradier account</span></div>
             <div class="wb-opt" data-v="willing" onclick="wbSingle(this)"><span class="key">B</span><span>No — but I'm willing to open one</span></div>
-            <div class="wb-opt" data-v="other_broker" onclick="wbSingle(this)"><span class="key">C</span><span>No — I use a different broker (Robinhood, tastytrade, IBKR, etc.)</span></div>
+            <div class="wb-opt" data-v="other_broker" onclick="wbSingle(this)"><span class="key">C</span><span>No — I use a different broker (Robinhood, Schwab, IBKR, etc.)</span></div>
             <div class="wb-opt" data-v="no_account" onclick="wbSingle(this)"><span class="key">D</span><span>I don't have a brokerage account yet</span></div>
           </div>
           <div class="wb-err" id="wbTradierErr">Pick one.</div>
