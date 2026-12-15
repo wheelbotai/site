@@ -3,16 +3,29 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://wheelbot.io/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <!-- One block per video in WB_VIDEOS (index.html), e.g.:
+    <lastmod>2026-12-15</lastmod>
+    <!-- One block per video in the #watch section of index.html (files in /media). -->
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Connect your broker</video:title>
-      <video:description>Tradier or tastytrade, paper first</video:description>
-      <video:player_loc>https://www.youtube-nocookie.com/embed/VIDEO_ID</video:player_loc>
-      <video:duration>190</video:duration>
+      <video:thumbnail_loc>https://wheelbot.io/media/set-your-rules.jpg</video:thumbnail_loc>
+      <video:title>Set your rules</video:title>
+      <video:description>Put, call and exit rules: every one is a number you set. Recorded on a paper account.</video:description>
+      <video:content_loc>https://wheelbot.io/media/set-your-rules.webm</video:content_loc>
+      <video:duration>21</video:duration>
     </video:video>
-    -->
+    <video:video>
+      <video:thumbnail_loc>https://wheelbot.io/media/why-it-held-back.jpg</video:thumbnail_loc>
+      <video:title>See why it held back</video:title>
+      <video:description>Each skipped trade names the rule that blocked it. Recorded on a paper account.</video:description>
+      <video:content_loc>https://wheelbot.io/media/why-it-held-back.webm</video:content_loc>
+      <video:duration>18</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://wheelbot.io/media/your-broker-keys.jpg</video:thumbnail_loc>
+      <video:title>Your broker keys</video:title>
+      <video:description>Can trade on your account. Can never move money out. Recorded on a paper account.</video:description>
+      <video:content_loc>https://wheelbot.io/media/your-broker-keys.webm</video:content_loc>
+      <video:duration>17</video:duration>
+    </video:video>
   </url>
   <url><loc>https://wheelbot.io/terms</loc></url>
   <url><loc>https://wheelbot.io/privacy</loc></url>
