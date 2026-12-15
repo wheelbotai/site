@@ -96,54 +96,60 @@
   .wb-next{text-align:left;background:var(--black);border:1px solid var(--border);border-radius:8px;padding:13px;margin-top:14px;list-style:none}
   .wb-next li{font-size:.78rem;color:var(--text);padding:5px 0 5px 22px;position:relative}
   .wb-next li:before{content:'→';position:absolute;left:0;color:var(--amber)}
+  .faq details{min-width:0;scroll-margin-top:76px}
+  .top{display:flex;gap:18px;align-items:center;font-size:14px;white-space:nowrap}
+  /* Phones: the fixed bar at the bottom already has the invite button. */
+  @media(max-width:759px){.top .ask{display:none}}
+  @media(max-width:359px){.top .far{display:none}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <header>
-<div style="position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)"><div style="max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="#top" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Wheel<span style="color:var(--accent)">Bot</span></a><nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="#decisions" style="color:var(--muted)">How it decides</a><a href="#pricing" style="color:var(--muted)">Pricing</a><a href="https://app.wheelbot.io/sign-in" style="color:var(--muted)">Sign in</a><a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=nav" style="background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;font-weight:800">Start free</a></nav></div></div>
-<div id="top" style="max-width:1120px;margin:0 auto;padding:56px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center">
+<div style="position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)"><div style="max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="#top" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Wheel<span style="color:var(--accent)">Bot</span></a><nav class="top"><a class="far" href="#decisions" style="color:var(--muted)">How it decides</a><a href="#pricing" style="color:var(--muted)">Pricing</a><a href="https://app.wheelbot.io/sign-in" style="color:var(--muted)">Sign in</a><a class="ask" href="#invite" onclick="openInvite();return false;" style="background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:10px;font-weight:800">Request an invite</a></nav></div></div>
+<div id="top" style="max-width:1120px;margin:0 auto;padding:56px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:40px;align-items:center">
 <div>
 <div style="display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);margin-bottom:18px"><span style="color:var(--accent)">●</span> Founding price $99/mo · <span class="seat-left">first 100 members</span></div>
-<h1 style="font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px">Your wheel rules,<br>run every market day.<br><span style="color:var(--accent)">Try it with no broker first.</span></h1>
-<p style="font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:540px">WheelBot scans your watchlist, picks strikes inside your rules and manages every position in your own Tradier or tastytrade account. Start in Shadow mode on real-time quotes with a simulated account, no broker needed. Pay nothing for 60 days.</p>
-<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=hero">Start my 60-day free trial →</a>
+<h1 style="font-size:clamp(34px,6vw,56px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px">Your wheel rules,<br>run every market day.<br><span style="color:var(--accent)">Try them on paper first.</span></h1>
+<p style="font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:540px">WheelBot scans your watchlist, picks strikes inside your rules and manages every position in your own Tradier account. Start on paper, with simulated money, and go live only when you choose to.</p>
+<a class="cta" href="#invite" onclick="openInvite();return false;">Request an invite →</a>
+<div style="font-size:14px;color:var(--muted);margin-top:12px;max-width:520px">No card. Leave your email. We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes. Already invited? <a href="https://app.wheelbot.io/sign-up" style="color:var(--accent);font-weight:700;text-decoration:underline">Create your account</a></div>
 <ul style="list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px">
-<li>✓ <b>$0 for 60 days.</b> Cancel any time before day 60 and you're never charged.</li>
-<li>✓ <b>Shadow mode first.</b> No broker and no real trades until you connect one.</li>
+<li>✓ <b>$0 for your first 60 days.</b> Cancel before day 60 and you're never charged.</li>
+<li>✓ <b>Paper first.</b> No real order goes out until you switch to live.</li>
 <li>✓ <b>Your money stays at your broker.</b> WheelBot never holds funds.</li>
 </ul>
 </div>
 <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 70px -30px var(--glow);overflow:hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px"><b>Today · Shadow account</b><span style="color:var(--muted)">VIX 15.8 · normal regime</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px"><b>Today · Paper account</b><span style="color:var(--muted)">VIX 15.8 · normal regime</span></div>
 <div style="padding:14px 16px;display:grid;gap:10px;font-size:14px">
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Sold 1 put · example ticker</b><span style="color:var(--accent);font-weight:800">Entered</span></div><div style="color:var(--muted);font-size:13px;margin-top:4px">Strike at 0.22 delta · 34 days</div><div style="font-family:var(--mono);font-size:12px;margin-top:8px;display:grid;gap:2px"><span>✓ delta inside 0.15–0.30</span><span>✓ expiry inside 21–45 days</span><span>✓ no earnings before expiry</span><span>✓ portfolio delta within bounds</span></div></div>
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="display:flex;justify-content:space-between"><b>Skipped · second ticker</b><span style="color:var(--warn);font-weight:800">Skipped</span></div><div style="font-family:var(--mono);font-size:12px;margin-top:8px">✗ earnings in 9 days, inside your blackout</div></div>
 <div style="border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Roll suggested</b><div style="color:var(--muted);font-size:13px">Call breached your 0.50 delta trigger</div></div><span style="background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:8px;padding:7px 12px;font-size:13px">Approve</span></div>
 </div>
-<div style="padding:10px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">Illustration of the app in Shadow mode. Tickers and numbers are examples, not results.</div>
+<div style="padding:10px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)">Illustration of the app on a paper account. Tickers and numbers are examples, not results.</div>
 </div>
 </div>
 </header>
 
 <style>.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;max-width:1120px;margin:0 auto;padding:16px;font-size:14px;color:var(--muted)}.strip b{color:var(--text)}</style>
-<div class="band"><div class="strip"><span><b>Tradier</b> and <b>tastytrade</b></span><span><b>7</b> strategies</span><span><b>Shadow</b>, paper and live</span><span><b>Approve</b> in the app</span><span><b>Kill switch</b> on every account</span></div></div>
+<div class="band"><div class="strip"><span><b>Tradier</b> today · tastytrade in development</span><span><b>7</b> strategies</span><span><b>Paper</b> and live</span><span><b>Approve</b> in the app</span><span><b>Kill switch</b> on every account</span></div></div>
 
 <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.st{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.st .n{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}.st h3{margin:0 0 6px;font-size:17px}.st p{margin:0;color:var(--muted);font-size:14.5px}</style>
 <section id="first" class="wrap">
-<div class="eyebrow">What happens when you click</div>
-<h2 class="h2">You'll see your first scan the next market day.</h2>
-<p class="lead">No sales call, no waiting list. Here's exactly what the first visit looks like.</p>
+<div class="eyebrow">What happens after you ask</div>
+<h2 class="h2">From invite to first scan.</h2>
+<p class="lead">No sales call. Here's exactly what happens, in order.</p>
 <div class="steps">
-<div class="st"><div class="n">1 · 1 min</div><h3>Create your account</h3><p>Email or Google. Add a card for the 60-day trial. Nothing is charged today.</p></div>
-<div class="st"><div class="n">2 · 1 min</div><h3>Start in Shadow</h3><p>No broker needed. Connect Tradier or tastytrade for paper or live whenever you're ready.</p></div>
-<div class="st"><div class="n">3 · 5 min</div><h3>Set your rules</h3><p>Choose a strategy, your watchlist, delta range and expiry window. A starter preset fills it in for you.</p></div>
-<div class="st"><div class="n">4 · next market day</div><h3>Watch it work</h3><p>The morning scan runs, and every trade or skip shows the rule behind it. Change anything, any time.</p></div>
+<div class="st"><div class="n">1 · today, 1 min</div><h3>Request an invite</h3><p>Your email and a few optional questions. No card, no broker login.</p></div>
+<div class="st"><div class="n">2 · from Q1 2027</div><h3>Get your sign-up link</h3><p>We invite people in small groups, by email.</p></div>
+<div class="st"><div class="n">3 · about 10 min</div><h3>Set up on paper</h3><p>Create your account, add a card for the 60-day trial ($0 that day), connect a Tradier paper account and pick a starter preset.</p></div>
+<div class="st"><div class="n">4 · next market day</div><h3>Watch it work</h3><p>The morning scan runs on paper, and every trade or skip shows the rule behind it.</p></div>
 </div>
-<div style="margin-top:28px"><a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=first">Start my 60-day free trial →</a></div>
+<div style="margin-top:28px"><a class="cta" href="#invite" onclick="openInvite();return false;">Request an invite →</a></div>
 </section>
 
-<style>.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.dcard{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:20px}.dcard h3{margin:0 0 6px;font-size:18px}.dcard p{margin:0;color:var(--muted);font-size:14.5px}.log{margin-top:14px;font-family:var(--mono);font-size:12.5px;background:var(--surface2);border-radius:10px;padding:12px;display:grid;gap:3px}</style>
+<style>.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}.dcard{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:20px}.dcard h3{margin:0 0 6px;font-size:18px}.dcard p{margin:0;color:var(--muted);font-size:14.5px}.log{margin-top:14px;font-family:var(--mono);font-size:12.5px;background:var(--surface2);border-radius:10px;padding:12px;display:grid;gap:3px}</style>
 <section id="decisions" class="band"><div class="wrap">
 <div class="eyebrow">How it decides</div>
 <h2 class="h2">No black box.<br>Every trade comes with its reasons.</h2>
@@ -153,24 +159,40 @@
 <div class="dcard"><h3>Why it didn't</h3><p>Skipped setups show the rule that blocked them, so you can tune rules instead of guessing.</p><div class="log"><span>✗ earnings inside blackout</span><span>✗ bid–ask spread too wide</span><span>✗ would breach portfolio delta cap</span><span>✗ VIX above your no-trade level</span></div></div>
 <div class="dcard"><h3>What it does next</h3><p>Open positions are watched all day for your roll, close and profit triggers.</p><div class="log"><span>14:10 call at 0.52 delta</span><span>▸ your roll trigger is 0.50</span><span>→ roll proposed in Approvals</span><span>→ waiting for your approve</span></div></div>
 </div>
-<p style="font-size:13px;color:var(--muted);margin:16px 0 0">Examples of the app's logs in Shadow mode, not trading results.</p>
+<p style="font-size:13px;color:var(--muted);margin:16px 0 0">Examples of the app's logs on a paper account, not trading results.</p>
 </div></section>
 
 <style>.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.mode{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}.mode.on{border:2px solid var(--accent)}.mode h3{margin:0 0 6px;font-size:17px}.mode p{margin:0;color:var(--muted);font-size:14.5px}.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}</style>
 <section class="wrap">
 <div class="eyebrow">You decide how much it does</div>
 <h2 class="h2">Start hands-on. Let go when you trust it.</h2>
-<p class="lead">Most people begin in Shadow, move to approving each trade, and only then turn on full automation. You can step back any time.</p>
+<p class="lead">Start on paper, move to approving each trade, and only then turn on full automation. You can step back any time.</p>
 <div class="modes">
-<div class="mode"><span class="tag">Step 1</span><h3>Shadow, then paper</h3><p>Full engine on real-time quotes with simulated money, then your broker's sandbox. Learn how your rules behave before a dollar moves.</p></div>
-<div class="mode on"><span class="tag">Step 2 · most start here live</span><h3>Approve each trade</h3><p>Every order waits for your tap in the app. Nothing goes out without you.</p></div>
+<div class="mode"><span class="tag">Step 1</span><h3>Paper</h3><p>The full engine on a simulated account. Learn how your rules behave before a dollar moves.</p></div>
+<div class="mode on"><span class="tag">Step 2 · where we suggest starting live</span><h3>Approve each trade</h3><p>Every order waits for your tap in the app. Nothing goes out without you.</p></div>
 <div class="mode"><span class="tag">Step 3</span><h3>Full auto</h3><p>Trades and rolls run on your rules, with Slack alerts on every action.</p></div>
-<div class="mode"><span class="tag">Always on</span><h3>Kill switch</h3><p>One press stops all new orders. Plus caps of 25 symbols and 25 positions, stop levels and delta bounds.</p></div>
+<div class="mode"><span class="tag">Always there</span><h3>Pause or Kill Switch</h3><p>Pause stops new trades and keeps managing the ones you have. The Kill Switch also closes your short options.</p></div>
 </div>
 </section>
 
+<section id="controls" class="band"><div class="wrap">
+<div class="eyebrow">Account access and controls</div>
+<h2 class="h2">What it can do, and what stops it.</h2>
+<p class="lead">You set every limit. These are facts about the software, not protection against loss.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px">
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px"><h3 style="margin:0 0 12px;font-size:18px">In your brokerage account</h3><div style="display:grid;gap:10px;font-size:15px">
+<div>✓ Reads balances and positions</div><div>✓ Places and cancels stock and option orders, under your rules</div><div style="color:var(--warn)">✗ Never moves or withdraws money</div><div>Keys are checked with Tradier, then stored encrypted. You can revoke them at Tradier at any time.</div></div></div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px"><h3 style="margin:0 0 12px;font-size:18px">Limits you set</h3><div style="display:grid;gap:10px;font-size:15px">
+<div><b>Positions:</b> per stock, per sector and in total, up to 25</div><div><b>Order size:</b> contracts per trade and share of your account</div><div><b>Daily loss:</b> a level that halts new trades for the day</div><div><b>Cash only:</b> a trade your own cash can't cover is refused</div></div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px">
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px"><h3 style="margin:0 0 4px;font-size:18px">Pause new entries</h3><p style="margin:0;color:var(--muted);font-size:15px">No new trades. Open positions keep their exit rules.</p></div>
+<div style="background:var(--bg);border:2px solid var(--warn);border-radius:18px;padding:22px"><h3 style="margin:0 0 4px;font-size:18px">Kill Switch</h3><p style="margin:0;color:var(--muted);font-size:15px">No new trades, <b style="color:var(--text)">and it buys back every open short option</b>. While the market is open that starts within about a minute. Shares, LEAPs and hedges stay open.</p></div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:22px"><h3 style="margin:0 0 4px;font-size:18px">When the market gaps</h3><p style="margin:0;color:var(--muted);font-size:15px">Exits are rules, not guarantees. After a gap, a fill can be worse than the level you set.</p></div>
+</div></div></section>
+
 <style>.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.sg div{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px}.sg b{display:block;font-size:16px;margin-bottom:2px}.sg span{font-size:14px;color:var(--muted)}</style>
-<section class="band"><div class="wrap">
+<section class="wrap"><div>
 <div class="eyebrow">7 strategies, one plan</div>
 <h2 class="h2">The wheel, and everything around it.</h2>
 <p class="lead">Every strategy is included. Run one, or mix them across your watchlist.</p>
@@ -181,7 +203,7 @@
 <div><b>Credit Spread</b><span>Directional premium with a capped loss</span></div>
 <div><b>LEAP</b><span>Long-dated calls in place of shares</span></div>
 <div><b>PMCC</b><span>Sell calls against a LEAP for less capital</span></div>
-<div><b>Hedge</b><span>Protective positions for the whole book</span></div>
+<div><b>Hedge</b><span>Protective positions, placed only when you approve each one</span></div>
 <div><b>Plus, on every strategy</b><span>Earnings blackout, VIX regime, delta and expiry bounds, spread checks and position caps</span></div>
 </div>
 </div></section>
@@ -201,13 +223,13 @@
 </div>
 </section>
 
-<style>.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.fit>div{border-radius:18px;padding:22px;border:1px solid var(--border);background:var(--bg)}.fit h3{margin:0 0 10px;font-size:18px}.fit ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px}</style>
+<style>.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}.fit>div{border-radius:18px;padding:22px;border:1px solid var(--border);background:var(--bg)}.fit h3{margin:0 0 10px;font-size:18px}.fit ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px}</style>
 <section class="band"><div class="wrap">
 <div class="eyebrow">Straight answer</div>
 <h2 class="h2">Is WheelBot for you?</h2>
 <p class="lead">We'd rather you skip it than sign up and be disappointed.</p>
 <div class="fit">
-<div style="border-color:var(--accent)"><h3>A good fit if you</h3><ul><li>Already sell puts or covered calls, or want to learn in Shadow mode first</li><li>Have rules you know you should follow, and sometimes don't</li><li>Trade at Tradier or tastytrade, or are happy to open an account there</li><li>Want to check in a few minutes a day, not watch screens</li></ul></div>
+<div style="border-color:var(--accent)"><h3>A good fit if you</h3><ul><li>Already sell puts or covered calls, or want to learn on paper first</li><li>Have rules you know you should follow, and sometimes don't</li><li>Trade at Tradier, or are happy to open an account there</li><li>Want to check in a few minutes a day, not watch screens</li></ul></div>
 <div><h3>Not a fit if you</h3><ul><li>Want someone to pick trades or promise returns</li><li>Want a signal service to copy by hand at another broker</li><li>Need more than 25 symbols or one connected account today</li><li>Aren't approved for options trading at your broker yet</li></ul></div>
 </div>
 </div></section>
@@ -215,39 +237,44 @@
 <section id="own" class="band"><div class="wrap">
 <div class="eyebrow">Yours, start to finish</div>
 <h2 class="h2">You own the account, the rules and the data.</h2>
-<p class="lead">WheelBot is software you run on your own brokerage account. Nothing about your money or your trading lives with us.</p>
+<p class="lead">WheelBot is software you run on your own brokerage account. Your money never leaves your broker.</p>
 <div class="own">
-<div><h3>Your money</h3><p>Stays in your own Tradier or tastytrade account. WheelBot never holds, moves or withdraws funds.</p></div>
+<div><h3>Your money</h3><p>Stays in your own Tradier account. WheelBot never holds, moves or withdraws funds.</p></div>
 <div><h3>Your broker keys</h3><p>Trade-only, checked with your broker before they're saved, and stored encrypted. Revoke them in Settings or at your broker any time.</p></div>
 <div><h3>Your rules</h3><p>Every strike, size and exit is a setting you choose. Export your configuration from the app whenever you like.</p></div>
 <div><h3>Your data</h3><p>Every trade and journal entry is yours. Download it any time from the Data export page in the app.</p></div>
-<div><h3>Your exit</h3><p>Cancel on the Billing page. Your bot stops, your positions stay at your broker untouched, and your data is kept.</p></div>
+<div><h3>Your exit</h3><p>Cancel on the Billing page. New trades stop, your exit rules keep working on open positions until they close, and your data is kept.</p></div>
 </div>
 </div></section>
 
 <style>.faq{display:grid;gap:10px;max-width:820px}.faq details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin:8px 0 0;font-size:15px}</style>
 <section id="trust" class="wrap">
-<div class="eyebrow">Before you connect a broker</div>
+<div class="eyebrow">Before you ask for an invite</div>
 <h2 class="h2">The questions we'd ask, too.</h2>
 <div class="faq">
-<details open><summary>Where is my money?</summary><p>In your own brokerage account, always. WheelBot sends orders to your account and never holds, moves or withdraws your funds.</p></details>
-<details open><summary>Can it trade without me?</summary><p>Only if you turn on full auto. In Shadow and paper nothing real happens, and in approve mode every order waits for your tap. The kill switch stops new orders at once.</p></details>
-<details><summary>How does it connect to my broker?</summary><p>With trade-only API credentials that are checked with your broker before they're saved, and stored encrypted. WheelBot can't move or withdraw money. Revoke access any time in Settings or at your broker.</p></details>
-<details><summary>What happens to open trades if I cancel?</summary><p>Your bot stops placing and managing orders, and your open positions stay in your brokerage account exactly as they are, for you to manage. Nothing is closed for you. Your settings and history are kept, so you can pick up where you left off if you come back.</p></details>
-<details><summary>When am I charged?</summary><p>Not for the first 60 days. Your card is held by Stripe, we email you a few days before the trial ends, and you can cancel on the Billing page before day 60 to pay $0. After that it's your plan price each month or year.</p></details>
-<details><summary>Why don't you show performance?</summary><p>Results depend on your rules, your symbols and the market, so a number from someone else's account would tell you nothing about yours. Shadow mode on your own rules will.</p></details>
-<details><summary>Do I need a big account?</summary><p>Not to start: Shadow mode needs no broker at all. For live trading you need options approval at your broker and enough buying power for the puts you sell. WheelBot sets no account minimum of its own. Cash-secured puts usually need options Level 2 at your broker, and spreads and iron condors usually need Level 3.</p></details>
+<details id="faq-start" open><summary>What do I need to start?</summary><p>A Tradier account with options approval. Cash-secured puts usually need Level 2, and spreads and iron condors usually need Level 3. You can set up on a Tradier paper account first.</p></details>
+<details open><summary>What account size is this built for?</summary><p>There's no minimum, but two numbers help. First, the cash one put ties up: 100 × the strike. Second, what the $99 a month comes to against your account.</p>
+<div style="overflow-x:auto;margin-top:12px"><table style="border-collapse:collapse;font-size:14px;min-width:420px;width:100%"><thead><tr style="text-align:left;color:var(--muted)"><th style="padding:8px;border-bottom:1px solid var(--border)">Account</th><th style="padding:8px;border-bottom:1px solid var(--border)">$99 a month is, per year</th><th style="padding:8px;border-bottom:1px solid var(--border)">Puts it could cover at a $50 strike</th></tr></thead><tbody><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$10,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">11.9% of the account</td><td style="padding:8px;border-bottom:1px solid var(--border)">2</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$25,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">4.8%</td><td style="padding:8px;border-bottom:1px solid var(--border)">5</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$50,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">2.4%</td><td style="padding:8px;border-bottom:1px solid var(--border)">10</td></tr><tr><td style="padding:8px;border-bottom:1px solid var(--border)">$100,000</td><td style="padding:8px;border-bottom:1px solid var(--border)">1.2%</td><td style="padding:8px;border-bottom:1px solid var(--border)">20</td></tr></tbody></table></div></details>
+<details><summary>Which brokers work today?</summary><p>Tradier, for paper and live. tastytrade is in development. Tell us your broker when you request an invite and we'll write when it's ready.</p></details>
+<details><summary>Can it trade without me?</summary><p>Only if you turn on full auto. On paper nothing real happens, and in approve mode every order waits for your tap. You can also close any position yourself.</p></details>
+<details id="faq-paper"><summary>What's the difference between paper and live?</summary><p>Paper uses a separate Tradier practice account with its own key, so its orders can't reach your real one. Paper fills are simulated and can differ from live fills.</p></details>
+<details><summary>What happens when a put is assigned?</summary><p>You buy 100 shares per contract at the strike, with the cash set aside for it. The bot then looks for a covered call to sell on those shares, under your rules.</p></details>
+<details><summary>How does it behave when the market gaps or turns choppy?</summary><p>New trades stop at your daily loss level, around scheduled events you block, and when its price data goes stale. Exits still run, but after a gap a fill can be worse than the level you set.</p></details>
+<details><summary>What if WheelBot or my broker goes down?</summary><p>Your positions stay at your broker and you can manage them there directly. While WheelBot is down, its exit rules don't run.</p></details>
+<details id="faq-cancel" open><summary>How do I cancel, and what happens to my open trades?</summary><p>Cancel on the Billing page. New trades and rolls stop. Your profit and stop rules keep closing open options until none are left, then the bot stops. Cancelling never force-closes a trade or sells your shares. They stay in your account, and you can manage them at Tradier at any time. A paper bot stops when your plan ends. Download your trade history while the bot is still running.</p></details>
+<details><summary>When do my 60 days start, and when am I charged?</summary><p>Requesting an invite is free, needs no card and doesn't start the clock. Your 60 days start on the day you join and add a card, and nothing is charged that day. Cancel before day 60 and you pay $0.</p></details>
+<details><summary>Why don't you show performance?</summary><p>Results depend on your rules, your symbols and the market, so a number from someone else's account would tell you nothing about yours. A paper account on your own rules will.</p></details>
+<details><summary>Is this financial advice?</summary><p>No. You set the rules and the software runs them. WheelBot doesn't pick trades for you, and it isn't an adviser or a broker.</p></details>
 </div>
 </section>
 
-<style>.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;max-width:860px;margin:0 auto}.plan{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative}.plan.hi{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}.ribbon{position:absolute;top:-12px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.plan .p{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1}.plan .p small{font-size:15px;color:var(--muted);font-weight:500}.plan .was{color:var(--muted);font-size:14px}.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;flex:1}.plan li{padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:800;border:1px solid var(--border)}.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.fine{font-size:12.5px;color:var(--muted);text-align:center}.bill{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:860px;margin:22px auto 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg)}.bill div{padding:14px 16px;border-right:1px solid var(--border);font-size:14px}.bill div:last-child{border-right:0}.bill b{display:block;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}</style>
+<style>.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;max-width:860px;margin:0 auto}.plan{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative}.plan.hi{border:2px solid var(--accent);box-shadow:0 20px 50px var(--glow)}.ribbon{position:absolute;top:-12px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.plan .p{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1}.plan .p small{font-size:15px;color:var(--muted);font-weight:500}.plan .was{color:var(--muted);font-size:14px}.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;flex:1}.plan li{padding-left:24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:800;border:1px solid var(--border)}.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.fine{font-size:12.5px;color:var(--muted);text-align:center}.bill{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:860px;margin:22px auto 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg)}.bill div{padding:14px 16px;border-right:1px solid var(--border);font-size:14px}.bill div:last-child{border-right:0}.bill b{display:block;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}</style>
 <section id="pricing" class="band"><div class="wrap">
-<div style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="h2">One plan. Every feature. $0 for 60 days.</h2><p class="lead" style="margin:0 auto 34px">Same features at both prices. Founding members lock in $99 for as long as they stay.</p></div>
-<div class="plans">
-<div class="plan hi" id="founderCard"><div class="ribbon" id="founderSeats">First 100 members</div><b>Founding member</b><div class="p">$99<small>/mo</small></div><div class="was">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Shadow, paper and live trading</li><li>Approvals in the app, alerts in Slack</li><li>Kill switch, caps and stop levels</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-founder">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
-<div class="plan" id="standardCard"><b>Standard</b><div class="p">$199<small>/mo</small></div><div class="was">or $1,990/yr · after founding seats are gone</div><ul><li>Everything in Founding</li><li>API access (in development)</li></ul><a class="btn" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=pricing-standard">Start my free trial</a><div class="fine">$0 today · cancel before day 60, pay nothing</div></div>
-</div>
-<div class="bill"><div><b>Today</b>Create account, add card. $0.</div><div><b>Days 1–60</b>Shadow, paper or live, every feature. $0.</div><div><b>Before day 60</b>Cancel in the app. Still $0.</div><div><b>Day 61</b>First charge at your plan price.</div></div>
+<div style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="h2">One plan. Everything in it.</h2><p class="lead" id="planLead" style="margin:0 auto 34px">The founding price is for the first 100 members, and it stays yours for as long as you do.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;max-width:980px;margin:0 auto;align-items:stretch">
+<div class="plan hi" id="planCard"><div class="ribbon" id="founderSeats">First 100 members</div><b id="planName">Founding member</b><div class="p"><span id="planPrice">$99</span><small>/mo</small></div><div class="was" id="planWas">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Paper and live trading</li><li>Approvals in the app, alerts in Slack</li><li>Pause, Kill Switch, caps and stop levels</li><li>Up to 25 symbols and 25 positions, 1 brokerage account</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="#invite" onclick="openInvite();return false;">Request an invite</a><div class="fine">No card to ask. $0 for 60 days once you join.</div></div>
+<div style="display:grid;gap:12px;align-content:stretch"><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>If I cancel with trades open?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">New trades stop. Your exit rules keep closing what's open.</p><a href="#faq-cancel" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">What happens when I cancel</a></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>What do I need to start?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">A Tradier account with options approval, and cash for each put you sell.</p><a href="#faq-start" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">What you need</a></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>Can a paper setting place a real order?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">No. Paper runs on a separate practice account with its own key.</p><a href="#faq-paper" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">How paper and live differ</a></div></div></div>
+<div class="bill"><div><b>Today</b>Request an invite. No card.</div><div><b>The day you join</b>Create your account, add a card. $0.</div><div><b>Before day 60</b>Cancel in the app. Still $0.</div><div><b>Day 61</b><span id="planFirst">First charge, $99 or $990.</span></div></div>
 </div></section>
 
 <style>.founder{max-width:820px;margin:0 auto;padding:72px 16px;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:20px}.founder blockquote{margin:0;font-size:18px;line-height:1.6}.founder cite{display:block;margin-top:10px;font-style:normal;color:var(--muted);font-size:14px}</style>
@@ -255,23 +282,23 @@
 
 <style>.final{max-width:1120px;margin:0 auto 56px;padding:0 16px}.final-in{border-radius:24px;padding:48px 24px;text-align:center;background:radial-gradient(600px 260px at 50% 0%,var(--glow),transparent 70%),var(--surface);border:1px solid var(--border)}.final-in h2{margin:0 0 10px;font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;line-height:1.05}.final-in p{color:var(--muted);margin:0 0 24px;font-size:17px}</style>
 <section id="start" class="final"><div class="final-in">
-<h2>See your rules run this week, no broker needed.</h2>
-<p>About 10 minutes to set up. $0 for 60 days. Founding price for the <span class="seat-left">first 100 members</span>.</p>
-<a class="cta" href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=final">Start my 60-day free trial →</a>
-<p style="font-size:13px;margin:16px 0 0">Opens sign-up, then a short setup in the app. <a href="#invite" onclick="openInvite();return false;" style="color:var(--accent);text-decoration:underline">Not ready? Tell us what you need</a></p>
+<h2>See your rules run on paper first.</h2>
+<p>No card to ask. $0 for 60 days once you join. Founding price for the <span class="seat-left">first 100 members</span>.</p>
+<a class="cta" href="#invite" onclick="openInvite();return false;">Request an invite →</a>
+<p style="font-size:13px;margin:16px 0 0">Opens a short form. We email you when your group opens.</p>
 </div></section>
 
 <section class="disc"><details><summary>Important disclaimers</summary><div class="dx"><div><b>Not Financial Advice.</b> Nothing on this website — including trade signals, performance data, dashboards, or any other content — constitutes financial advice, investment advice, or a recommendation to buy or sell any security. This is a personal automation project shared for informational and educational purposes only.</div><div><b>No Real Performance Data.</b> No actual trading results or performance figures are presented on this website. The sample session log and any videos are illustrative only, recorded on a paper (simulated) account, and do not reflect real account activity. Past performance of any trading strategy — hypothetical or actual — does not guarantee or predict future results. Trading options involves substantial risk of loss and is not suitable for all investors.</div><div><b>Not an Advisor or Broker-Dealer.</b> WheelBot is a self-directed trading automation tool. It is not a registered investment advisor, broker-dealer, or financial service. It does not manage third-party funds, execute trades on anyone else's behalf as an advisor, or provide personalized investment recommendations. It executes the rules each user configures, on that user's own account, under that user's own direction.</div><div><b>Risk of Loss.</b> Options trading carries significant risk including the potential loss of your entire investment. Selling cash-secured puts and covered calls involves specific risks including assignment, early exercise, and gap risk. You are solely responsible for your own trading decisions and any resulting gains or losses.</div><div><b>No Guarantee of Results.</b> Any signals, setups, or trade ideas generated by the software are produced by rules-based logic you configure. They do not account for your personal financial situation, tax circumstances, risk tolerance, or investment objectives. Always consult a licensed financial professional before making trading decisions.</div><div><b>Jurisdiction.</b> This website is intended for informational purposes only and does not constitute an offer or solicitation in any jurisdiction where such activity would be unlawful. Users outside the United States are responsible for ensuring compliance with their local laws and regulations before acting on any information presented here.</div><div><b>Broker Relationship Disclosure.</b> WheelBot may receive compensation from a broker for accounts opened through this platform. This relationship does not influence which securities are evaluated or how the rules engine operates. Tradier and tastytrade are currently supported for execution; additional brokerages are rolling out. Always review your broker's own disclosures and fee schedule before opening an account.</div><div><b>Self-directed tool:</b> WheelBot is a self-directed trading automation tool. It executes rules configured by each user. It does not provide investment advice, select securities on behalf of users, or manage assets.</div></div></details></section>
 
 <style>.foot{border-top:1px solid var(--border);background:var(--surface)}.foot-in{max-width:1120px;margin:0 auto;padding:26px 16px;font-size:12.5px;color:var(--muted);display:grid;gap:10px}.foot-in b{color:var(--text)}</style>
 <footer class="foot"><div class="foot-in">
-<div><b>WheelBot</b> is self-directed trading software. You set every rule and approve how it runs in your own brokerage account. It is not an investment adviser or broker-dealer and does not give investment advice. Options involve substantial risk and are not suitable for all investors; read the OCC's Characteristics and Risks of Standardized Options before trading. Examples on this page come from simulated accounts and are not results.</div>
-<div><a href="https://app.wheelbot.io/terms">Terms &amp; Risk Disclosure</a> · <a href="https://app.wheelbot.io/privacy">Privacy Policy</a> · <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer">OCC Options Disclosure</a> · <a href="mailto:wheelbotai@gmail.com">wheelbotai@gmail.com</a> · <a href="https://x.com/wheelbotai">@wheelbotai</a> · <a href="https://reddit.com/u/wheelbotai">u/wheelbotai</a></div>
+<div><b>WheelBot</b> is self-directed trading software. You set every rule and approve how it runs in your own brokerage account. It is not an investment adviser or broker-dealer and does not give investment advice. Options involve substantial risk and are not suitable for all investors; read the OCC's Characteristics and Risks of Standardized Options before trading. Examples on this page come from paper accounts and are not results.</div>
+<div><a href="https://wheelbot.io/terms">Terms &amp; Risk Disclosure</a> · <a href="https://wheelbot.io/privacy">Privacy Policy</a> · <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document" target="_blank" rel="noopener noreferrer">OCC Options Disclosure</a> · <a href="mailto:wheelbotai@gmail.com">wheelbotai@gmail.com</a> · <a href="https://x.com/wheelbotai">@wheelbotai</a> · <a href="https://reddit.com/u/wheelbotai">u/wheelbotai</a></div>
 <div>© <span id="copyYear">2026</span> WheelBot LLC · Not financial advice · Not an investment advisor · All trading decisions are yours · Past performance does not guarantee future results</div>
 </div></footer>
 
 <style>.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.mbar span{font-size:13px;color:var(--muted)}.mbar b{color:var(--text)}.mbar a{background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap}@media(min-width:760px){.mbar{display:none}}</style>
-<div class="mbar"><span><b>$0 for 60 days</b> · <span class="seat-left">first 100 members</span></span><a href="https://app.wheelbot.io/sign-up?plan=pro&amp;src=site&amp;cta=sticky">Start free</a></div>
+<div class="mbar"><span><b>$0 for 60 days</b> · <span class="seat-left">first 100 members</span></span><a href="#invite" onclick="openInvite();return false;">Request an invite</a></div>
 
 
 <!-- ── Request an Invite modal (in-house; replaces Tally) ──────────────────── -->
@@ -285,8 +312,8 @@
     <div class="wb-body">
 
       <div class="wb-step on" id="wbS1">
-        <h3 id="wbTitle">WheelBot Survey</h3>
-        <div class="wb-intro">A systematic Wheel Strategy tool built on live capital. Tell us what you need and we'll follow up. You can also start your free trial right away.</div>
+        <h3 id="wbTitle">Request an invite</h3>
+        <div class="wb-intro">A systematic Wheel Strategy tool built on live capital. We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes.</div>
         <div class="wb-seat" id="wbSeat"><span class="dot"></span><span id="wbSeatTxt"></span></div>
         <div class="wb-q">
           <div class="lab">Email address <span class="req">*</span></div>
@@ -426,27 +453,24 @@
   // The seat count is derived server-side from real subscriptions, so the
   // number here is the number checkout prices against. The inline text
   // ("first 100 members") is the no-JS / offline fallback and never shows a
-  // count it cannot vouch for. When the offer is over, the founder card is
-  // hidden and the standard card becomes the featured one.
+  // count it cannot vouch for. When the offer is over, the plan card
+  // switches to the standard price.
   (function () {
     var seats = document.getElementById('founderSeats');
-    var founder = document.getElementById('founderCard');
-    var standard = document.getElementById('standardCard');
-    if (!seats || !founder || !standard || !window.fetch) return;
+    if (!seats || !window.fetch) return;
     fetch('https://platform.wheelbot.io/api/billing/founder-offer', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (o) {
         if (!o) return;
-        if (o.active) {
-          seats.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left';
-          document.querySelectorAll('.seat-left').forEach(function (el) { el.textContent = o.seats_left + ' of ' + o.seats_total + ' seats left'; });
-        } else {
-          founder.style.display = 'none';
-          standard.classList.add('featured');
-          var tier = standard.querySelector('.price-tier');
-          if (tier) tier.textContent = 'Founding seats are gone';
-          document.querySelectorAll('.seat-left').forEach(function (el) { el.textContent = 'founding seats are gone'; });
-        }
+        var left = o.active ? o.seats_left + ' of ' + o.seats_total + ' seats left' : 'founding seats are gone';
+        document.querySelectorAll('.seat-left').forEach(function (el) { el.textContent = left; });
+        if (o.active) { seats.textContent = left; return; }
+        seats.textContent = 'Founding seats are gone';
+        document.getElementById('planName').textContent = 'Standard';
+        document.getElementById('planPrice').textContent = '$199';
+        document.getElementById('planWas').textContent = 'or $1,990/yr';
+        document.getElementById('planLead').textContent = 'Cancel any time on the Billing page.';
+        document.getElementById('planFirst').textContent = 'First charge, $199 or $1,990.';
       })
       .catch(function () { /* fallback text stays */ });
   })();
@@ -458,7 +482,7 @@
   // (the "No Real Performance Data" disclaimer promises this).
   // Also add each video to sitemap.xml (<video:video> block, template there).
   var WB_VIDEOS = [
-    // { id: 'XXXXXXXXXXX', title: 'Connect your broker', desc: 'Tradier or tastytrade, paper first',
+    // { id: 'XXXXXXXXXXX', title: 'Connect your broker', desc: 'Tradier, paper first',
     //   length: '3:10', duration: 'PT3M10S', uploaded: '2027-01-15' },
   ];
   (function () {
@@ -536,6 +560,14 @@
     document.getElementById('videosBlock').hidden = false;
     document.getElementById('navVideos').hidden = false;
   })();
+
+  // A link to a closed question opens it.
+  function wbOpenFaq() {
+    var d = /^#faq-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (d) { d.open = true; d.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', wbOpenFaq);
+  wbOpenFaq();
 
   var copyYear = document.getElementById('copyYear');
   if (copyYear) copyYear.textContent = String(new Date().getFullYear());
@@ -697,14 +729,14 @@
       mark.style.cssText = 'background:#f5a62322;border-color:var(--amber);color:var(--amber)';
       document.getElementById('wbOkH').textContent = 'One quick step — check your inbox';
       document.getElementById('wbOkSub').innerHTML = 'We sent a confirmation link to <b style="color:var(--text)">' + e + '</b>. Tap it to lock in your spot on the list.';
-      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>We reply to confirmed requests first.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
+      document.getElementById('wbOkList').innerHTML = '<li>Click the link in that email to confirm it’s really you.</li><li>We reply to confirmed requests first. Your 60 days start when you join, not today.</li><li>No email in a minute? Check spam, or re-enter your address.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore the email and you’ll never hear from us again.';
     } else {
       mark.textContent = '✓';
       mark.style.cssText = '';
       document.getElementById('wbOkH').textContent = 'You’re on the list';
       document.getElementById('wbOkSub').innerHTML = 'Thanks — we’ll reply to <b style="color:var(--text)">' + e + '</b> soon.';
-      document.getElementById('wbOkList').innerHTML = '<li>We read every answer and reply by email.</li><li>You can start your 60-day trial any time at app.wheelbot.io/sign-up.</li><li>At sign-up you start the plan via Stripe — 60-day trial, card up front, cancel anytime before it ends.</li>';
+      document.getElementById('wbOkList').innerHTML = '<li>We read every answer and reply by email.</li><li>We open in small groups, starting Q1 2027, and email you a sign-up link when your turn comes.</li><li>Your 60 days start when you join, not today. You add a card then and pay $0; cancel before day 60 and you pay nothing.</li>';
       document.getElementById('wbOkFoot').textContent = 'Didn’t ask for this? Ignore us and you’ll never hear from us again.';
     }
   }

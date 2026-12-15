@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Text comes from app/src/lib/legal/legalContent.ts (version 2026-09). Change it there first, then copy it here word for word. -->
+<title>Privacy Policy | WheelBot</title>
+<link rel="canonical" href="https://wheelbot.io/privacy">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#f7f8f6;--surface:#ffffff;--surface2:#eef1ec;--text:#0f1712;--muted:#5b6660;--border:#dde3dc;--accent:#0a8f52;--accent-ink:#ffffff;--accent2:#e39a14;--warn:#b4580b;--glow:rgba(10,143,82,.18);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0d;--surface:#121815;--surface2:#18201c;--text:#eef3ef;--muted:#97a39c;--border:#26302b;--accent:#22d47f;--accent-ink:#04140b;--accent2:#f5b43a;--warn:#f0a25a;--glow:rgba(34,212,127,.16)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 56px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:19px;margin:32px 0 6px}
+p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.sub,.end{color:var(--muted);font-size:14.5px}.end{margin-top:40px;border-top:1px solid var(--border);padding-top:16px}
+.note{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:12px 14px;font-size:14.5px}
+a{color:var(--accent)}.home{font-weight:800;font-size:20px;text-decoration:none;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="/">Wheel<span style="color:var(--accent)">Bot</span></a>
+<h1>Privacy Policy</h1>
+<p class="sub">Draft, pending final legal review</p>
+<p class="note">This document is operator-authored and is pending final legal review. It will be superseded by an attorney-reviewed version before general availability.</p>
+<section><h2>1. Scope</h2><p>This Privacy Policy describes how WheelBot collects, uses, stores, and shares information when you use the Software. It is provided for transparency while a finalized, attorney-reviewed policy is prepared. By using WheelBot you consent to the practices described here.</p></section>
+<section><h2>2. Information We Collect</h2><p>• Account &amp; identity: email and authentication identifiers, managed by our identity provider (Clerk).
+• Billing: subscription tier and payment status. Card data is handled by our payment processor (Stripe) — WheelBot does not store card numbers.
+• Brokerage credentials: API keys / OAuth tokens you provide to connect a broker, stored encrypted in HashiCorp Vault and never rendered back to the client.
+• Trading &amp; configuration data: your bot configuration, positions, orders, trades, and the activity/audit logs the bot generates.
+• Technical data: IP address and user-agent captured on consent/compliance events for audit integrity, and standard server logs.</p></section>
+<section><h2>3. How We Use Information</h2><p>We use your information to operate the Software (execute the trades you configure), provide the dashboard and analytics, process billing, maintain compliance and audit records, secure the platform, and communicate service and account notices. We do not sell your personal information.</p></section>
+<section><h2>4. Third Parties &amp; Sub-Processors</h2><p>We share the minimum data necessary with: your connected brokerage (to execute your authorized trades), Clerk (authentication), Stripe (billing), market-data providers (quotes/analytics), Anthropic (the optional AI analyst only — separate from the order flow, isolated per tenant), and infrastructure/hosting providers. Each processes data under its own terms. WheelBot never holds your funds and has trading authority only — no withdrawal authority.</p></section>
+<section><h2>5. Data Retention &amp; Your Rights</h2><p>Compliance, configuration, and audit logs are retained as described in the Compliance Center for regulatory examination readiness. You may request a full data export at any time (Compliance → Data Export) and may request account deletion / data erasure by contacting support. Depending on your jurisdiction (e.g. CCPA/CPRA, GDPR-equivalent), you may have rights to access, correct, delete, or port your data; we will honor applicable requests.</p></section>
+<section><h2>6. Security</h2><p>Brokerage credentials are encrypted at rest in HashiCorp Vault and isolated per tenant. Each tenant&#x27;s bot runs in an isolated container with its own database. Transport is encrypted (HTTPS) end to end. No system is perfectly secure; you are responsible for safeguarding your account credentials.</p></section>
+<section><h2>7. Contact</h2><p>For privacy requests or questions, contact support through the app. This DRAFT policy will be superseded by a finalized, attorney-reviewed Privacy Policy prior to general availability.</p></section>
+<p class="end">© 2026 WheelBot · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/">Home</a></p>
+</main>
+</body>
+</html>
