@@ -6,7 +6,7 @@
      readable at any size (WCAG 1.4.4). -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WheelBot — Automated Wheel Strategy Execution</title>
-<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, an earnings blackout, and systematic strike selection. One plan, every strategy, your rules, your account.">
+<meta name="description" content="WheelBot automates the options Wheel strategy — self-directed CSP and covered-call execution with VIX filtering, an earnings blackout, and systematic strike selection. One plan, your rules, your account.">
 <link rel="canonical" href="https://wheelbot.io/">
 <meta name="theme-color" content="#080c10">
 <!-- Link previews (Reddit, X, Slack, iMessage…) -->
@@ -193,19 +193,18 @@
 
 <style>.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.sg div{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px}.sg b{display:block;font-size:16px;margin-bottom:2px}.sg span{font-size:14px;color:var(--muted)}</style>
 <section class="wrap"><div>
-<div class="eyebrow">7 strategies, one plan</div>
-<h2 class="h2">The wheel, and everything around it.</h2>
-<p class="lead">Every strategy is included. Run one, or mix them across your watchlist.</p>
+<div class="eyebrow">One plan, the wheel end to end</div>
+<h2 class="h2">The wheel, done right.</h2>
+<p class="lead">WheelBot runs the full options wheel on your account — and wraps every trade in the risk rules you set.</p>
 <div class="sg">
-<div><b>Wheel</b><span>Sell puts, take assignment, sell covered calls</span></div>
-<div><b>Short-DTE</b><span>Faster premium on short expiries</span></div>
-<div><b>Iron Condor</b><span>Defined risk on range-bound names</span></div>
-<div><b>Credit Spread</b><span>Directional premium with a capped loss</span></div>
-<div><b>LEAP</b><span>Long-dated calls in place of shares</span></div>
-<div><b>PMCC</b><span>Sell calls against a LEAP for less capital</span></div>
-<div><b>Hedge</b><span>Protective positions, placed only when you approve each one</span></div>
-<div><b>Plus, on every strategy</b><span>Earnings blackout, VIX regime, delta and expiry bounds, spread checks and position caps</span></div>
+<div><b>Sell puts</b><span>Cash-secured puts at the delta, expiry and premium you set</span></div>
+<div><b>Take assignment</b><span>Shares handled cleanly when a put finishes in the money</span></div>
+<div><b>Sell covered calls</b><span>Premium against your shares until they're called away</span></div>
+<div><b>Exits &amp; rolls</b><span>Auto-roll, stop levels and profit targets you choose</span></div>
+<div><b>Risk guards</b><span>Earnings blackout, VIX regime, delta and expiry bounds, spread checks and position caps</span></div>
+<div><b>You approve</b><span>Tap-to-approve, Kill Switch and alerts in Slack or email</span></div>
 </div>
+<p class="lead" style="margin-top:14px;font-size:14px;color:var(--muted)">More strategies are on the roadmap.</p>
 </div></section>
 
 <style>.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.shot{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}.shot .img{aspect-ratio:16/10;background:linear-gradient(135deg,var(--surface2),var(--surface));border-bottom:1px solid var(--border);display:grid;place-items:center;font-size:12px;color:var(--muted);font-family:var(--mono)}.shot .tx{padding:12px 14px}.shot h3{margin:0 0 2px;font-size:15.5px}.shot p{margin:0;color:var(--muted);font-size:13.5px}</style>
@@ -294,7 +293,7 @@
 <section id="pricing" class="band"><div class="wrap">
 <div style="text-align:center"><div class="eyebrow">Pricing</div><h2 class="h2">One plan. Everything in it.</h2><p class="lead" id="planLead" style="margin:0 auto 34px">The founding price is for the first 100 members, and it stays yours for as long as you do.</p></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;max-width:980px;margin:0 auto;align-items:stretch">
-<div class="plan hi" id="planCard"><div class="ribbon" id="founderSeats">First 100 members</div><b id="planName">Founding member</b><div class="p"><span id="planPrice">$99</span><small>/mo</small></div><div class="was" id="planWas">or $990/yr · price locked while subscribed</div><ul><li>All 7 strategies</li><li>Paper and live trading</li><li>Approvals in the app, alerts in Slack</li><li>Pause, Kill Switch, caps and stop levels</li><li>Up to 25 symbols and 25 positions, 1 brokerage account</li><li>Every new feature as it ships</li></ul><a class="btn pri" href="#invite" onclick="openInvite();return false;">Request an invite</a><div class="fine">No card to ask. $0 for 60 days once you join.</div></div>
+<div class="plan hi" id="planCard"><div class="ribbon" id="founderSeats">First 100 members</div><b id="planName">Founding member</b><div class="p"><span id="planPrice">$99</span><small>/mo</small></div><div class="was" id="planWas">or $990/yr · price locked while subscribed</div><ul><li>The full wheel — puts, assignment, covered calls</li><li>Exits, rolls, stop levels and profit targets</li><li>Paper and live trading</li><li>Approvals in the app, alerts in Slack</li><li>Pause, Kill Switch, caps and risk guards</li><li>Up to 25 symbols and 25 positions, 1 brokerage account</li><li>New strategies as they ship</li></ul><a class="btn pri" href="#invite" onclick="openInvite();return false;">Request an invite</a><div class="fine">No card to ask. $0 for 60 days once you join.</div></div>
 <div style="display:grid;gap:12px;align-content:stretch"><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>If I cancel with trades open?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">New trades stop. Your exit rules keep closing what's open.</p><a href="#faq-cancel" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">What happens when I cancel</a></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>What do I need to start?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">A Tradier account with options approval, and cash for each put you sell.</p><a href="#faq-start" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">What you need</a></div><div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px"><b>Can a paper setting place a real order?</b><p style="margin:4px 0 6px;font-size:14.5px;color:var(--muted)">No. Paper runs on a separate practice account with its own key.</p><a href="#faq-paper" style="color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline">How paper and live differ</a></div></div></div>
 <div class="bill"><div><b>Today</b>Request an invite. No card.</div><div><b>The day you join</b>Create your account, add a card. $0.</div><div><b>Before day 60</b>Cancel in the app. Still $0.</div><div><b>Day 61</b><span id="planFirst">First charge, $99 or $990.</span></div></div>
 </div></section>
