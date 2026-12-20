@@ -1,0 +1,24 @@
+# Security headers for the marketing site (Cloudflare Pages).
+# Added 2026-12-20 (security review): the site previously shipped NO security
+# headers, so wheelbot.io could be framed (clickjacking of the waitlist form)
+# and had no transport/MIME hardening. The app (app.wheelbot.io) already ships
+# the equivalent; this brings the public site in line.
+#
+# NOTE on script-src 'unsafe-inline': index.html has ONE inline <script> (the
+# waitlist submit handler at ~L459) and loads the Turnstile script from
+# challenges.cloudflare.com; terms/privacy/404 have none. A CSP hash would be
+# stricter, but a hand-computed hash that silently mismatches would break the
+# only interactive feature on the site (app/public/_headers documents exactly
+# that failure mode). FOLLOW-UP: move that inline block to an external file (or
+# hash it, verified in a CSP-enforcing browser) and drop 'unsafe-inline'.
+#
+# ⚠️ Cloudflare Pages JOINS duplicate headers (comma-separated), it does not
+# override. Do not add a second rule that sets any of these headers for a path
+# already matched by /* below.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://platform.wheelbot.io https://challenges.cloudflare.com https://cloudflareinsights.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
